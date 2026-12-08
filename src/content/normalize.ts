@@ -83,7 +83,7 @@ export function normalizePortfolio(input: PortfolioInput, resolveMedia: MediaRes
     site: {
       origin: new URL(s.Origin).origin, originApproved: s.OriginApproved, brand: s.Brand, language: s.Language, themeDefault: s.ThemeDefault, profileImage, favicon: asset(s.Favicon, "favicon", "", "Site.Favicon"),
       ...(s.ShareImage ? { shareImage: asset(s.ShareImage, "share", h.Name, "Site.ShareImage") } : {}), ...(s.Poster ? { poster: asset(s.Poster, "background", "", "Site.Poster") } : {}),
-      seo: { title: s.SEO?.Title ?? h.Name, description: s.SEO?.Description ?? h.Tagline },
+      seo: { title: s.SEO?.Title ?? h.Name, description: s.SEO?.Description ?? a.Tagline },
       socialProfiles: heroLinks.filter(link => ["Linkedin", "Github", "Instagram", "PenLine"].includes(link.icon) && link.href.startsWith("https://")),
       sectionSEO: Object.fromEntries(Object.entries(s.SectionSEO).map(([key, seo]) => [key, { title: seo?.Title, description: seo?.Description }])),
       labels: { caseFile: s.Labels.CaseFile, caseFileNumber: s.Labels.CaseFileNumber, renderMode: s.Labels.RenderMode, sectionId: s.Labels.SectionId, targetId: s.Labels.TargetId, info: s.Labels.Info, referenceContactUnavailable: s.Labels.ReferenceContactUnavailable, archiveEmpty: s.Labels.ArchiveEmpty },

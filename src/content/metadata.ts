@@ -25,7 +25,7 @@ function descriptionFor(portfolio: Portfolio, section: SectionKey): string {
   const override = site.sectionSEO[section]?.description;
   if (override) return override;
   switch (section) {
-    case "home": return site.seo.description ?? hero.tagline;
+    case "home": return site.seo.description ?? about.tagline;
     case "about": return about.tagline;
     case "projects": return projects.description || `${sectionTitles.projects} — ${hero.name}`;
     case "skills": return skills.description || `${sectionTitles.skills} — ${hero.name}`;

@@ -2,7 +2,7 @@
   "User": {
     "Name": "Aaroophan",
     "Email": "arophn@gmail.com",
-    "Image": "https://lh3.googleusercontent.com/a/ACg8ocKFREq6gPLX131GgkLrWmKmLAtZV2uY1wDigmIdbm6lNT3GJdajbA=s96-c",
+    "Image": "https://lh3.googleusercontent.com/a/ACg8ocKFREq6gPLX131GgkLrWmKmLAtZV2uY1wDigmIdbm6lNT3GJdajbA",
     "Provider": "google",
     "Role": "User",
     "PortfolioURL": "Aaroophan",
@@ -16,7 +16,7 @@
   "Hero": {
     "ID": "1775636482-AaroophanVaratharajan",
     "Title": "Hello, I'm",
-    "Image": "/images/Aaroophan-Main.jpg",
+    "Image": "/images/Aaroophan-Main-2026.jpg",
     "Greeting": "I am",
     "Name": "Aaroophan Varatharajan",
     "Tagline": "I design and build metadata-driven, AI-enabled web platforms using UI runtimes, reusable component systems, orchestration layers, REST APIs, event-driven workflows, and architectures.",
@@ -100,7 +100,7 @@
     "Tagline": "Full Stack Software Engineer | MSc in CS (In Progress) | Metadata-Driven Platforms | Next.js, React, JavaScript/TypeScript • C# (.NET) • Node.js • Python (FastAPI) • T-SQL • PostgreSQL • MongoDB | Agile Team Player | Blog Writer",
     "About": {
       "Description": "Hi, I’m Aaroophan Varatharajan, a Full Stack Software Engineer with 2+ years of experience building scalable web platforms across customer engagement, finance, internal systems, and AI-driven products. I’m currently pursuing an MSc in Computer Science at the University of Moratuwa, with a focus on software architecture.\n\nMy work spans Next.js, React, and TypeScript frontends, combined with backend services using ASP.NET Core, FastAPI, NestJS, Node.js, Python, and SQL-based systems. I enjoy designing systems that are configurable, maintainable, and built around clean architecture rather than one-off hard-coded solutions.\n\nI have strong experience building metadata-driven platforms, dynamic UI runtimes, reusable CRUD engines, WYSIWYG configuration interfaces, secure API layers, and backend orchestration flows. In previous work, I contributed to a white-label Customer Engagement Platform where backend-defined schemas dynamically generated admin screens, workflow builders, messaging configurations, and operational interfaces.\n\nMy experience includes:\n\n• Building scalable full-stack applications using Next.js, React, TypeScript, FastAPI, NestJS, ASP.NET Core, and SQL databases\n• Designing metadata-driven CRUD engines and reusable UI frameworks for configurable admin platforms\n• Developing secure backend APIs with authentication, session handling, OAuth2, JWT, 2FA/TOTP, and HMAC-signed webhooks\n• Working with SQL Server, PostgreSQL, MongoDB, Redis, stored procedures, query optimization, and data modeling\n• Building event-driven and distributed workflows using RabbitMQ, background processing, dead-letter handling, logging, and observability\n• Managing cloud deployments, CI/CD pipelines, monitoring, and production-ready infrastructure across AWS, GCP, Vercel, Render, and Docker-based environments\n• Developing AI/ML-driven systems, intelligent workflows, local LLM experiments, and AI-assisted product features\n\nEarlier in my career, I also worked deeply with QA automation and testing infrastructure, including 1000+ Selenium-based UI test scenarios, regression testing workflows, and internal automation tools that helped teams ship features with more confidence.\n\nCore Technologies:\nNext.js • React • TypeScript • ASP.NET Core • FastAPI • NestJS • Node.js • Python • SQL Server • PostgreSQL • MongoDB • Redis • RabbitMQ • Docker • Jenkins • AWS • GCP • Selenium • OpenAI API • PyTorch\n\nI’m always interested in discussions around full-stack engineering, metadata-driven systems, platform architecture, distributed systems, AI-enabled products, and developer tooling.",
-      "Image": "/images/Aaroophan-Main.jpg"
+      "Image": "/images/Aaroophan-Main-2026.jpg"
     },
     "Values": [
       {

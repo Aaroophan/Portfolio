@@ -7,6 +7,7 @@ import { dateLabel, skillChips, nonblankLines, stableId, caseFileNumber, referen
 import { normalizeHref } from "../lib/urls.ts";
 import { canonicalArticleUrl } from "../lib/article-url.ts";
 import { blogImage } from "../lib/blog-media.ts";
+import { skillLogoImage } from "../lib/skill-media.ts";
 import { SECTION_ROUTES, sectionHref } from "../lib/routes.ts";
 
 function deepFreeze<T>(value: T): T {
@@ -66,7 +67,7 @@ export function normalizePortfolio(input: PortfolioInput, resolveMedia: MediaRes
   if (defaultProjectLane !== "all" && !projectLanes.some(l => l.id === defaultProjectLane)) throw new Error("Presentation.DefaultProjectLane: unknown project lane ID");
   const skillLanes: SkillLane[] = input.Skills.Skills.map(([title, description, records, explicit], i) => {
     const laneId = idSkillLane(explicit, title, `Skills.Skills[${i}][0]`);
-    return { id: laneId, title, description, skills: records.map(([source, name, detail, skillId], j) => ({ id: idSkill(skillId, `${laneId}-${name}`, `Skills.Skills[${i}][2][${j}][1]`), icon: asset(source, "icon", "", `Skills.Skills[${i}][2][${j}][0]`), name, description: detail })) };
+    return { id: laneId, title, description, skills: records.map(([source, name, detail, skillId], j) => ({ id: idSkill(skillId, `${laneId}-${name}`, `Skills.Skills[${i}][2][${j}][1]`), icon: skillLogoImage(source, asset(source, "icon", "", `Skills.Skills[${i}][2][${j}][0]`)), name, description: detail })) };
   });
   const seenArticles = new Set<string>();
   const articles: BlogArticle[] = [];

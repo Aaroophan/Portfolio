@@ -153,3 +153,10 @@ Shared alternating timeline, source square connectors, three-item native disclos
 ## Post-Issue 10: shared action and icon consolidation
 
 All native buttons, internal/external anchors, Next route links and details summaries now render through `ActionButton`. Existing adapters remain compatible; all direct Lucide UI icon usage has moved to `PortfolioIcon`. The custom variant preserves specialized control geometry, while typed native props and React 19 refs preserve event/focus behavior. The finite icon registry includes the previously direct imports. ESLint prevents new direct bypasses. No owner content, media, dependency version, route, production configuration or scene behavior was intentionally changed.
+
+## Owner-requested skill CDN logo update
+
+- Preserve all original skill tuples and URLs. Prefer a prepared local image, then a validated direct Devicon/jsDelivr or Simple Icons URL, then the existing local fallback. Other remote media policy is unchanged.
+- Share the skill image CSP sources between the resolver and static export finalizer. Keep image SVGs as `<img>` resources, not inline markup; no new dependencies or remote scripts.
+- Keep the media manifest local-only and make preparation notices describe actual CDN use. Use a pale inner logo tile and smaller badge padding for legibility without changing the discovery layout.
+- Verified the normalized projection of all 30 uploaded skill tuples, local precedence, disallowed URL cases and CSP generation. Actual CDN responses and browser rendering remain unverified.

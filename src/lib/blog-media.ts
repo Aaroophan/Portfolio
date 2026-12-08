@@ -2,7 +2,7 @@ import type { Media } from "../content/types.ts";
 import { fallbackAsset } from "../content/media.ts";
 import { hasCredentialQuery, safeHttps } from "./urls.ts";
 
-// Only the owner's Medium article images may bypass the approved-local media pipeline.
+// Approved Medium article images may use the CDN when no local copy exists.
 const mediumImageHosts = new Set(["cdn-images-1.medium.com", "cdn-images-2.medium.com", "miro.medium.com"]);
 export function mediumThumbnailUrl(value: unknown): string | undefined {
   if (typeof value !== "string" || value.length > 4096 || !safeHttps(value) || hasCredentialQuery(value)) return;

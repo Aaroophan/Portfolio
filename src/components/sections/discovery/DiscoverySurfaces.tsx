@@ -45,7 +45,7 @@ export function ProjectLinks({ project, compact = false }: { project: Project; c
   </li>)}</ul>;
 }
 export function SkillIcon({ skill, size = 56 }: { skill: Skill; size?: number }) {
-  return <span aria-hidden="true" className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-primary/18 bg-background/78 p-2" style={{ width: size, height: size }}>
-    {skill.icon.kind === "fallback" ? <PortfolioIcon name="Code2" size={Math.round(size * .45)} className="text-accent" /> : <ResponsiveMedia media={{ ...skill.icon, alt: "" }} fit="contain" sizes={`${size}px`} fallbackLabel={skill.name} />}
+  return <span aria-hidden="true" className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-primary/18 bg-background/78 ${size <= 32 ? "p-1" : "p-2"}`} style={{ width: size, height: size }}>
+    {skill.icon.kind === "fallback" ? <PortfolioIcon name="Code2" size={Math.round(size * .45)} className="text-accent" /> : <ResponsiveMedia media={{ ...skill.icon, alt: "" }} fit="contain" sizes={`${size}px`} fallbackLabel={skill.name} className="rounded-sm bg-[#e7f1ff]" />}
   </span>;
 }

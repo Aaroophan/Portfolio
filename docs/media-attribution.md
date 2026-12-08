@@ -14,7 +14,7 @@ The owner's supplied GildedIn archive and Issue 1 project are the provenance for
 
 All other names preserve exact original spelling/case. The migration map's original checksums remain historical source evidence. Project screenshots and employer/institution marks are supplied by the owner; redistribution rights are not independently verified. Confirm the rights to publish before final deployment. Local neutral fallback SVGs are newly authored geometry, not copies of third-party logos. `logo-fallback.svg` is square and `media-fallback.svg` is landscape.
 
-## Remote inventory and publication status
+## Original Issue 2 remote inventory and publication status
 
 | Source | Count / use | Status |
 |---|---|---|
@@ -26,6 +26,10 @@ All other names preserve exact original spelling/case. The migration map's origi
 | Medium images | No articles in source yet | Issue 8 uses same importer when approved. |
 
 The 32 active remote media requests (two employer marks, 30 skill icons) resolve to local fallback. The CSSL record has a separate missing-image fallback. No viewer request is sent to these third-party asset hosts by Issue 2. Their live availability and licenses were not verified because external network downloads were unavailable and approval was not supplied. Preserve actual external project/social navigation links; legacy project links are syntactically validated but not certified live. Do not infer that any link is dead. The owner's original URLs and descriptions remain as supplied except the documented wa.me outbound formatting and the token-bearing image removal.
+
+## Current skill-logo delivery policy
+
+The owner explicitly requested the 30 skill CDN logos to be used directly. `src/lib/skill-media.ts` preserves the supplied 20 Devicon/jsDelivr SVG URLs and 10 Simple Icons slug/color URLs when no approved local copy exists. Normalization gives the prepared image priority, otherwise resolves an allowed CDN URL to a square image model. `SkillIcon` uses the existing `ResponsiveMedia` component in the stream, badges and detail panel. The pale inner tile preserves contrast for dark brand artwork. Images are lazy-loaded with no referrer and a local fallback on error. The static export CSP shares the approved source constants; no arbitrary image origins or remote scripts are enabled. The manifest and checksum verifier continue to track local files only. CDN availability and individual icon licensing were not verified by this change; owner-approved local import remains available for a network-independent copy. The ordinary build still performs no remote media downloads. Other unapproved remote media retains its previous local-fallback policy; Medium thumbnails retain their separate existing exception.
 
 ## Conversion and cache policy
 

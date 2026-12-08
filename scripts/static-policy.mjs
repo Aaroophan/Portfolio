@@ -1,4 +1,5 @@
 /** Shared by the final export and local preview. Only explicitly approved runtime origins. */
+import { skillLogoCspSources } from "../src/lib/skill-media.ts";
 export const securityHeaders = Object.freeze({
   'X-Content-Type-Options':'nosniff',
   'Referrer-Policy':'strict-origin-when-cross-origin',
@@ -11,7 +12,7 @@ export const immutablePath = pathname => /^\/(?:_next\/static\/|media\/[a-f0-9]{
 export const cacheControl = pathname => immutablePath(pathname)?'public, max-age=31536000, immutable':'public, max-age=0, must-revalidate';
 export function documentPolicy(hashes, liveBlog) {
   const inline = [...new Set(hashes)].sort().join(' ');
-  return ["default-src 'self'",`script-src 'self'${inline?' '+inline:''}`,"script-src-attr 'none'", "style-src 'self' 'unsafe-inline'", "font-src 'self'", "img-src 'self' data: blob: https://cdn-images-1.medium.com https://cdn-images-2.medium.com https://miro.medium.com", "media-src 'self'", `connect-src 'self'${liveBlog?' https://api.rss2json.com':''}`, "worker-src 'self' blob:", "object-src 'none'", "frame-src 'none'", "base-uri 'none'", "form-action 'self' mailto:"].join('; ');
+  return ["default-src 'self'",`script-src 'self'${inline?' '+inline:''}`,"script-src-attr 'none'", "style-src 'self' 'unsafe-inline'", "font-src 'self'", `img-src 'self' data: blob: https://cdn-images-1.medium.com https://cdn-images-2.medium.com https://miro.medium.com ${skillLogoCspSources.join(" ")}`, "media-src 'self'", `connect-src 'self'${liveBlog?' https://api.rss2json.com':''}`, "worker-src 'self' blob:", "object-src 'none'", "frame-src 'none'", "base-uri 'none'", "form-action 'self' mailto:"].join('; ');
 }
 /** Cloudflare Pages _headers: use a short global header and per-document hash CSP in HTML
  * to avoid the provider's 2000-character header-line limit. No wildcard SPA fallback. */

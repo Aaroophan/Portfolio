@@ -1,10 +1,10 @@
-# Static portfolio — Issue 2
+# Static portfolio — Issue 3
 
-Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1 and 2. The static route scaffold is deliberately not the finished UI; actual section layouts, shared components, motion and production publishing belong to later issues. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
+Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1–3. The design-system preview uses real normalized data to demonstrate shared primitives. It is not the finished UI; final shell, full section layouts, cinematic motion and production publishing belong to later issues. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
 
 ## Setup (Windows / PowerShell)
 
-The exact Node/npm pair from the corrected Issue 1 project is unchanged: **Node 24.14.0, npm 11.12.1**. Extract this archive to a clean directory containing both `package.json` and `package-lock.json`. Preserve the supplied lockfile and `public/media` folder. No `.env`, database or service credentials are required.
+The exact Node/npm pair from the corrected Issue 1 project is unchanged: **Node 24.14.0, npm 11.12.1**. Extract this archive to a clean directory containing both `package.json` and `package-lock.json`. Preserve the supplied lockfile and `public/media` folder. No `.env`, database or service credentials are required. The source font families are bound using `next/font/google`; first compilation requires Google Fonts connectivity, with font files self-hosted in the resulting static export. The media/content pipeline remains offline-capable.
 
 ```powershell
 nvm use 24.14.0
@@ -76,8 +76,9 @@ src/content/generated/               # generated media manifest (versioned)
 src/lib/                             # route grammar, URLs, icons, formatting, tokens
 src/components/shell/                # preview scaffold; later real shell
 src/components/sections/             # Issues 5–8
-src/components/ui/                   # Issue 3
-src/components/motion/               # Issue 9
+src/components/ui/                   # Issue 3 shared surfaces and controls
+src/components/motion/               # Issue 3 capabilities and scheduler; Issue 9 choreography
+src/components/providers/            # Theme state and preferences
 src/components/scenes/               # Issue 9
 scripts/                             # prepare-portfolio, media encoders, approved importer
 public/media/                        # versioned generated variants
@@ -89,10 +90,11 @@ docs/                                # implementation and operational documentat
 
 ## Implementation handoff and limitations
 
+- [Design system and component integration guide](docs/design-system.md)
 - [Complete implementation plan](docs/implementation-plan.md)
 - [Content model and authoring guide](docs/content-model.md)
 - [Media attribution and preparation workflow](docs/media-attribution.md)
 - [Architecture](docs/architecture.md), [decisions and verification](docs/decisions.md)
 - [Original migration map](docs/migration-map.md), [source component inventory](docs/source-component-inventory.md), [motion direction](docs/motion-direction.md)
 
-The supplied lockfile retains the historical dependency versions from Issue 1, with Sharp added as a direct build dependency from the same existing resolved package. Registry DNS remained unavailable in the implementation environment. The full npm install, Zod runtime parse, TypeScript semantic check and Next build could not be performed here. Source syntax, actual normalization, media conversion and cached reuse were verified with locally available tools. The delivered media was generated with Sharp 0.34.1 and the installed FFmpeg; the manifest records encoder versions. Its verified hashes permit reuse by the pinned Sharp 0.34.5 toolchain. To regenerate all raster and video derivatives on your own installed tools, remove `src/content/generated/media-manifest.json` and run `npm run prepare:portfolio` (with FFmpeg installed). Old generated media can be cleaned by removing the generated hash directories before regeneration; do not remove authored originals. Keep framework/security dependency refresh on the production checklist before exposing the application to the network; see decisions. No UI implementation beyond scaffold data integration, testing framework, deployment or Git push is included.
+The supplied lockfile retains the historical dependency versions from Issue 1, with Sharp added as a direct build dependency from the same existing resolved package. Registry DNS remained unavailable in the implementation environment. The full npm install, Zod runtime parse, TypeScript semantic check and Next build could not be performed here. Source syntax, actual normalization, media conversion and cached reuse were verified with locally available tools. The delivered media was generated with Sharp 0.34.1 and the installed FFmpeg; the manifest records encoder versions. Its verified hashes permit reuse by the pinned Sharp 0.34.5 toolchain. To regenerate all raster and video derivatives on your own installed tools, remove `src/content/generated/media-manifest.json` and run `npm run prepare:portfolio` (with FFmpeg installed). Old generated media can be cleaned by removing the generated hash directories before regeneration; do not remove authored originals. Keep framework/security dependency refresh on the production checklist before exposing the application to the network; see decisions. Issue 3 adds reusable UI foundations and the temporary development showcase, not the completed sections or cinematic scenes. No new dependencies, testing framework, deployment or Git push are included. The previous reported dependency vulnerabilities remain a production release concern.

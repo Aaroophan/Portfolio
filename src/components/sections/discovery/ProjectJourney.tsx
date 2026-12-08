@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ui/Buttons";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/content/types";
 import { caseCounter } from "@/lib/format";
@@ -92,7 +93,7 @@ export function ProjectJourney({ projects, selectedId, onSelect }: { projects: r
     <div className="mb-2 flex flex-wrap justify-between gap-2 font-mono text-[10px] tracking-widest text-muted uppercase"><span>Project journey</span><span className="journey-native-label">Scroll to explore →</span><span className="journey-cinematic-label">Scroll down to explore · or swipe →</span></div>
     <div ref={viewport} data-journey-viewport className="journey-viewport scrollbar-custom relative flex min-w-0 snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-2" aria-label="Project journey" onPointerDown={markScrollIntent} onPointerUp={() => { if (userScrolling.current) scrollSelection(); }} onPointerCancel={() => { if (userScrolling.current) scrollSelection(); }} onWheel={event => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey) { markScrollIntent(); scrollSelection(); } }} onScroll={scrollSelection}>
       <div ref={track} data-journey-track className="flex w-max min-w-full gap-2">
-        {projects.map((project, index) => <button key={project.id} type="button" data-journey-id={project.id} aria-pressed={selectedId === project.id} aria-label={`${caseCounter(index + 1)}. ${project.name}`} onClick={() => { markManual(); userScrolling.current = false; if (timer.current !== undefined) clearTimeout(timer.current); onSelect(project.id); }} onFocus={markManual} onKeyDown={event => {
+        {projects.map((project, index) => <ActionButton as="button" variant="custom" key={project.id} type="button" data-journey-id={project.id} aria-pressed={selectedId === project.id} aria-label={`${caseCounter(index + 1)}. ${project.name}`} onClick={() => { markManual(); userScrolling.current = false; if (timer.current !== undefined) clearTimeout(timer.current); onSelect(project.id); }} onFocus={markManual} onKeyDown={event => {
           markManual();
           const offset = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
           if (!offset && event.key !== "Home" && event.key !== "End") return;
@@ -100,7 +101,7 @@ export function ProjectJourney({ projects, selectedId, onSelect }: { projects: r
           onSelect(projects[nextIndex].id); const item = track.current?.children[nextIndex] as HTMLElement | undefined; item?.focus({ preventScroll: true });
         }} className="project-journey-item group w-[7.75rem] shrink-0 snap-start rounded-lg border border-primary/16 p-1.5 text-left aria-pressed:border-primary aria-pressed:bg-primary/10">
           <span className="block aspect-video overflow-hidden rounded-md"><ResponsiveMedia media={{ ...project.image, alt: "" }} sizes="124px" /></span><span className="mt-1 block font-mono text-[10px] text-accent">{caseCounter(index + 1)}</span><span className="block truncate text-xs font-semibold" title={project.name}>{project.name}</span>
-        </button>)}
+        </ActionButton>)}
       </div>
     </div>
   </div></div>;

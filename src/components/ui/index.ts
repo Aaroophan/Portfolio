@@ -3,7 +3,7 @@ export { SectionFrame, SectionHeading, TechnicalCard, DossierPanel, GlassPanel, 
 export { TechnicalCorners, type TechnicalCornersProps, type CornerRadius } from "./TechnicalCorners";
 export { GridBackground, type GridBackgroundProps } from "./GridBackground";
 export { ResponsiveMedia, MediaFallback, type ResponsiveMediaProps } from "./ResponsiveMedia";
-export { ActionButton, IconButton, ExternalLink, SocialLink, PortfolioIcon } from "./Buttons";
+export { ActionButton, IconButton, ExternalLink, SocialLink, PortfolioIcon, type ActionProps, type ActionButtonProps, type ActionAnchorProps, type ActionRouteProps, type ActionSummaryProps, type ButtonVariant, type ExternalLinkProps } from "./Buttons";
 export { Tooltip } from "./Tooltip";
 export { CopyAction } from "./CopyAction";
 export { CaseFileDialog } from "./CaseFileDialog";

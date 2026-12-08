@@ -11,7 +11,7 @@ export type SolidToken = typeof solids[number];
 export const resolveGradient = (value: string): GradientToken => gradients.find(token => token === value) ?? gradients[0];
 export const resolveSolid = (value: string): SolidToken => solids.find(token => token === value) ?? solids[0];
 
-const names = ["Linkedin", "Github", "Instagram", "PenLine", "Mail", "Smartphone", "FileText", "Link", "PlayCircle", "Brain", "Puzzle", "ZoomIn", "Users", "Camera", "Film", "Music", "ChefHat", "Book", "Bike", "Coffee", "Notebook", "CookingPot", "Layers3", "ShieldCheck", "Rocket", "User", "Award", "Briefcase", "Code", "GraduationCap", "Send", "Phone", "Building2", "Quote", "MapPin", "MessageSquare", "CircleHelp"] as const;
+const names = ["Linkedin", "Github", "Instagram", "PenLine", "Mail", "Smartphone", "FileText", "Link", "PlayCircle", "Brain", "Puzzle", "ZoomIn", "Users", "Camera", "Film", "Music", "ChefHat", "Book", "Bike", "Coffee", "Notebook", "CookingPot", "Layers3", "ShieldCheck", "Rocket", "User", "Award", "Briefcase", "Code", "GraduationCap", "Send", "Phone", "Building2", "Quote", "MapPin", "MessageSquare", "CircleHelp", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowUpRight", "BookOpen", "Calendar", "Check", "ChevronDown", "Code2", "Compass", "Copy", "ExternalLink", "Globe", "ImageIcon", "Info", "Menu", "Monitor", "Moon", "Pause", "Play", "RotateCcw", "Rss", "Sun", "Sunset", "X"] as const;
 export type IconName = typeof names[number];
 const aliases: Readonly<Record<string, IconName>> = Object.freeze({ link: "Link", github: "Github", "play-circle": "PlayCircle" });
 export function resolveIconName(value?: string): IconName {

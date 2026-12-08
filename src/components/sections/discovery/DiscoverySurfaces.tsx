@@ -1,7 +1,7 @@
 import { ScrollImageExpansion } from "../../motion/Surfaces";
 import { SplitReveal } from "../../motion/KineticText";
 import type { Highlight, Project, Skill } from "@/content/types";
-import { ArrowUpRight, Code2 } from "lucide-react";
+
 import { caseCounter } from "@/lib/format";
 import { ExternalLink, PortfolioIcon } from "../../ui/Buttons";
 import { ResponsiveMedia } from "../../ui/ResponsiveMedia";
@@ -40,12 +40,12 @@ export function ProjectLinks({ project, compact = false }: { project: Project; c
   if (!project.links.length) return compact ? null : <p className="rounded-[1rem] border border-dashed border-primary/18 p-4 text-sm leading-7 text-muted">No public links were published for this project.</p>;
   return <ul aria-label={`${project.name} links`} className={compact ? "flex flex-wrap gap-2" : "grid gap-3"}>{project.links.map(link => <li key={link.id}>
     <ExternalLink href={link.href} aria-label={`${project.name}: ${link.name}`} className={compact ? "inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/18 px-3 font-mono text-xs text-muted hover:text-accent" : "group flex min-h-11 items-center gap-3 rounded-[1rem] border border-primary/16 bg-background/82 px-4 py-3 no-underline hover:border-primary/40 hover:bg-primary/10"}>
-      <span className={compact ? "text-accent" : "flex size-9 shrink-0 items-center justify-center rounded-full border border-primary/18 bg-background text-accent"}><PortfolioIcon name={link.icon} size={16} /></span><span className="min-w-0 font-mono text-[11px] tracking-widest uppercase">{link.name}</span>{!compact && <ArrowUpRight size={15} className="ml-auto shrink-0 text-muted" aria-hidden="true" />}
+      <span className={compact ? "text-accent" : "flex size-9 shrink-0 items-center justify-center rounded-full border border-primary/18 bg-background text-accent"}><PortfolioIcon name={link.icon} size={16} /></span><span className="min-w-0 font-mono text-[11px] tracking-widest uppercase">{link.name}</span>{!compact && <PortfolioIcon name="ArrowUpRight" size={15} className="ml-auto shrink-0 text-muted" />}
     </ExternalLink>
   </li>)}</ul>;
 }
 export function SkillIcon({ skill, size = 56 }: { skill: Skill; size?: number }) {
   return <span aria-hidden="true" className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-primary/18 bg-background/78 p-2" style={{ width: size, height: size }}>
-    {skill.icon.kind === "fallback" ? <Code2 size={Math.round(size * .45)} className="text-accent" /> : <ResponsiveMedia media={{ ...skill.icon, alt: "" }} fit="contain" sizes={`${size}px`} fallbackLabel={skill.name} />}
+    {skill.icon.kind === "fallback" ? <PortfolioIcon name="Code2" size={Math.round(size * .45)} className="text-accent" /> : <ResponsiveMedia media={{ ...skill.icon, alt: "" }} fit="contain" sizes={`${size}px`} fallbackLabel={skill.name} />}
   </span>;
 }

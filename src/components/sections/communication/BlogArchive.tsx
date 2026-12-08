@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { BlogArticle, Portfolio } from "@/content/types";
-import { BookOpen, Rss, ArrowUpRight } from "lucide-react";
-import { ExternalLink, ActionButton } from "../../ui/Buttons";
+
+import { ExternalLink, ActionButton, PortfolioIcon } from "../../ui/Buttons";
 import { Disclosure } from "../../ui/Disclosure";
 import { ResponsiveMedia } from "../../ui/ResponsiveMedia";
 import { TechnicalCard } from "../../ui/surfaces";
@@ -27,7 +27,7 @@ function ArticleCard({ article, standalone }: { article: BlogArticle; standalone
         {!!article.categories.length && <ul aria-label="Article categories" className="mb-4 flex flex-wrap gap-1.5">{article.categories.map((category, index) => <li key={`${category}-${index}`} className="rounded border border-primary/20 px-2 py-1 font-mono text-[10px] text-muted">{category}</li>)}</ul>}
         <div className="mt-auto flex flex-wrap items-center gap-2 font-mono text-[10px]">
           <span className="text-accent uppercase">ACCESS_Blog</span><span aria-hidden="true" className="h-px min-w-3 flex-1 bg-primary/30" />
-          <time className="rounded border border-primary/20 bg-primary/10 px-2 py-1" dateTime={article.publishedAt}>{articleDate.format(new Date(article.publishedAt))}</time><ArrowUpRight size={12} aria-hidden="true" className="text-accent" />
+          <time className="rounded border border-primary/20 bg-primary/10 px-2 py-1" dateTime={article.publishedAt}>{articleDate.format(new Date(article.publishedAt))}</time><PortfolioIcon name="ArrowUpRight" size={12} className="text-accent" />
         </div>
       </div>
     </ExternalLink>
@@ -62,14 +62,14 @@ export function BlogArchive({ model, standalone }: { model: ArchiveModel; standa
     {articles.length ? <>
       <ArticleGrid articles={articles.slice(0, 6)} standalone={standalone} />
       {articles.length > 6 && <Disclosure className="blog-overflow mt-16" summary="EXPAND_ARCHIVE" collapseSummary="COLLAPSE_ARCHIVE"><ArticleGrid articles={articles.slice(6)} standalone={standalone} /></Disclosure>}
-    </> : <TechnicalCard className="mx-auto max-w-2xl text-center"><BookOpen className="mx-auto mb-4 text-accent" size={36} aria-hidden="true" /><p className="leading-relaxed text-muted">{model.emptyMessage}</p></TechnicalCard>}
+    </> : <TechnicalCard className="mx-auto max-w-2xl text-center"><PortfolioIcon name="BookOpen" className="mx-auto mb-4 text-accent" size={36} /><p className="leading-relaxed text-muted">{model.emptyMessage}</p></TechnicalCard>}
     {liveRefresh && <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-center text-xs text-muted">
       <p role="status">{checking ? (articles.length ? "Checking for new articles…" : "Latest articles load automatically when online.") : failed ? (articles.length ? "Live refresh unavailable. Showing saved articles." : "Live refresh unavailable. Visit Medium for the latest articles.") : ""}</p>
       {failed && <ActionButton className="text-xs" onClick={() => setAttempt(value => value + 1)}>Retry refresh</ActionButton>}
     </div>}
     <div className="mt-10 flex flex-wrap justify-center gap-3">
-      {model.profileHref && <ExternalLink href={model.profileHref} variant="outline"><BookOpen size={16} aria-hidden="true" />Medium<ArrowUpRight size={14} aria-hidden="true" /></ExternalLink>}
-      <ExternalLink href={rss} variant="outline"><Rss size={16} aria-hidden="true" />RSS</ExternalLink>
+      {model.profileHref && <ExternalLink href={model.profileHref} variant="outline"><PortfolioIcon name="BookOpen" size={16} />Medium<PortfolioIcon name="ArrowUpRight" size={14} /></ExternalLink>}
+      <ExternalLink href={rss} variant="outline"><PortfolioIcon name="Rss" size={16} />RSS</ExternalLink>
     </div>
   </CommunicationReveal>;
 }

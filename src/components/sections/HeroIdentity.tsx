@@ -1,6 +1,7 @@
 "use client";
+import { PortfolioIcon } from "@/components/ui/Buttons";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Brain, Coffee, Compass, Globe, Sunset } from "lucide-react";
+
 import type { Hero } from "@/content/types";
 import { TechnicalCorners } from "../ui/TechnicalCorners";
 import { useMotionPolicy } from "../motion/MotionProvider";
@@ -22,17 +23,17 @@ function subscribePeriod(notify: () => void) {
 }
 const serverPeriod = (): GreetingPeriod | null => null;
 const noPeriodSubscription = () => () => {};
-const greetingIcons = { morning: Compass, afternoon: Brain, lateAfternoon: Globe, evening: Sunset } as const;
+const greetingIcons = { morning: "Compass", afternoon: "Brain", lateAfternoon: "Globe", evening: "Sunset" } as const;
 export function TimelyGreeting({ title, greeting, greetings }: Pick<Hero, "title" | "greeting" | "greetings">) {
   const period = useSyncExternalStore<GreetingPeriod | null>(greetings ? subscribePeriod : noPeriodSubscription, currentPeriod, serverPeriod);
   const text = greetings ? (period ? greetings[period] : title) : greeting;
-  const Icon = greetings && period ? greetingIcons[period] : Coffee;
+  const Icon = greetings && period ? greetingIcons[period] : "Coffee";
   return <div className="hero-greeting-wrap relative inline-flex max-w-full rotate-[4deg] px-1 sm:px-0">
     <span className="absolute -left-2 -top-5 text-xl text-primary/60 sm:-left-4 sm:text-2xl" aria-hidden="true">&quot;</span>
     <div className="hero-greeting relative inline-flex min-w-0 items-center gap-2 rounded-lg border border-primary/25 bg-background/60 px-3 py-2 shadow-lg backdrop-blur-md sm:gap-3 sm:px-4">
       <TechnicalCorners padding={2} width={4} height={2} radius="full" />
       <i className="font-inkfree text-xs font-bold text-accent sm:text-sm" data-motion="greeting">{text}</i>
-      <Icon className="h-4 w-4 shrink-0 text-foreground/70 sm:h-5 sm:w-5" aria-hidden="true" />
+      <PortfolioIcon name={Icon} className="h-4 w-4 shrink-0 text-foreground/70 sm:h-5 sm:w-5" />
     </div>
     <span className="absolute -bottom-6 -right-2 text-xl text-primary/60 sm:-right-4 sm:text-2xl" aria-hidden="true">&quot;</span>
   </div>;

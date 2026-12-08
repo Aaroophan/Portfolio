@@ -6,7 +6,7 @@ import { useMotionPolicy } from "./MotionProvider";
 import { observeVisibility } from "./visibility";
 import { seededRandom, subscribePointer } from "./scheduler";
 const CARD = "[data-spotlight-surface],.hero-dossier,.project-archive-card,.project-spotlight,.skill-lane,[data-motion='focused-skill'],.professional-card,.reference-dossier,.contact-channel,.blog-card,.about-interactive-card";
-const MAGNET = "[data-motion='navigation'],[data-motion='hero-link'],.ui-action,.header-action,.footer-social,.contact-submit";
+const MAGNET = "[data-action-magnetic='true'],[data-motion='navigation'],[data-motion='hero-link'],.ui-action,.header-action,.footer-social,.contact-submit";
 const TILT = "[data-tilt-surface]";
 const field = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>+/#";
 const small = "abcdefghijklmnopqrstuvwxyz0123456789";

@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ui/Buttons";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { subscribeScrollFrame } from "../motion/scheduler";
 import { useMotionPolicy } from "../motion/MotionProvider";
@@ -49,14 +50,14 @@ export function ProfessionalTimeline({ items, namespace }: { items: readonly Pro
   }, [items, mode, ambientEnabled]);
   return <ol ref={root} className="professional-timeline" data-multiple={items.length > 1} data-motion={`${namespace}-timeline`}>
     {items.map((item, index) => <li key={item.id} data-milestone-row data-side={index % 2 ? "left" : "right"} data-active={active === item.id} className="professional-row">
-      <a data-milestone-node href={`#${namespace}-${item.id}`} aria-label={`Go to ${item.label}`} aria-current={active === item.id ? "step" : undefined} className="professional-node" onClick={event => {
+      <ActionButton as="a" variant="custom" data-milestone-node href={`#${namespace}-${item.id}`} aria-label={`Go to ${item.label}`} aria-current={active === item.id ? "step" : undefined} className="professional-node" onClick={event => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const target = document.getElementById(`${namespace}-${item.id}`);
         if (!target) return;
         event.preventDefault();
         target.focus({ preventScroll: true });
         target.scrollIntoView({ block: "start", behavior: ambientEnabled ? "smooth" : "instant" });
-      }}><span aria-hidden="true" /></a>
+      }}><span aria-hidden="true" /></ActionButton>
       <article id={`${namespace}-${item.id}`} tabIndex={-1} data-section-anchor className="professional-entry">{item.content}</article>
     </li>)}
   </ol>;

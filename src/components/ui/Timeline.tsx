@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ui/Buttons";
 import type { ReactNode } from "react";
 import { resolveSolid } from "@/lib/display-tokens";
 import { caseCounter } from "@/lib/format";
@@ -12,7 +13,7 @@ export function Timeline({ items, idPrefix, variant = "rhythm", activeId, onSele
       const active = activeId === item.id;
       const marker = <span aria-hidden="true" className={`block h-4 w-4 rounded-full border-2 border-primary ${color} shadow-sm transition-transform group-hover:scale-110 ${active ? "ring-4 ring-primary/25" : ""}`} />;
       return <li id={`${idPrefix}-${item.id}`} key={item.id} className="group relative grid min-w-0 grid-cols-[44px_minmax(0,1fr)] items-start gap-3 sm:gap-6" data-section-anchor>
-        {onSelect ? <button type="button" aria-label={`Select ${item.activity ?? item.time}`} aria-current={active ? "step" : undefined} onClick={() => onSelect(item.id)} className="grid h-11 w-11 place-items-center rounded-full">{marker}</button> : <span className="grid h-11 w-11 place-items-center">{marker}</span>}
+        {onSelect ? <ActionButton as="button" variant="custom" type="button" aria-label={`Select ${item.activity ?? item.time}`} aria-current={active ? "step" : undefined} onClick={() => onSelect(item.id)} className="grid h-11 w-11 place-items-center rounded-full">{marker}</ActionButton> : <span className="grid h-11 w-11 place-items-center">{marker}</span>}
         <div className="technical-surface glass-panel min-w-0 rounded-lg p-4 transition-colors hover:border-primary/40">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2"><span className="font-mono text-sm font-bold text-accent">{item.time}</span>{item.activity && <><span aria-hidden="true" className="h-px w-8 bg-primary/30" /><span className="font-comic font-medium">{item.activity}</span></>}{variant === "professional" && <span aria-hidden="true" className="ml-auto font-mono text-xs text-muted">{caseCounter(index + 1)}</span>}</div>
           {item.content && <div className="mt-3">{item.content}</div>}

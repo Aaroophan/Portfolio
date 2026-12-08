@@ -72,7 +72,7 @@ All inset and dimensions are quarter-rem units. Four independent 2px top/left, t
 
 ## Actions, dialogs, tabs and timelines
 
-- `ActionButton` uses normal button props and `variant="primary|outline|ghost"`; `IconButton` requires a label and preserves 44px minimum target. `ExternalLink` validates with Issue 2 safeHref and uses proper external target/rel; missing/unsafe link renders nothing. `SocialLink` consumes `PortfolioLink`; `PortfolioIcon` uses the existing finite Lucide resolver. Use native/Next links for internal routes. CSS owns press/hover, future magnetic wrappers remain separate.
+- `ActionButton` is the single renderer for native buttons, native anchors (`as="a"`), Next links (`as="link"`) and native disclosure summaries (`as="summary"`). `variant="primary|outline|ghost"` applies shared button styling; `variant="custom"` preserves an existing specialized layout. `IconButton`, `ExternalLink`, `SocialLink` and `RouteLink` delegate to it. Refs, native events, ARIA, submit types and disclosure semantics are retained. `PortfolioIcon` is the only renderer of Lucide UI icons and uses the finite allowlist; unknown optional names fall back to CircleHelp. See the consolidated component contract below.
 - `Tooltip` accepts one real trigger element and content, top/bottom/left/right preference. A hidden description is connected with aria-describedby. Hover/focus opens, Escape/blur/leave closes; the visual bubble is portaled and flips/clamps to viewport, including within native dialogs. Do not rely on tooltip alone for a touch target name.
 - `CopyAction` takes a permitted value and descriptive label. Feedback is based on actual Clipboard API result. If blocked, selectable fallback text remains visible. Never pass private reference contact data.
 - `CaseFileDialog` takes `open`, `title`, `onClose`, children and optional `restoreFocus`. Native `showModal` provides top-layer inertness/focus containment; initial heading focus, Escape, genuine backdrop click, close icon, internal scroll, body/root scroll lock with restoration and overlay ambient suspension. Cleanup closes and releases resources; restore focus only if connected. No URL mutation in the primitive. Do not use form method=dialog; use the controlled onClose. Route/query synchronization belongs to Issue 4; selected data and content belong to each section. Caller should keep meaningful detail available in normal HTML/disclosure for no-JS users.
@@ -87,3 +87,31 @@ No changes to package.json/package-lock.json, Node/npm pins, JSON, static route 
 ### Issue 4 handoff
 
 The temporary `DesignSystemPreview`, `FoundationPage` and `FoundationControls` were removed. Their shared UI primitives remain. The live development shell now exercises the same theme, motion, Technical Corners, native CASE_FILE dialog and other primitives through the actual route/section composition. See `docs/navigation.md`.
+
+## Unified action and icon contract
+
+All controls and UI icons use `src/components/ui/Buttons.tsx` (directly or through its existing adapters). Do not introduce raw `button`, `a`, `summary` or direct Next Link/Lucide imports in a section. The existing ESLint configuration enforces this for application source files.
+
+```tsx
+import { ActionButton, PortfolioIcon } from "@/components/ui/Buttons";
+
+<ActionButton variant="primary" onClick={openCaseFile}>
+  <PortfolioIcon name="FileText" size={18} /> Open case file
+</ActionButton>
+<ActionButton as="link" href={homeHref} variant="custom" className="header-brand">
+  Home
+</ActionButton>
+<ActionButton as="button" variant="custom" type="submit" className="contact-submit">
+  <PortfolioIcon name="Send" size={20} /> Compose email
+</ActionButton>
+<details>
+  <ActionButton as="summary" variant="custom" className="archive-trigger">
+    Expand archive <PortfolioIcon name="ChevronDown" size={16} />
+  </ActionButton>
+  <div>Archive content</div>
+</details>
+```
+
+The default native button type is `button`, not `submit`; opt in to submission explicitly. `as="a"` accepts safe internal paths/fragments and approved outbound URLs, applying the established external target/rel policy. `as="link"` accepts internal hrefs and uses Next Link with prefetch disabled by default. `RouteLink` additionally requests destination-heading focus. Use `variant="custom"` for layout-sensitive controls such as tabs, nav, timeline nodes, drag targets, full-card links and disclosure summaries. They keep their own class names and direct child geometry; the shared action layer does not force a border, min-height or padding. The optional `magnetic` flag controls the inner Magnetic wrapper; existing nav/icon-only effects retain their delegated selectors. Do not wrap a summary or a full-card link in another interactive element.
+
+Register any additional UI icon by adding its exact name to the finite `src/lib/display-tokens.ts` list and the corresponding static Lucide import in `src/lib/icons.ts`. Use `PortfolioIcon` with a name, size and className; attach the accessible name to the action itself. Decorative SVG scenes, procedural geometry, favicon/brand artwork and prepared skill/company logos remain media, not Lucide controls. Actual skill-logo images still use `ResponsiveMedia` rather than replacing them with generic UI symbols.

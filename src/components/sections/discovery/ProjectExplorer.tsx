@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
+
 import type { Project, ProjectLane } from "@/content/types";
 import { useCaseFiles } from "../../shell/CaseFileHost";
 import { useMotionPolicy } from "../../motion/MotionProvider";
 import { TechnicalCorners } from "../../ui/TechnicalCorners";
 import { ResponsiveMedia } from "../../ui/ResponsiveMedia";
-import { ActionButton, IconButton } from "../../ui/Buttons";
+import { ActionButton, IconButton, PortfolioIcon } from "../../ui/Buttons";
 import { ProjectCounter, ProjectImage, ProjectLinks, ProjectStack } from "./DiscoverySurfaces";
 import { ProjectJourney } from "./ProjectJourney";
 
@@ -28,7 +28,7 @@ function ProjectCard({ project, active, headingLevel, onSelect, onHover, onOpen 
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2"><Heading className="min-w-0 text-xl font-bold group-hover:text-accent">{project.name}</Heading><span className="rounded border border-primary/20 bg-primary/10 px-2 py-1 font-mono text-[10px] sm:text-xs">{project.date}</span></div>
         <p className="project-card-copy mb-4 whitespace-pre-line text-sm leading-relaxed text-muted">{project.description}</p>
         <div className="mb-5"><ProjectStack skills={project.skills} square /></div>
-        <div className="mt-auto space-y-3"><ProjectLinks project={project} compact /><button type="button" data-case-file-trigger={`project:${project.id}`} aria-label={`Open case file: ${project.name}`} aria-haspopup="dialog" onClick={onOpen} className="project-enhancement flex min-h-11 w-full items-center gap-2 font-mono text-xs text-accent uppercase"><span aria-hidden="true" className="h-px flex-1 bg-primary/30" />Open<span className="sr-only"> case file</span></button></div>
+        <div className="mt-auto space-y-3"><ProjectLinks project={project} compact /><ActionButton as="button" variant="custom" type="button" data-case-file-trigger={`project:${project.id}`} aria-label={`Open case file: ${project.name}`} aria-haspopup="dialog" onClick={onOpen} className="project-enhancement flex min-h-11 w-full items-center gap-2 font-mono text-xs text-accent uppercase"><span aria-hidden="true" className="h-px flex-1 bg-primary/30" />Open<span className="sr-only"> case file</span></ActionButton></div>
       </div>
     </article>
   </li>;
@@ -48,7 +48,7 @@ function ProjectSpotlight({ project, index, total, archiveIndex, archiveTotal, l
   }, []);
   return <aside ref={panel} aria-label="Project spotlight" className="project-spotlight relative min-w-0 self-start rounded-[1.75rem] border border-primary/16 bg-background/78 p-5 backdrop-blur-xl" data-active-project={project.id}>
     <TechnicalCorners padding={1} width={6} height={6} />
-    <div className="flex items-center justify-between gap-3"><Heading className="min-w-0 font-oswald text-3xl tracking-[.08em]">{project.name}</Heading><div className="project-enhancement flex shrink-0 gap-2"><IconButton label="Show previous project" disabled={total < 2} onClick={() => onRotate(-1)} className="rounded-full"><ArrowLeft size={16} aria-hidden="true" /></IconButton><IconButton label="Show next project" disabled={total < 2} onClick={() => onRotate(1)} className="rounded-full"><ArrowRight size={16} aria-hidden="true" /></IconButton></div></div>
+    <div className="flex items-center justify-between gap-3"><Heading className="min-w-0 font-oswald text-3xl tracking-[.08em]">{project.name}</Heading><div className="project-enhancement flex shrink-0 gap-2"><IconButton label="Show previous project" disabled={total < 2} onClick={() => onRotate(-1)} className="rounded-full"><PortfolioIcon name="ArrowLeft" size={16} /></IconButton><IconButton label="Show next project" disabled={total < 2} onClick={() => onRotate(1)} className="rounded-full"><PortfolioIcon name="ArrowRight" size={16} /></IconButton></div></div>
     <div key={project.id} className="project-spotlight-body mt-5 space-y-5"><ProjectImage project={project} index={archiveIndex} total={archiveTotal} sizes="(min-width: 1280px) 380px, 95vw" />
       {laneLabel && <p className="text-accent"><ProjectCounter index={index} total={total} label={laneLabel} /></p>}
       <p className="whitespace-pre-line text-sm leading-7 text-muted">{project.description}</p><ProjectStack skills={project.skills} /><ProjectLinks project={project} />
@@ -108,7 +108,7 @@ export function ProjectExplorer({ projects, lanes, defaultLane, journeyEnabled, 
           const next = event.currentTarget.open;
           if (!next && overflow.current?.querySelector("ul")?.contains(document.activeElement)) summary.current?.focus({ preventScroll: true });
           setState(previous => previous.laneId !== state.laneId || previous.expanded === next ? previous : { ...previous, expanded: next });
-        }}><summary ref={summary} className="mx-auto flex min-h-11 w-fit cursor-pointer items-center gap-2 border border-primary/30 bg-primary/10 px-6 py-3 font-comic font-bold uppercase tracking-wider hover:border-primary hover:bg-primary/20"><span className="archive-expand">EXPAND_ARCHIVE</span><span className="archive-collapse">COLLAPSE_ARCHIVE</span><ChevronDown size={16} aria-hidden="true" /></summary><ul className="mt-8 grid min-w-0 grid-cols-1 gap-8 md:grid-cols-2">{visible.slice(PREVIEW_COUNT).map(card)}</ul></details>}</> : <p className="text-muted">{emptyMessage}</p>}
+        }}><ActionButton as="summary" variant="custom" ref={summary} className="mx-auto flex min-h-11 w-fit cursor-pointer items-center gap-2 border border-primary/30 bg-primary/10 px-6 py-3 font-comic font-bold uppercase tracking-wider hover:border-primary hover:bg-primary/20"><span className="archive-expand">EXPAND_ARCHIVE</span><span className="archive-collapse">COLLAPSE_ARCHIVE</span><PortfolioIcon name="ChevronDown" size={16} /></ActionButton><ul className="mt-8 grid min-w-0 grid-cols-1 gap-8 md:grid-cols-2">{visible.slice(PREVIEW_COUNT).map(card)}</ul></details>}</> : <p className="text-muted">{emptyMessage}</p>}
     </div>
   </div>;
 }

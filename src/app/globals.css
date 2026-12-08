@@ -12,7 +12,7 @@
   --mono-6: #4291ff;
   --mono-7: #5ca0ff;
   --mono-8: #80b5ff;
-  --analog-1: #0febff;
+  --analog-1: #5784ff;
   --analog-2: #0f73ff;
   --analog-3: #230fff;
   --primary-color: var(--mono-4);
@@ -83,7 +83,7 @@
     --mono-7: #0051c2;
     --mono-8: #003580;
     --analog-1: #230fff;
-    --analog-3: #0febff;
+    --analog-3: #5784ff;
     --background: #000e23;
     --foreground: #cfe3ff;
     color-scheme: dark;
@@ -100,7 +100,7 @@
     --mono-7: #0051c2;
     --mono-8: #003580;
     --analog-1: #230fff;
-    --analog-3: #0febff;
+    --analog-3: #5784ff;
     --background: #000e23;
     --foreground: #cfe3ff;
     color-scheme: dark;

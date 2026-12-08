@@ -1,3 +1,4 @@
+import { ActionButton } from "@/components/ui/Buttons";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { getPortfolio } from "@/content/load";
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         {person && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: person }} />}
         <ThemeProvider defaultMode={site.themeDefault}>
           <MotionProvider defaultMode={presentation.motionDefault}>
-            <a className="skip-link" href="#main-content">Skip to content</a>
+            <ActionButton as="a" variant="custom" className="skip-link" href="#main-content">Skip to content</ActionButton>
             {children}
             <CinematicLayer animateFavicon={presentation.animatedFavicon} scenes={presentation.decorativeScenes} particles={presentation.particleDensity} favicon={site.favicon.variants.find(v => v.format === "png" && v.width === 32)?.src ?? site.favicon.src} />
           </MotionProvider>

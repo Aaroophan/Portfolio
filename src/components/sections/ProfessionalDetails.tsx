@@ -1,4 +1,5 @@
-import { Briefcase, Calendar, GraduationCap, MapPin } from "lucide-react";
+import { PortfolioIcon } from "@/components/ui/Buttons";
+
 import type { Education, Experience, Media } from "@/content/types";
 import { caseCounter } from "@/lib/format";
 import { ResponsiveMedia } from "../ui/ResponsiveMedia";
@@ -21,10 +22,10 @@ function RecordHeader({ item, headingLevel, compact = false }: { item: Professio
       <Logo media={record.logo} label={company} academic={item.kind === "education"} compact={compact} />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <Heading className={`font-comic font-bold tracking-wide break-words ${compact ? "text-2xl" : "text-lg uppercase md:text-xl"}`}>{record.title}</Heading>
-        <div className="flex flex-wrap items-center gap-2 font-comic text-base font-bold md:text-lg"><Meta icon={item.kind === "experience" ? <Briefcase size={16} className="text-accent" aria-hidden="true" /> : <GraduationCap size={20} className="text-accent" aria-hidden="true" />}>{company}</Meta>{item.kind === "experience" && item.record.jobType && <span className="rounded-sm border border-primary/30 px-2 py-0.5 text-sm font-normal text-accent">{item.record.jobType}</span>}</div>
+        <div className="flex flex-wrap items-center gap-2 font-comic text-base font-bold md:text-lg"><Meta icon={item.kind === "experience" ? <PortfolioIcon name="Briefcase" size={16} className="text-accent" /> : <PortfolioIcon name="GraduationCap" size={20} className="text-accent" />}>{company}</Meta>{item.kind === "experience" && item.record.jobType && <span className="rounded-sm border border-primary/30 px-2 py-0.5 text-sm font-normal text-accent">{item.record.jobType}</span>}</div>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 font-mono text-sm text-muted">
-          {item.kind === "experience" && <Meta icon={<MapPin size={14} aria-hidden="true" />}>{item.record.location}{item.record.locationType && <span className="ml-2">({item.record.locationType})</span>}</Meta>}
-          <span className="text-accent"><Meta icon={<Calendar size={14} aria-hidden="true" />}>{record.dateLabel}</Meta></span>
+          {item.kind === "experience" && <Meta icon={<PortfolioIcon name="MapPin" size={14} />}>{item.record.location}{item.record.locationType && <span className="ml-2">({item.record.locationType})</span>}</Meta>}
+          <span className="text-accent"><Meta icon={<PortfolioIcon name="Calendar" size={14} />}>{record.dateLabel}</Meta></span>
         </div>
       </div>
     </div>

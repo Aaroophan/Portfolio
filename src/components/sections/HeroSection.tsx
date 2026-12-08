@@ -1,11 +1,10 @@
 import type { Hero, Portfolio, Presentation } from "@/content/types";
 import { sectionFragment } from "@/lib/routes";
-import { ChevronDown } from "lucide-react";
+
 import { FadingBackground } from "../ui/FadingBackground";
 import { ExternalLink, PortfolioIcon } from "../ui/Buttons";
 import { TechnicalCorners } from "../ui/TechnicalCorners";
 import { MotionPauseToggle } from "../motion/MotionPauseToggle";
-import { SectionJump } from "../shell/SectionJump";
 import { FloatPanel } from "../motion/Surfaces";
 import { SplitReveal, Magnetic, ScrambleText } from "../motion/KineticText";
 import { BlueprintSlot } from "../scenes/SceneSlots";

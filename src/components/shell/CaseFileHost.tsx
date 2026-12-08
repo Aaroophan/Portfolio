@@ -1,11 +1,11 @@
 "use client";
 import { createContext, useContext, useMemo, useState, lazy, Suspense, Component, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, FileText } from "lucide-react";
+
 import { caseFileKey, type CaseFileIdentity, type CaseFileKind } from "@/lib/case-files";
 import { caseCounter } from "@/lib/format";
 import { useCaseFileUrl } from "./useCaseFileUrl";
 import { CaseFileDialog } from "../ui/CaseFileDialog";
-import { ActionButton, IconButton } from "../ui/Buttons";
+import { ActionButton, IconButton, PortfolioIcon } from "../ui/Buttons";
 import type { Education, Experience, Project } from "@/content/types";
 export type CaseFileDetail = {kind:"experience";record:Experience}|{kind:"education";record:Education}|{kind:"project";record:Project;index:number;total:number};
 export interface CaseFileEntry extends CaseFileIdentity { readonly detail: CaseFileDetail; }
@@ -29,7 +29,7 @@ export function CaseFileHost({ files, children }: { files: readonly CaseFileEntr
   const { open, replace, close } = controller;
   const context = useMemo<Controller>(() => ({ selected, open, replace, close, setProjectOrder }), [selected, open, replace, close]);
   const isProject = selected?.kind === "project";
-  const navigation = selected && siblings.length > 1 ? <div className="flex items-center justify-between gap-3 border-t border-primary/20 pt-3"><IconButton label="Previous case file" onClick={() => controller.replace(caseFileKey(siblings[(index - 1 + siblings.length) % siblings.length]))}><ArrowLeft size={18} aria-hidden="true" />{isProject && <span className="hidden sm:inline">Previous</span>}</IconButton><span className="font-mono text-xs text-muted">{caseCounter(index + 1)} / {caseCounter(siblings.length)}</span><IconButton label="Next case file" onClick={() => controller.replace(caseFileKey(siblings[(index + 1) % siblings.length]))}>{isProject && <span className="hidden sm:inline">Next</span>}<ArrowRight size={18} aria-hidden="true" /></IconButton></div> : null;
+  const navigation = selected && siblings.length > 1 ? <div className="flex items-center justify-between gap-3 border-t border-primary/20 pt-3"><IconButton label="Previous case file" onClick={() => controller.replace(caseFileKey(siblings[(index - 1 + siblings.length) % siblings.length]))}><PortfolioIcon name="ArrowLeft" size={18} />{isProject && <span className="hidden sm:inline">Previous</span>}</IconButton><span className="font-mono text-xs text-muted">{caseCounter(index + 1)} / {caseCounter(siblings.length)}</span><IconButton label="Next case file" onClick={() => controller.replace(caseFileKey(siblings[(index + 1) % siblings.length]))}>{isProject && <span className="hidden sm:inline">Next</span>}<PortfolioIcon name="ArrowRight" size={18} /></IconButton></div> : null;
   return <Context.Provider value={context}>
     {children}
     <CaseFileDialog open={!!selected} title={selected?.title ?? "Case file"} onClose={controller.close} contentKey={selected ? caseFileKey(selected) : undefined} fallbackFocusSelector={isProject ? "[data-project-spotlight-open]" : undefined} footer={navigation}>
@@ -40,5 +40,5 @@ export function CaseFileHost({ files, children }: { files: readonly CaseFileEntr
 export function CaseFileTrigger({ kind, id, children = "Open case file" }: { kind: CaseFileKind; id: string; children?: ReactNode }) {
   const { open } = useCaseFiles();
   const key = caseFileKey({ kind, id });
-  return <ActionButton data-case-file-trigger={key} aria-haspopup="dialog" onClick={() => open(key)}><FileText size={16} aria-hidden="true" />{children}</ActionButton>;
+  return <ActionButton data-case-file-trigger={key} aria-haspopup="dialog" onClick={() => open(key)}><PortfolioIcon name="FileText" size={16} />{children}</ActionButton>;
 }

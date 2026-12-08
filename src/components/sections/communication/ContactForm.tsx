@@ -1,18 +1,18 @@
 "use client";
 import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
-import { Mail, MessageSquare, Send, User } from "lucide-react";
+
 import { CONTACT_LIMITS, composeEmail, validateContactDraft, type ContactDraft, type ContactField, type DraftErrors } from "@/lib/compose-email";
 import { CopyAction } from "../../ui/CopyAction";
-import { ExternalLink } from "../../ui/Buttons";
+import { ExternalLink, PortfolioIcon, ActionButton } from "../../ui/Buttons";
 import { TechnicalCorners } from "../../ui/TechnicalCorners";
 
 const subscribe = () => () => {};
 const initial: ContactDraft = { name: "", email: "", subject: "", message: "" };
 const fields = [
-  { key: "name", label: "Name", placeholder: "Your Name", icon: User, type: "text", autocomplete: "name" },
-  { key: "email", label: "Email", placeholder: "your@email.com", icon: Mail, type: "email", autocomplete: "email" },
-  { key: "subject", label: "Subject", placeholder: "What's this about?", icon: MessageSquare, type: "text", autocomplete: "off" },
-  { key: "message", label: "Message", placeholder: "How can I help you?", icon: MessageSquare, type: "text", autocomplete: "off" },
+  { key: "name", label: "Name", placeholder: "Your Name", icon: "User", type: "text", autocomplete: "name" },
+  { key: "email", label: "Email", placeholder: "your@email.com", icon: "Mail", type: "email", autocomplete: "email" },
+  { key: "subject", label: "Subject", placeholder: "What's this about?", icon: "MessageSquare", type: "text", autocomplete: "off" },
+  { key: "message", label: "Message", placeholder: "How can I help you?", icon: "MessageSquare", type: "text", autocomplete: "off" },
 ] as const;
 export function ContactForm({ destination, composeLabel, standalone }: { destination: string; composeLabel: string; standalone: boolean }) {
   const id = useId();
@@ -55,14 +55,14 @@ export function ContactForm({ destination, composeLabel, standalone }: { destina
           return <div key={key} className="space-y-2">
             <label htmlFor={inputId} className="ml-1 block font-inkfree font-bold tracking-widest text-muted">{label}</label>
             <div className="group relative">
-              <Icon aria-hidden="true" size={16} className={`pointer-events-none absolute left-4 ${key === "message" ? "top-4" : "top-1/2 -translate-y-1/2"} text-accent group-focus-within:text-foreground`} />
+              <PortfolioIcon name={Icon} size={16} className={`pointer-events-none absolute left-4 ${key === "message" ? "top-4" : "top-1/2 -translate-y-1/2"} text-accent group-focus-within:text-foreground`} />
               {key === "message" ? <textarea {...common} rows={4} onChange={event => update(key, event.target.value)} className={`${common.className} resize-y`} /> : <input {...common} type={type} onChange={event => update(key, event.target.value)} />}
               {key !== "message" && <span aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 size-2 -translate-y-1/2 rounded-full bg-primary/30 group-focus-within:bg-primary" />}
             </div>
             {errors[key] && <p id={`${inputId}-error`} className="text-sm font-medium text-foreground" role="alert">{errors[key]}</p>}
           </div>;
         })}
-        <button type="submit" className="contact-submit group relative flex min-h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-md bg-primary px-4 py-4 font-inkfree font-bold uppercase tracking-widest text-white hover:brightness-110"><span>{composeLabel}</span><Send size={20} aria-hidden="true" className="transition-transform group-hover:translate-x-1" /></button>
+        <ActionButton as="button" variant="custom" type="submit" className="contact-submit group relative flex min-h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-md bg-primary px-4 py-4 font-inkfree font-bold uppercase tracking-widest text-white hover:brightness-110"><span>{composeLabel}</span><PortfolioIcon name="Send" size={20} className="transition-transform group-hover:translate-x-1" /></ActionButton>
       </fieldset>
       <noscript><p className="mt-4 text-sm text-muted">JavaScript is needed to compose the draft. Use the direct email link above instead.</p></noscript>
       <div role="status" className={feedback === "idle" ? "sr-only" : "mt-5 rounded-lg border border-primary/20 bg-background/80 p-4 text-sm leading-relaxed"}>

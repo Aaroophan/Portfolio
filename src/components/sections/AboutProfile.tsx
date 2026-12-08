@@ -1,6 +1,7 @@
 "use client";
+import { ActionButton, PortfolioIcon } from "@/components/ui/Buttons";
 import { useState } from "react";
-import { ImageIcon, Play } from "lucide-react";
+
 import type { Media } from "@/content/types";
 import { ScrollImageExpansion } from "../motion/Surfaces";
 import { useMotionPolicy } from "../motion/MotionProvider";
@@ -26,9 +27,9 @@ export function AboutPortrait({ still, video, name, priority = false }: { still:
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
       </div>
     </ScrollImageExpansion>
-    {video && !unavailable && <button type="button" className="profile-video-toggle ui-action min-h-11 text-xs" data-variant="ghost" disabled={!selected && (mode !== "full" || !ambientEnabled)} aria-pressed={selected} onClick={() => setSelected(previous => !previous)}>
-      {selected ? <ImageIcon size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}{selected ? "Show portrait" : "Play profile video"}
-    </button>}
+    {video && !unavailable && <ActionButton as="button" magnetic={false} type="button" className="profile-video-toggle min-h-11 text-xs" variant="ghost" disabled={!selected && (mode !== "full" || !ambientEnabled)} aria-pressed={selected} onClick={() => setSelected(previous => !previous)}>
+      {selected ? <PortfolioIcon name="ImageIcon" size={15} /> : <PortfolioIcon name="Play" size={15} />}{selected ? "Show portrait" : "Play profile video"}
+    </ActionButton>}
     {unavailable && <p role="status" className="max-w-48 text-center font-mono text-xs text-muted">Profile video unavailable. Showing the portrait.</p>}
   </div>;
 }

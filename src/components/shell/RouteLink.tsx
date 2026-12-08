@@ -1,8 +1,7 @@
 "use client";
-import Link from "next/link";
-import type { ComponentProps } from "react";
+import { ActionButton, type ActionRouteProps } from "@/components/ui/Buttons";
 import { requestRouteFocus } from "./route-focus";
 /** Keep real native hrefs, but focus the destination heading on deliberate client navigation. */
-export function RouteLink({ href, onNavigate, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
-  return <Link {...props} href={href} prefetch={false} onNavigate={event => { onNavigate?.(event); requestRouteFocus(href); }} />;
+export function RouteLink({ href, onNavigate, ...props }: Omit<ActionRouteProps, "as">) {
+  return <ActionButton as="link" variant="custom" {...props} href={href} prefetch={false} onNavigate={event => { onNavigate?.(event); requestRouteFocus(href); }} />;
 }

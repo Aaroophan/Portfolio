@@ -2,6 +2,8 @@
 
 Single-owner, JSON-driven portfolio visually based on GildedIn. Issues 1–10 provide the nine original sections, static routes, accessible discovery controls, live Medium Blog, and optional cinematic effects. The final production target is exported HTML, CSS, JavaScript and media without a runtime application server. Issue 10 supplies the build, publication gates, security policy, SEO and release handoff; **the production release remains pending domain approval, dependency remediation and a successful build in the pinned environment**.
 
+All UI actions and Lucide icons now use the shared `ActionButton` and `PortfolioIcon` contract (see `docs/design-system.md`).
+
 ## Setup (Windows / PowerShell)
 
 The exact Node/npm pair from the corrected Issue 1 project is unchanged: **Node 24.14.0, npm 11.12.1**. Extract this archive to a clean directory containing both `package.json` and `package-lock.json`. Preserve the supplied lockfile and `public/media` folder. No `.env`, database or service credentials are required. The source font families are bound using `next/font/google`; first compilation requires Google Fonts connectivity, with font files self-hosted in the resulting static export. The media/content pipeline remains offline-capable.

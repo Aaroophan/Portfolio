@@ -1,12 +1,12 @@
 "use client";
 import { SplitReveal, Magnetic, ScrambleText } from "../motion/KineticText";
-import Link from "next/link";
+
 import { usePathname } from "next/navigation";
-import { Info, Menu, Moon, Sun } from "lucide-react";
+
 import { useEffect, useId, useRef, useState } from "react";
 import type { NavigationItem } from "@/content/types";
 import { sectionFromPath, sectionHref } from "@/lib/routes";
-import { PortfolioIcon } from "../ui/Buttons";
+import { PortfolioIcon, ActionButton } from "../ui/Buttons";
 import { CaseFileDialog } from "../ui/CaseFileDialog";
 import { ThemePreferences } from "../ui/ThemeToggle";
 import { useTheme } from "../providers/ThemeProvider";
@@ -53,22 +53,22 @@ export function Header({ slug, ownerName, navigation, info }: HeaderProps) {
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
   const closeOverlay = () => setOverlay(null);
-  const ThemeIcon = resolved === "dark" ? Moon : Sun;
+  const ThemeIcon = resolved === "dark" ? "Moon" : "Sun";
   return <>
     <header ref={header} data-portfolio-header data-scrolled={scrolled} className="portfolio-header fixed inset-x-0 top-0 z-50 border-b font-inkfree font-bold">
       <div className="header-inner container mx-auto flex min-w-0 items-center justify-between px-4 sm:px-6">
-        <Link href={homeHref} prefetch={false} onNavigate={() => requestRouteFocus(homeHref)} aria-label={`${ownerName} — Home`} className="header-brand min-w-0 rounded-sm px-2 font-oswald text-2xl font-bold tracking-tight" data-motion="brand">
+        <ActionButton as="link" variant="custom" href={homeHref} prefetch={false} onNavigate={() => requestRouteFocus(homeHref)} aria-label={`${ownerName} — Home`} className="header-brand min-w-0 rounded-sm px-2 font-oswald text-2xl font-bold tracking-tight" data-motion="brand">
           <SplitReveal text={slug} />
-        </Link>
+        </ActionButton>
         <nav aria-label="Portfolio navigation" className="header-desktop-nav hidden min-w-0 items-center xl:flex">
-          {navigation.map(item => { const selected = item.key === active; return <Link key={item.key} href={item.href} prefetch={false} onNavigate={() => requestRouteFocus(item.href)} aria-current={selected ? home ? "location" : "page" : undefined} className={`header-nav-link group relative flex items-center whitespace-nowrap rounded-sm text-base ${selected ? "font-semibold text-accent" : "text-foreground/80 hover:text-accent"}`} data-motion="navigation">
+          {navigation.map(item => { const selected = item.key === active; return <ActionButton as="link" variant="custom" key={item.key} href={item.href} prefetch={false} onNavigate={() => requestRouteFocus(item.href)} aria-current={selected ? home ? "location" : "page" : undefined} className={`header-nav-link group relative flex items-center whitespace-nowrap rounded-sm text-base ${selected ? "font-semibold text-accent" : "text-foreground/80 hover:text-accent"}`} data-motion="navigation">
             {item.icon && <PortfolioIcon name={item.icon} size={16} className={selected ? "text-accent" : "text-foreground/70 group-hover:text-accent"} />}<span className="header-nav-label"><Magnetic><ScrambleText text={item.label} /></Magnetic></span><span aria-hidden="true" className="header-nav-underline" />
-          </Link>; })}
+          </ActionButton>; })}
         </nav>
         <div className="header-actions flex shrink-0 items-center">
-          <button type="button" className="header-action header-theme" aria-label={`Switch to ${resolved === "dark" ? "light" : "dark"} theme`} onClick={toggle}><ThemeIcon size={20} aria-hidden="true" /></button>
-          <button type="button" className="header-action header-info" aria-label="Information and preferences" aria-haspopup="dialog" onClick={() => setOverlay({ path: pathname, kind: "info" })}><Info size={23} aria-hidden="true" /></button>
-          <button type="button" className="header-action header-menu xl:hidden" aria-label="Open menu" aria-haspopup="dialog" aria-controls={drawerId} aria-expanded={open === "menu"} onClick={() => setOverlay({ path: pathname, kind: "menu" })}><Menu size={28} aria-hidden="true" /></button>
+          <ActionButton as="button" variant="custom" type="button" className="header-action header-theme" aria-label={`Switch to ${resolved === "dark" ? "light" : "dark"} theme`} onClick={toggle}><PortfolioIcon name={ThemeIcon} size={20} /></ActionButton>
+          <ActionButton as="button" variant="custom" type="button" className="header-action header-info" aria-label="Information and preferences" aria-haspopup="dialog" onClick={() => setOverlay({ path: pathname, kind: "info" })}><PortfolioIcon name="Info" size={23} /></ActionButton>
+          <ActionButton as="button" variant="custom" type="button" className="header-action header-menu xl:hidden" aria-label="Open menu" aria-haspopup="dialog" aria-controls={drawerId} aria-expanded={open === "menu"} onClick={() => setOverlay({ path: pathname, kind: "menu" })}><PortfolioIcon name="Menu" size={28} /></ActionButton>
         </div>
       </div>
       <ScrollProgress pathname={pathname} />

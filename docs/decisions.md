@@ -149,3 +149,7 @@ Shared alternating timeline, source square connectors, three-item native disclos
 - Use CSP hashes for inline scripts and same-origin chunks, not unrestricted inline script execution. Inline styles remain necessary for motion/CSS variables. Full browser verification of the exported CSP is pending. No visitor telemetry or storage of contact form values.
 - Graphics tiers use session-local timing/resource heuristics, not telemetry or device identity. Shared renderer remains optional; no performance or WCAG conformance certification is claimed.
 - No final Next.js `out/` is supplied because actual compilation requires the pinned dependencies and build-time fonts. The generated artifact and security review remain release blockers. See `docs/production-release.md`.
+
+## Post-Issue 10: shared action and icon consolidation
+
+All native buttons, internal/external anchors, Next route links and details summaries now render through `ActionButton`. Existing adapters remain compatible; all direct Lucide UI icon usage has moved to `PortfolioIcon`. The custom variant preserves specialized control geometry, while typed native props and React 19 refs preserve event/focus behavior. The finite icon registry includes the previously direct imports. ESLint prevents new direct bypasses. No owner content, media, dependency version, route, production configuration or scene behavior was intentionally changed.

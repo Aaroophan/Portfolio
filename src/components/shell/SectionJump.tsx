@@ -1,4 +1,5 @@
 "use client";
+import { ActionButton } from "@/components/ui/Buttons";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useMotionPolicy } from "../motion/MotionProvider";
 export function SectionJump({ fragment, children, className }: { fragment: string; children: ReactNode; className?: string }) {
@@ -11,7 +12,7 @@ export function SectionJump({ fragment, children, className }: { fragment: strin
     window.addEventListener("scrollend", clear);
     return () => { window.removeEventListener("popstate", clear); window.removeEventListener("scrollend", clear); clear(); if (frame.current !== undefined) cancelAnimationFrame(frame.current); };
   }, []);
-  return <a href={`#${fragment}`} className={className} onClick={event => {
+  return <ActionButton as="a" variant="custom" href={`#${fragment}`} className={className} onClick={event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
     const target = document.getElementById(fragment);
     if (!target) return;
@@ -19,5 +20,5 @@ export function SectionJump({ fragment, children, className }: { fragment: strin
     // Keep the native anchor/history operation; focus the real target after its default action.
     if (frame.current !== undefined) cancelAnimationFrame(frame.current);
     frame.current = requestAnimationFrame(() => { target.focus({ preventScroll: true }); });
-  }}>{children}</a>;
+  }}>{children}</ActionButton>;
 }

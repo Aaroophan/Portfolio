@@ -1,0 +1,54 @@
+name: Static portfolio artifact
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      production:
+        description: 'Build an indexable, audited production artifact (approved main branch only)'
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Pin npm and install dependencies
+        run: |
+          npm install --global npm@11.12.1
+          npm ci
+      - name: Install media preparation tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Create noindex preview export
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.production != true }}
+        run: npm run build
+      - name: Create audited production export
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.production == true }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          npm run release
+      - name: Upload immutable static artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            out/
+            .release/build-report.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

@@ -9,16 +9,18 @@
   },
   "packageManager": "npm@11.12.1",
   "scripts": {
-    "dev": "npm run prepare:portfolio && next dev --hostname 127.0.0.1",
-    "build": "npm run prepare:portfolio && next build",
-    "preview": "http-server out -a 127.0.0.1 -p 3000 -c-1 -d false -i false",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "prepare:portfolio": "node scripts/prepare-portfolio.mjs",
     "prepare:content": "npm run prepare:portfolio",
     "prepare:media": "npm run prepare:portfolio",
     "import:media": "node scripts/import-media.mjs",
-    "refresh:blog": "node scripts/refresh-blog.mjs"
+    "refresh:blog": "node scripts/refresh-blog.mjs",
+    "release": "node scripts/release.mjs",
+    "audit:release": "npm audit --audit-level=high"
   },
   "dependencies": {
     "next": "16.2.4",
@@ -38,7 +40,6 @@
     "eslint": "9.39.1",
     "eslint-config-next": "16.0.6",
     "typescript": "5.9.3",
-    "http-server": "14.1.1",
     "sharp": "0.34.5",
     "@types/three": "0.182.0"
   },

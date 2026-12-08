@@ -104,3 +104,8 @@ When adding a real content field, update the strict Zod schema, explicit public 
 ### Issue 9 presentation extension
 
 `Presentation.AnimatedFavicon` is an optional boolean (defaults to `true`). `DecorativeScenes`, `ParticleDensity`, `ProjectJourney` and `SkillsMode` govern the cinematic layer. No other content fields change.
+
+
+## Production publication
+
+The approved canonical origin is `Site.Origin` plus `Site.OriginApproved`. Approval alone does not index a preview; use `npm run release` after the security audit passes. Keep all private reference details out of the committed authoring document. The generated `src/content/generated/social-card.json` describes a derived 1200×630 share image; do not edit it or duplicate content into it. Update the approved profile/share media or SEO description through the root JSON. See `production-release.md` for publication and rollback.

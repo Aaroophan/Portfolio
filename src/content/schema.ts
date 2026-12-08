@@ -6,7 +6,7 @@ const requiredText = z.string().refine(s => s.trim().length > 0, "Expected nonbl
 const text = z.string();
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase stable IDs with hyphens").max(160);
 const slug = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/, "Expected a safe case-sensitive owner route segment")
-  .refine(s => !["images", "media", "icons", "scenes", "_next"].includes(s.toLowerCase()), "Reserved route segment");
+  .refine(s => !["images", "media", "icons", "scenes", "share", "_next"].includes(s.toLowerCase()), "Reserved route segment");
 const href = text.refine(safeHref, "Expected an approved HTTPS, mailto or tel destination without credentials");
 const https = text.refine(s => safeHttps(s) && !hasCredentialQuery(s), "Expected HTTPS URL without credentials");
 const media = text.refine(isMediaSource, "Expected safe local asset path or HTTPS media URL without credentials");

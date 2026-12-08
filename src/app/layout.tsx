@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { getPortfolio } from "@/content/load";
+import { personJsonLd } from "@/content/structured-data";
 import { portfolioMetadata } from "@/content/metadata";
 import "./globals.css";
 import { fontVariables } from "./fonts";
@@ -22,7 +23,9 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const { site, presentation } = getPortfolio();
+  const portfolio = getPortfolio();
+  const { site, presentation } = portfolio;
+  const person = personJsonLd(portfolio);
   return (
     <html lang={site.language} data-theme-default={site.themeDefault} data-theme={site.themeDefault === "system" ? undefined : site.themeDefault} data-motion-mode={presentation.motionDefault === "reduced" ? "reduced" : undefined} suppressHydrationWarning className={fontVariables}>
       <head>
@@ -31,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <script src="/theme-init.js" />
       </head>
       <body>
+        {person && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: person }} />}
         <ThemeProvider defaultMode={site.themeDefault}>
           <MotionProvider defaultMode={presentation.motionDefault}>
             <a className="skip-link" href="#main-content">Skip to content</a>

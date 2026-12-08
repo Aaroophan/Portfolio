@@ -19,14 +19,20 @@ function same(a:SceneSlot|null,b:SceneSlot|null) {return a===b || (!!a && !!b &&
 function sceneId(value:string|undefined):value is SceneId{return value==="hero-blueprint-core"||value==="skills-orbit"||value==="contact-globe";}
 /** Single stable portal container: switching chapters moves the same renderer between slots. */
 export function SceneHost({ enabled }: {enabled:boolean}) {
-  const pathname=usePathname(), chapter=useActiveChapter(), {mode,ambientEnabled}=useMotionPolicy(), {resolved}=useTheme();
-  const [slot,setSlot]=useState<SceneSlot|null>(null),[mount,setMount]=useState<HTMLDivElement|null>(null),[idle,setIdle]=useState(false),[quality,setQuality]=useState(3),[failed,setFailed]=useState(false),[ready,setReady]=useState(false),[rendererAllowed,setRendererAllowed]=useState(false);
+  const pathname=usePathname(), chapter=useActiveChapter(), {mode,ambientEnabled,graphicsTier:quality,reportGraphicsPressure,reportGraphicsHealthy,graphicsFallback}=useMotionPolicy(), {resolved}=useTheme();
+  const [slot,setSlot]=useState<SceneSlot|null>(null),[mount,setMount]=useState<HTMLDivElement|null>(null),[idle,setIdle]=useState(false),[failed,setFailed]=useState(false),[ready,setReady]=useState(false),[rendererAllowed,setRendererAllowed]=useState(false);
   const readySlot=useRef<HTMLElement|null>(null), lastSlot=useRef<HTMLElement|null>(null);
   const active = enabled && mode==="full" && ambientEnabled && !failed && quality>0;
-  const onLost=useCallback(()=>setFailed(true),[]),onDegrade=useCallback(()=>setQuality(q=>Math.max(0,q-1)),[]),onReady=useCallback(()=>setReady(true),[]);
+  const onLost=useCallback(()=>{setFailed(true);graphicsFallback();},[graphicsFallback]),onDegrade=reportGraphicsPressure,onReady=useCallback(()=>setReady(true),[]);
   // One container and one idle gate per document, never one WebGL root per section.
   useEffect(()=>{const el=document.createElement("div");el.className="shared-scene-renderer";el.setAttribute("aria-hidden","true");setMount(el);return()=>el.remove();},[]);
-  useEffect(()=>{if(!active)return;const timer=window.setTimeout(()=>setIdle(true),700);return()=>clearTimeout(timer);},[active]);
+  useEffect(()=>{
+    if(!active){setIdle(false);return;}
+    let timer=0;let cancelled=false;
+    const start=()=>{timer=window.setTimeout(()=>{if(!cancelled)setIdle(true);},1200);};
+    if(document.readyState==="complete")start();else window.addEventListener("load",start,{once:true});
+    return()=>{cancelled=true;clearTimeout(timer);window.removeEventListener("load",start);};
+  },[active]);
   useEffect(()=>{
     if(!active||!idle){setSlot(null);return;}
     let raf=0;
@@ -66,5 +72,5 @@ export function SceneHost({ enabled }: {enabled:boolean}) {
   useEffect(()=>{if(!renderSlot)setReady(false);},[renderSlot]);
   useEffect(()=>()=>{if(lastSlot.current)delete lastSlot.current.dataset.rendererReady;},[]);
   // A renderer failure or sustained frame-budget violation is a session fallback, not a retry loop.
-  return mount&&renderSlot?createPortal(<SceneBoundary onFailure={onLost}><Suspense fallback={null}><SceneCanvas slot={renderSlot} quality={quality} light={resolved==="light"} onDegrade={onDegrade} onLost={onLost} onReady={onReady}/></Suspense></SceneBoundary>,mount):null;
+  return mount&&renderSlot?createPortal(<SceneBoundary onFailure={onLost}><Suspense fallback={null}><SceneCanvas slot={renderSlot} quality={quality} light={resolved==="light"} onDegrade={onDegrade} onHealthy={reportGraphicsHealthy} onLost={onLost} onReady={onReady}/></Suspense></SceneBoundary>,mount):null;
 }

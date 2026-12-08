@@ -28,3 +28,6 @@ Thumbs.db
 # Versioned media derivatives and manifest are deliberately committed.
 # Never commit a private backup of the original portfolio import.
 /assets/private/
+
+# Export report and local release artifacts; publish only out/.
+/.release/

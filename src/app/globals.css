@@ -482,3 +482,39 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:1px;pointer-ev
 :root[data-motion-mode="full"][data-motion-paused="false"] .hero-composition:focus-within { opacity:1; }
 .journey-stage[data-journey-manual="true"] .journey-native-label { display:inline; }
 .journey-stage[data-journey-manual="true"] .journey-cinematic-label { display:none; }
+
+/* Issue 10: accessible semantic accents, narrow layout, and capability fallbacks. */
+:where(button,a,input,textarea,select,summary,[tabindex]):focus-visible { scroll-margin-block: calc(var(--header-height) + .5rem) 1rem; }
+.contact-submit { background: #0051c2; }
+.contact-input { border-color: var(--control-border); }
+.contact-input::placeholder { color: var(--text-muted); opacity: 1; }
+.contact-input:focus-visible { outline-color: var(--focus-ring); }
+.header-nav-link[aria-current] { color: var(--text-accent); }
+.header-brand { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .header-inner { gap: .25rem; padding-inline: max(.5rem, env(safe-area-inset-left)) max(.5rem, env(safe-area-inset-right)); }
+  .header-brand { font-size: clamp(1.125rem, 5.4vw, 1.5rem); padding-inline: .25rem; }
+  .header-actions { gap: 0; }
+  .header-brand .kinetic-word { display: inline; white-space: normal; overflow-wrap: anywhere; }
+  .mobile-nav-panel { padding-inline: 1rem; }
+  .mobile-nav-panel nav a { padding: .75rem; }
+  .case-dialog > .technical-surface { padding-inline: 1rem; }
+}
+@media (max-height: 600px), (pointer: coarse) {
+  .hero-stage, .journey-stage { min-height: 0; }
+  .scene-drag-target { touch-action: auto; }
+  .scene-control-row .ui-icon-button { min-width: 44px; min-height: 44px; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .hero-dossier, .mobile-nav-panel, .case-dialog > .technical-surface, .project-spotlight, .professional-card { background: var(--background); }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid Highlight !important; }
+  .contact-input, .ui-action, .header-action { border: 1px solid ButtonText; }
+  .header-nav-link[aria-current], [aria-pressed="true"], [aria-selected="true"] { outline: 2px solid Highlight; }
+  .chapter-particles, .shared-scene-renderer, .kinetic-cursor, .technical-grid { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

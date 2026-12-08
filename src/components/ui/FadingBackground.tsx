@@ -89,7 +89,7 @@ function BackgroundSequence({ media, holdMs, fadeMs }: FadingBackgroundProps) {
         const ticket = incoming ? pending?.ticket : undefined;
         const showIncoming = incoming && fading && active;
         return <div key={index} className="hero-photo-slot absolute inset-0" data-incoming={incoming ? "true" : "false"} data-show={showIncoming ? "true" : "false"} data-active={active ? "true" : "false"}>
-          <ResponsiveMedia media={asset} sizes="100vw" priority={index === 0 && current === 0 && !incoming} eager fit="cover" playVideo={!reduced && !incoming && active && !playbackFailed && mode === "full"} loop={media.length === 1}
+          <ResponsiveMedia media={asset} sizes="100vw" priority={index === 0 && current === 0 && !incoming && state.ticket === 0} eager fit="cover" playVideo={!reduced && !incoming && active && !playbackFailed && mode === "full"} loop={media.length === 1}
             onReady={ticket === undefined ? undefined : () => setState(previous => previous.pending?.ticket === ticket && !previous.pending.ready ? { ...previous, pending: { ...previous.pending, ready: true } } : previous)}
             onMediaUnavailable={() => setState(previous => {
               if (ticket !== undefined && previous.pending?.ticket === ticket) {

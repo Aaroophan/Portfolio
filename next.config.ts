@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
 };
 
 export default nextConfig;

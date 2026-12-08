@@ -1,6 +1,6 @@
-# Static portfolio — Issue 8
+# Static portfolio — Issue 10
 
-Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1–8. The source-faithful shared header, footer, navigation, static routes and section composition are now in place. Hero and About now use the source-specific dossier layouts, fading photography, profile media and About tabs. Experience, Education and References now use the source-inspired professional timelines and consent-aware dossiers. Projects and Skills use the original discovery surfaces. Blog and Contact now use the completed source-style article archive and static email-composition workflow. Cinematic motion and production publishing follow in Issues 9–10. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
+Single-owner, JSON-driven portfolio visually based on GildedIn. Issues 1–10 provide the nine original sections, static routes, accessible discovery controls, live Medium Blog, and optional cinematic effects. The final production target is exported HTML, CSS, JavaScript and media without a runtime application server. Issue 10 supplies the build, publication gates, security policy, SEO and release handoff; **the production release remains pending domain approval, dependency remediation and a successful build in the pinned environment**.
 
 ## Setup (Windows / PowerShell)
 
@@ -22,7 +22,7 @@ npm run build
 npm run preview
 ```
 
-Stop the dev server before starting preview. `npm run build` calls `next build` after preparation; Next exports `out/`. `npm run preview` serves that directory on loopback using the pinned static HTTP server, not `next start`. `npm run prepare:content` and `npm run prepare:media` are aliases for the same complete preparation, so one step cannot accidentally leave mismatched content and media. `npm run lint` and `npm run typecheck` remain ordinary development tools; no test framework is added.
+Stop the dev server before starting preview. `npm run build` prepares content, calls `next build`, then hardens and verifies `out/`. It creates a noindex preview export and a private `.release/build-report.json`. `npm run preview` serves that directory using the local Node static server on loopback, not `next start`. `npm run prepare:content` and `npm run prepare:media` are aliases for the same complete preparation, so one step cannot accidentally leave mismatched content and media. `npm run lint` and `npm run typecheck` remain ordinary development tools; no test framework is added.
 
 ## Media tools
 
@@ -116,10 +116,19 @@ docs/                                # implementation and operational documentat
 - [Architecture](docs/architecture.md), [decisions and verification](docs/decisions.md)
 - [Original migration map](docs/migration-map.md), [source component inventory](docs/source-component-inventory.md), [motion direction](docs/motion-direction.md)
 
-No dependency or engine changes were introduced in Issue 8 or its live-blog correction; the optional RSS refresh uses Python 3.10+ (prefer a maintained current release). The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; full dependency installation, Next.js build, semantic TypeScript checking and browser verification could not be completed here. Source syntax/local imports, CSS parsing and all 313 media hashes were checked. Previously reported npm vulnerabilities remain a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
+## Production release
 
-All nine base sections are implemented; the original content, privacy flags, routes and prepared media are unchanged. The supplied blog snapshot is empty; runtime refresh now loads actual articles when the public feed service is reachable. Issue 9 adds the cinematic layer, shared optional 3D renderer, particles, kinetic text, pointer interactions, and animated favicon. Final production optimization follows in Issue 10. This development project is not a public production release.
+Read [production release and maintenance](docs/production-release.md) before publishing. The supplied `Site.OriginApproved` remains false. Confirm the actual HTTPS domain and publication decisions in `portfolio.json`, review/update vulnerable dependencies, and commit the reviewed lockfile. Then:
 
-### Cinematic layer (Issue 9)
+```powershell
+npm ci
+npm run audit:release
+npm run release
+npm run preview
+```
 
-See [docs/cinematic-layer.md](docs/cinematic-layer.md) for effect ownership, fallbacks, settings and known constraints. The existing Info motion preferences and Hero pause control govern the entire optional layer. Issue 9 adds Three.js and React Three Fiber to the pinned dependency lock, so run `npm ci` again after extracting the complete project. No separate service or GPU is required to read or navigate the static portfolio.
+The release command refuses publication if the origin is unapproved, the audit cannot be retrieved or high/critical vulnerabilities remain. A failed release removes the local output so it cannot be uploaded accidentally. An audited, approved production build emits only the public static artifact to `out/`; upload that folder, not the repository or `.release/`. The optional GitHub Actions workflow produces build artifacts, not deployments. Cloudflare Pages Direct Upload is documented as one compatible host, not an approved destination. Keep the prior successful release artifact for rollback.
+
+The generated 1200×630 social preview uses existing public identity and prepared media. The live Blog stays enabled by default, with saved articles as fallback; no new articles were fabricated. The optional explicit snapshot refresh requires Python 3.10+; ordinary builds do not require it. See [cinematic layer](docs/cinematic-layer.md) for scene ownership and motion settings, and [production release](docs/production-release.md) for the shared graphics-quality budget.
+
+**Current limitations:** The exact Node/npm requirements are unchanged. The obsolete `http-server` dependency and its exclusive dependency closure were removed, but all retained resolved versions remain unchanged. The previously reported dependency findings have not been fully remediated. Registry and pinned toolchain access were unavailable for the implementation, so full Next.js export, full semantic checking, browser/CSP compatibility and performance measurements are not verified. No deploy or DNS change has been performed. The archive contains the complete source, not a claimed successfully generated `out/`.

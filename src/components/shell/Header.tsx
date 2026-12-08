@@ -57,12 +57,12 @@ export function Header({ slug, ownerName, navigation, info }: HeaderProps) {
   return <>
     <header ref={header} data-portfolio-header data-scrolled={scrolled} className="portfolio-header fixed inset-x-0 top-0 z-50 border-b font-inkfree font-bold">
       <div className="header-inner container mx-auto flex min-w-0 items-center justify-between px-4 sm:px-6">
-        <Link href={homeHref} prefetch={false} onNavigate={() => requestRouteFocus(homeHref)} aria-label={`${ownerName} — Home`} className="header-brand min-w-0 shrink-0 rounded-sm px-2 font-oswald text-2xl font-bold tracking-tight" data-motion="brand">
+        <Link href={homeHref} prefetch={false} onNavigate={() => requestRouteFocus(homeHref)} aria-label={`${ownerName} — Home`} className="header-brand min-w-0 rounded-sm px-2 font-oswald text-2xl font-bold tracking-tight" data-motion="brand">
           <SplitReveal text={slug} />
         </Link>
         <nav aria-label="Portfolio navigation" className="header-desktop-nav hidden min-w-0 items-center xl:flex">
-          {navigation.map(item => { const selected = item.key === active; return <Link key={item.key} href={item.href} prefetch={false} onNavigate={() => requestRouteFocus(item.href)} aria-current={selected ? home ? "location" : "page" : undefined} className={`header-nav-link group relative flex items-center whitespace-nowrap rounded-sm text-base ${selected ? "font-semibold text-primary" : "text-foreground/80 hover:text-primary"}`} data-motion="navigation">
-            {item.icon && <PortfolioIcon name={item.icon} size={16} className={selected ? "text-primary" : "text-foreground/70 group-hover:text-primary"} />}<span className="header-nav-label"><Magnetic><ScrambleText text={item.label} /></Magnetic></span><span aria-hidden="true" className="header-nav-underline" />
+          {navigation.map(item => { const selected = item.key === active; return <Link key={item.key} href={item.href} prefetch={false} onNavigate={() => requestRouteFocus(item.href)} aria-current={selected ? home ? "location" : "page" : undefined} className={`header-nav-link group relative flex items-center whitespace-nowrap rounded-sm text-base ${selected ? "font-semibold text-accent" : "text-foreground/80 hover:text-accent"}`} data-motion="navigation">
+            {item.icon && <PortfolioIcon name={item.icon} size={16} className={selected ? "text-accent" : "text-foreground/70 group-hover:text-accent"} />}<span className="header-nav-label"><Magnetic><ScrambleText text={item.label} /></Magnetic></span><span aria-hidden="true" className="header-nav-underline" />
           </Link>; })}
         </nav>
         <div className="header-actions flex shrink-0 items-center">
@@ -75,7 +75,7 @@ export function Header({ slug, ownerName, navigation, info }: HeaderProps) {
     </header>
     <MobileNav id={drawerId} open={open === "menu"} navigation={navigation} active={active} home={home} onClose={closeOverlay} />
     <CaseFileDialog open={open === "info"} title="Information" size="compact" closeLabel="Close information" onClose={closeOverlay}>
-      <p className="font-comic leading-relaxed">{info}</p><ThemePreferences /><MotionPreferences />
+      <p className="font-comic leading-relaxed">{info}</p><p className="text-sm text-muted">Preferences stay on this device. The contact form prepares a local email draft; no message is stored by this site. Live blog updates use RSS2JSON and Medium image hosts when enabled.</p><ThemePreferences /><MotionPreferences />
     </CaseFileDialog>
   </>;
 }

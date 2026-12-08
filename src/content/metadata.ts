@@ -2,6 +2,8 @@ import "server-only";
 import type { Metadata } from "next";
 import type { Media, Portfolio, SectionKey } from "./types";
 import { getPortfolio } from "./load";
+import { mayIndex } from "./publication";
+import socialCard from "./generated/social-card.json";
 import { canonicalSectionUrl } from "@/lib/routes";
 
 function imageMime(format: Media["variants"][number]["format"]) {
@@ -32,11 +34,6 @@ function descriptionFor(portfolio: Portfolio, section: SectionKey): string {
     default: return `${sectionTitles[section]} — ${hero.name}`;
   }
 }
-function shareAsset(media: Media | undefined) {
-  if (!media || media.kind !== "image") return undefined;
-  const variant = media.variants.filter(v => ["jpeg", "png", "webp"].includes(v.format)).sort((a,b) => b.width - a.width)[0];
-  return variant ? { url: variant.src, width: variant.width, height: variant.height, alt: media.alt } : undefined;
-}
 /** The approved domain is the only authority for absolute canonical, sitemap and OG URLs. */
 export function portfolioMetadata(section: SectionKey): Metadata {
   const portfolio = getPortfolio();
@@ -44,7 +41,7 @@ export function portfolioMetadata(section: SectionKey): Metadata {
   const title = site.sectionSEO[section]?.title ?? (section === "home" ? site.seo.title ?? hero.name : `${sectionTitles[section]} | ${hero.name}`);
   const description = descriptionFor(portfolio, section);
   const canonical = site.originApproved ? canonicalSectionUrl(site.origin, owner.slug, section) : undefined;
-  const image = site.originApproved ? shareAsset(site.shareImage ?? site.profileImage) : undefined;
+  const image = site.originApproved ? { url: socialCard.src, width: socialCard.width, height: socialCard.height, alt: socialCard.alt } : undefined;
   const openGraph = { title, description, siteName: site.brand, type: "website" as const, ...(canonical ? { url: canonical } : {}), ...(image ? { images: [image] } : {}) };
   return {
     ...(site.originApproved ? { metadataBase: new URL(site.origin) } : {}),
@@ -54,7 +51,6 @@ export function portfolioMetadata(section: SectionKey): Metadata {
     openGraph,
     twitter: { card: image ? "summary_large_image" : "summary", title, description, ...(image ? { images: [{ url: image.url, alt: image.alt }] } : {}) },
     icons: faviconMetadata(site.favicon), manifest: "/manifest.webmanifest",
-    // Issue 10 alone lifts development noindex after the full design and owner approval.
-    robots: { index: false, follow: false },
+    robots: { index: mayIndex(site.originApproved), follow: mayIndex(site.originApproved) },
   };
 }

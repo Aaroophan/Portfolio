@@ -16,7 +16,6 @@ export function HeroSection({ model, presentation, caseLabel, aboutLabel }: Hero
   const nameParts = model.name.trim().split(/\s+/);
   return <section id={sectionFragment("home")} tabIndex={-1} data-section-anchor className="portfolio-hero relative isolate flex min-h-svh items-center justify-center font-mono" aria-labelledby="hero-name">
     <FadingBackground media={model.backgrounds} holdMs={presentation.heroHoldMs} fadeMs={presentation.heroFadeMs} />
-    {presentation.decorativeScenes && <div aria-hidden="true" className="hero-scene-slot pointer-events-none absolute inset-0 z-[1]" data-scene-id="hero-blueprint-core" />}
     <div className="hero-composition container relative z-10 mx-auto grid min-w-0 items-center px-4 sm:px-6" data-motion="hero-composition">
       <div className="hero-breathing-space" aria-hidden="true" />
       <div className="hero-dossier-column flex min-w-0 flex-col items-center justify-center">

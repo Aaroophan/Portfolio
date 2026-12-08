@@ -139,3 +139,13 @@ Shared alternating timeline, source square connectors, three-item native disclos
 - Bound the Hero overlap and project journey by actual viewport geometry. The journey drives native horizontal scroll instead of a translated duplicate track, so manual/keyboard scrolling stays coherent.
 - The native cursor, semantic document, existing motion preferences and live Blog behavior are retained. The schema accepts optional `Presentation.AnimatedFavicon` (default true).
 - Scene performance limits are policy, not measured results; GPU behavior and full build remain unverified in this environment. Issue 10 handles production budgets and outstanding security/deployment work. See `docs/cinematic-layer.md`.
+
+
+## Issue 10 decisions and release blockers
+
+- Keep the original Node 24.14.0 / npm 11.12.1 pins and all retained dependency resolutions. Remove the obsolete `http-server` and its 20 exclusive packages; replace it with a loopback Node preview server. Registry access is unavailable, so no current audit or safe dependency-upgrade resolution is claimed. Known security findings require owner-side remediation and an audit before an indexable release.
+- The proposed origin remains unapproved; no domain/host is selected on the owner's behalf. Use noindex default builds and explicitly audited production releases. Cloudflare Pages headers and a manual artifact upload workflow are provided; no credentials, deployment or DNS mutation.
+- Generate a fingerprinted 1200×630 public identity share card. Keep the original JSON, biography, contact policy, live Blog and media assets unchanged. Do not publish private originals, unapproved reference contacts, raw JSON, source maps or source code. The old availability prose remains ordinary content, not a status badge.
+- Use CSP hashes for inline scripts and same-origin chunks, not unrestricted inline script execution. Inline styles remain necessary for motion/CSS variables. Full browser verification of the exported CSP is pending. No visitor telemetry or storage of contact form values.
+- Graphics tiers use session-local timing/resource heuristics, not telemetry or device identity. Shared renderer remains optional; no performance or WCAG conformance certification is claimed.
+- No final Next.js `out/` is supplied because actual compilation requires the pinned dependencies and build-time fonts. The generated artifact and security review remain release blockers. See `docs/production-release.md`.

@@ -1,0 +1,28 @@
+# Dependencies and build output
+/node_modules/
+/.next/
+/out/
+/coverage/
+/next-env.d.ts
+*.tsbuildinfo
+
+# Generated media / tooling cache (Issue 2)
+/.cache/
+/.tmp/
+/public/media/*
+!/public/media/.gitkeep
+*.part
+*.download
+
+# Secrets and local machine configuration
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/
+/.vercel/

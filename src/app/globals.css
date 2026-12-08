@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Original GildedIn tokens. Issue 3 binds the actual local font assets. */
+:root {
+  --mono-0: #003580;
+  --mono-1: #0051c2;
+  --mono-2: #005bdb;
+  --mono-3: #0066f5;
+  --mono-4: #0f73ff;
+  --mono-5: #2982ff;
+  --mono-6: #4291ff;
+  --mono-7: #5ca0ff;
+  --mono-8: #80b5ff;
+  --analog-1: #0febff;
+  --analog-2: #0f73ff;
+  --analog-3: #230fff;
+  --primary-color: var(--mono-4);
+  --background: #e7f1ff;
+  --foreground: #000e23;
+  --font-geist-sans: Geist, Arial, Helvetica, sans-serif;
+  --font-geist-mono: "Geist Mono", Consolas, "Courier New", monospace;
+  --font-oswald-source: Oswald, "Arial Narrow", Arial, sans-serif;
+  --font-roboto: Roboto, Arial, Helvetica, sans-serif;
+  --font-comic-sans: "Comic Sans MS", "Comic Sans", cursive;
+  --font-consolas-source: Consolas, "Courier New", monospace;
+  --font-mistral-source: Mistral, "Brush Script MT", cursive;
+  --font-inkfree-source: "Ink Free", "Segoe Script", "Comic Sans MS", cursive;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary-color);
+  --color-mono-0: var(--mono-0);
+  --color-mono-1: var(--mono-1);
+  --color-mono-2: var(--mono-2);
+  --color-mono-3: var(--mono-3);
+  --color-mono-4: var(--mono-4);
+  --color-mono-5: var(--mono-5);
+  --color-mono-6: var(--mono-6);
+  --color-mono-7: var(--mono-7);
+  --color-mono-8: var(--mono-8);
+  --color-analog-1: var(--analog-1);
+  --color-analog-2: var(--analog-2);
+  --color-analog-3: var(--analog-3);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-geist: var(--font-geist-sans);
+  --font-oswald: var(--font-oswald-source);
+  --font-comic: var(--font-comic-sans);
+  --font-consolas: var(--font-consolas-source);
+  --font-mistral: var(--font-mistral-source);
+  --font-inkfree: var(--font-inkfree-source);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mono-0: #80b5ff;
+    --mono-1: #5ca0ff;
+    --mono-2: #4291ff;
+    --mono-3: #2982ff;
+    --mono-5: #0066f5;
+    --mono-6: #005bdb;
+    --mono-7: #0051c2;
+    --mono-8: #003580;
+    --analog-1: #230fff;
+    --analog-3: #0febff;
+    --background: #000e23;
+    --foreground: #cfe3ff;
+    color-scheme: dark;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 100; top: 0.5rem; left: 0.5rem; padding: 0.75rem; background: var(--background); color: var(--foreground); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+@media (max-width: 640px) {
+  .font-comic, .font-inkfree { font-family: var(--font-roboto), sans-serif; }
+}

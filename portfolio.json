@@ -1,0 +1,990 @@
+{
+  "User": {
+    "Name": "Aaroophan",
+    "Email": "arophn@gmail.com",
+    "Image": "https://lh3.googleusercontent.com/a/ACg8ocKFREq6gPLX131GgkLrWmKmLAtZV2uY1wDigmIdbm6lNT3GJdajbA=s96-c",
+    "Provider": "google",
+    "Role": "User",
+    "PortfolioURL": "Aaroophan",
+    "CreatedAt": {
+      "$date": "2026-04-27T16:35:20.343Z"
+    },
+    "UpdatedAt": {
+      "$date": "2026-10-17T22:27:05.782Z"
+    }
+  },
+  "Hero": {
+    "ID": "1775636482-AaroophanVaratharajan",
+    "Title": "Hello, I'm",
+    "Image": "/images/Aaroophan-Main.png",
+    "Greeting": "I am",
+    "Name": "Aaroophan Varatharajan",
+    "Tagline": "I design and build metadata-driven, AI-enabled web platforms using UI runtimes, reusable component systems, orchestration layers, REST APIs, event-driven workflows, and architectures.",
+    "Tags": [
+      "Animation Enthusiast",
+      "Full Stack Software Engineer",
+      "Metadata-Driven Systems",
+      "MSc in Computer Science (In Progress)",
+      "Next.js, React, JavaScript/TypeScript",
+      "C# (.NET), Node.js, Python (FastAPI)",
+      "T-SQL, PostgreSQL, MongoDB",
+      "Blog Writer",
+      "Agile Team Player"
+    ],
+    "Links": [
+      {
+        "Name": "LinkedIn",
+        "Icon": "Linkedin",
+        "Href": "https://www.linkedin.com/in/aaroophan/"
+      },
+      {
+        "Name": "GitHub",
+        "Icon": "Github",
+        "Href": "https://github.com/Aaroophan"
+      },
+      {
+        "Name": "Instagram",
+        "Icon": "Instagram",
+        "Href": "https://www.instagram.com/aaroophan/?theme=dark"
+      },
+      {
+        "Name": "Medium",
+        "Icon": "PenLine",
+        "Href": "https://medium.com/@aaroophan"
+      },
+      {
+        "Name": "Email",
+        "Icon": "Mail",
+        "Href": "mailto:arophn@gmail.com"
+      },
+      {
+        "Name": "Phone",
+        "Icon": "Smartphone",
+        "Href": "https://wa.me/+94768505131"
+      },
+      {
+        "Name": "Resume",
+        "Icon": "FileText",
+        "Href": "https://docs.google.com/document/d/1DfQIxQo6b5PwLa1kKXoS7bUM2pUMsKIY5_GTlorXpzk/edit?usp=sharing"
+      }
+    ],
+    "Backgrounds": [
+      "/images/BG_1-min.JPG",
+      "/images/BG_2-min.JPG",
+      "/images/BG_3-min.JPG",
+      "/images/BG_4-min.JPG",
+      "/images/BG_5-min.JPG",
+      "/images/BG_6-min.JPG",
+      "/images/BG_7-min.JPG",
+      "/images/BG_8-min.JPG",
+      "/images/BG_9-min.JPG",
+      "/images/BG_10-min.JPG",
+      "/images/BG_11-min.mp4"
+    ],
+    "Images": [
+      "/images/Profile_8-min.mp4"
+    ],
+    "URL": "Aaroophan",
+    "UpdatedAt": {
+      "$date": "2026-05-16T21:26:39.223Z"
+    }
+  },
+  "About": {
+    "Title": "Who Am I ?",
+    "Tagline": "Full Stack Software Engineer | MSc in CS (In Progress) | Metadata-Driven Platforms | Next.js, React, JavaScript/TypeScript • C# (.NET) • Node.js • Python (FastAPI) • T-SQL • PostgreSQL • MongoDB | Agile Team Player | Blog Writer",
+    "About": {
+      "Description": "Hi, I’m Aaroophan Varatharajan, a Full Stack Software Engineer with 2+ years of experience building scalable web platforms across customer engagement, finance, internal systems, and AI-driven products. I’m currently pursuing an MSc in Computer Science at the University of Moratuwa, with a focus on software architecture.\n\nMy work spans Next.js, React, and TypeScript frontends, combined with backend services using ASP.NET Core, FastAPI, NestJS, Node.js, Python, and SQL-based systems. I enjoy designing systems that are configurable, maintainable, and built around clean architecture rather than one-off hard-coded solutions.\n\nI have strong experience building metadata-driven platforms, dynamic UI runtimes, reusable CRUD engines, WYSIWYG configuration interfaces, secure API layers, and backend orchestration flows. In previous work, I contributed to a white-label Customer Engagement Platform where backend-defined schemas dynamically generated admin screens, workflow builders, messaging configurations, and operational interfaces.\n\nMy experience includes:\n\n• Building scalable full-stack applications using Next.js, React, TypeScript, FastAPI, NestJS, ASP.NET Core, and SQL databases\n• Designing metadata-driven CRUD engines and reusable UI frameworks for configurable admin platforms\n• Developing secure backend APIs with authentication, session handling, OAuth2, JWT, 2FA/TOTP, and HMAC-signed webhooks\n• Working with SQL Server, PostgreSQL, MongoDB, Redis, stored procedures, query optimization, and data modeling\n• Building event-driven and distributed workflows using RabbitMQ, background processing, dead-letter handling, logging, and observability\n• Managing cloud deployments, CI/CD pipelines, monitoring, and production-ready infrastructure across AWS, GCP, Vercel, Render, and Docker-based environments\n• Developing AI/ML-driven systems, intelligent workflows, local LLM experiments, and AI-assisted product features\n\nEarlier in my career, I also worked deeply with QA automation and testing infrastructure, including 1000+ Selenium-based UI test scenarios, regression testing workflows, and internal automation tools that helped teams ship features with more confidence.\n\nCore Technologies:\nNext.js • React • TypeScript • ASP.NET Core • FastAPI • NestJS • Node.js • Python • SQL Server • PostgreSQL • MongoDB • Redis • RabbitMQ • Docker • Jenkins • AWS • GCP • Selenium • OpenAI API • PyTorch\n\nI’m always interested in discussions around full-stack engineering, metadata-driven systems, platform architecture, distributed systems, AI-enabled products, and developer tooling.",
+      "Image": "/images/Aaroophan-Main.png"
+    },
+    "Values": [
+      {
+        "title": "Continuous Learning",
+        "description": "Always exploring new Skills and approaches",
+        "icon": "Brain",
+        "color": "from-blue-500 to-cyan-400"
+      },
+      {
+        "title": "Creative Problem Solving",
+        "description": "Finding elegant solutions to complex problems",
+        "icon": "Puzzle",
+        "color": "from-purple-500 to-pink-400"
+      },
+      {
+        "title": "Attention to Detail",
+        "description": "Focus on the small things that make a big difference",
+        "icon": "ZoomIn",
+        "color": "from-green-500 to-emerald-400"
+      },
+      {
+        "title": "Collaboration",
+        "description": "Strong believer in team synergy and shared knowledge",
+        "icon": "Users",
+        "color": "from-orange-500 to-amber-400"
+      }
+    ],
+    "Interests": [
+      {
+        "name": "Photography",
+        "level": 80,
+        "icon": "Camera",
+        "color": "from-blue-500 to-blue-300"
+      },
+      {
+        "name": "Movies",
+        "level": 100,
+        "icon": "Film",
+        "color": "from-green-500 to-green-300"
+      },
+      {
+        "name": "Music",
+        "level": 70,
+        "icon": "Music",
+        "color": "from-purple-500 to-purple-300"
+      },
+      {
+        "name": "Cooking",
+        "level": 45,
+        "icon": "ChefHat",
+        "color": "from-red-500 to-red-300"
+      },
+      {
+        "name": "Audiobooks",
+        "level": 90,
+        "icon": "Book",
+        "color": "from-amber-500 to-amber-300"
+      },
+      {
+        "name": "Cycling",
+        "level": 70,
+        "icon": "Bike",
+        "color": "from-indigo-500 to-indigo-300"
+      }
+    ],
+    "FunFacts": [
+      {
+        "icon": "Coffee",
+        "fact": "Can't start the day without coffee",
+        "color": "from-amber-600 to-orange-500"
+      },
+      {
+        "icon": "Music",
+        "fact": "Codes better with Lo-fi beats",
+        "color": "from-purple-600 to-pink-500"
+      },
+      {
+        "icon": "Notebook",
+        "fact": "Avid learner on weekends",
+        "color": "from-green-600 to-emerald-500"
+      },
+      {
+        "icon": "Bike",
+        "fact": "Cycling enthusiast",
+        "color": "from-blue-600 to-cyan-500"
+      },
+      {
+        "icon": "Film",
+        "fact": "Watches 2-3 movies a week",
+        "color": "from-red-600 to-rose-500"
+      },
+      {
+        "icon": "CookingPot",
+        "fact": "Amateur chef at home",
+        "color": "from-violet-600 to-purple-500"
+      }
+    ],
+    "Day": [
+      {
+        "time": "🌅 6-9 AM",
+        "activity": "Morning routine & planning",
+        "color": "bg-blue-500"
+      },
+      {
+        "time": "💻 9-12 PM",
+        "activity": "Deep work & coding",
+        "color": "bg-purple-500"
+      },
+      {
+        "time": "🍽️ 12-1 PM",
+        "activity": "Lunch & quick walk",
+        "color": "bg-green-500"
+      },
+      {
+        "time": "🚀 1-5 PM",
+        "activity": "Collaboration & meetings",
+        "color": "bg-orange-500"
+      },
+      {
+        "time": "🎨 5-7 PM",
+        "activity": "Learning & side projects",
+        "color": "bg-pink-500"
+      },
+      {
+        "time": "🌙 7+ PM",
+        "activity": "Wind down & hobbies",
+        "color": "bg-indigo-500"
+      }
+    ],
+    "URL": "Aaroophan",
+    "UpdatedAt": {
+      "$date": "2026-05-16T21:19:35.338Z"
+    }
+  },
+  "Experience": {
+    "Title": "Career Timeline",
+    "Experiences": [
+      {
+        "Image": "https://lh3.googleusercontent.com/a/ACg8ocJ2kMfaELHRcampJRBiv7N5-f9lR4CwjNnG9eKK9_GK1Q89lyg=s192-c-mo",
+        "Title": "Founder",
+        "Company": "AxleRook",
+        "JobType": "Full-time",
+        "Location": "Colombo, Western Province, Sri Lanka",
+        "LocationType": "Remote",
+        "Date": "August 2026 - Present",
+        "Description": [
+          "axlerook.com",
+          "hello@axlerook.com",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "Image": "https://eldulabs.com/images/eldu-icon.png",
+        "Title": "Software Engineer",
+        "Company": "Eldu Labs",
+        "JobType": "Full-time",
+        "Location": "Colombo, Western Province, Sri Lanka",
+        "LocationType": "On-site",
+        "Date": "May 2026 - August 2025",
+        "Description": [
+          "Building scalable full-stack web applications using Next.js (React, TypeScript) and backend services with FastAPI and NestJS, with responsibility for architecture, implementation, and long-term maintainability.",
+          "Designing modular backend architectures with RESTful APIs, WebSocket-ready flows, async workflows, secure authentication, efficient data processing, and clean service-layer separation to support scalable product growth.",
+          "Modeling and optimizing relational database systems (SQL Server / PostgreSQL), focusing on query performance, schema normalization, data integrity, extensibility, and maintainable data architecture.",
+          "Managing cloud infrastructure and deployment strategy across AWS and GCP, implementing CI/CD pipelines, monitoring, and observability practices for production-grade systems.",
+          "Developing and integrating AI/ML-driven systems and intelligent workflow orchestration pipelines, enabling scalable, extensible, and maintainable feature development and system integration.",
+          "Collaborating with team members to deliver end-to-end features, taking ownership across  system architecture design, engineering decisions, implementation, documentation, and production deployment."
+        ]
+      },
+      {
+        "Image": "/images/MDZ_logo-min.JPG",
+        "Title": "Software Engineer",
+        "Company": "M Data Zone",
+        "JobType": "Full-time",
+        "Location": "Colombo, Western Province, Sri Lanka",
+        "LocationType": "On-site (US Hours)",
+        "Date": "September 2025 - May 2026",
+        "Description": [
+          "Architecting a metadata-driven white-label Customer Engagement Platform (CEP) built with Next.js, ASP.NET Core, and SQL Server, enabling brand-configurable campaign management, deep-link orchestration, analytics & role-based administration across environments.",
+          "Designed a metadata-driven CRUD engine with full UI and API lifecycle, where backend-defined schemas dynamically generate 20+ admin screens through a single Next.js route and component, eliminating hard-coded pages and accelerating feature delivery.",
+          "Developed a metadata-driven, permission-aware shared form engine and advanced UX framework powering WYSIWYG configuration for Workflow Builder, Push, In-App Messaging, and Deep Link configuration, featuring column resizing, drag-to-reorder, search, and filtering.",
+          "Developed a typed transport layer with ASP.NET Core between the Next.js frontend, SQL Server stored procedures, and external services, implementing stored-procedure-driven APIs, rotating session tokens, Twilio/TOTP-based 2FA, and HMAC-signed webhooks.",
+          "Implemented services within a distributed event pipeline for engagement channels, including Push and Deep Link APIs with RabbitMQ messaging, dead-letter handling, Serilog logging, and database-backed observability for reliable cross-service processing."
+        ]
+      },
+      {
+        "Image": "/images/MDZ_logo-min.JPG",
+        "Title": "Associate Software Engineer",
+        "Company": "M Data Zone",
+        "JobType": "Full-time",
+        "Location": "Colombo, Western Province, Sri Lanka",
+        "LocationType": "On-site (US Hours)",
+        "Date": "September 2024 - September 2025",
+        "Description": [
+          "Authored 100+ T-SQL queries and database objects with constraints and DB Mail notifications, improving data quality signals and reducing rework.",
+          "Troubleshot and resolved database issues using T-SQL, constraints, and defensive parsing reducing data-related downtime by ~20%.",
+          "Built 3 .NET Core CLI apps with Selenium for automated group/single test runs, screenshots, and logs cutting repeat manual effort by ~70%.",
+          "Automated 1000+ end-to-end UI scenarios with resilient selectors, enabling overnight suites and improving triage with evidence-rich artifacts.",
+          "Performed manual QA across 6+ projects (feature & regression), improving defect detection and reducing escaped bugs by ~30%.",
+          "Led onboarding for 2 employees through code walkthroughs, documentation, and demo suites reducing ramp-up time by ~40% within 4 weeks.",
+          "Documented software and database designs for 3+ system areas, improving cross-team collaboration and onboarding efficiency.",
+          "Collaborated across time zones with teams in Canada, US, and Sri Lanka on release planning, QA handoffs, and DB changes.",
+          "Managed 20+ Zendesk tickets weekly (triage, client communication, routing), improving response and resolution metrics by ~35%."
+        ]
+      },
+      {
+        "Image": "/images/afcplc_logo-min.JPG",
+        "Title": "Intern Software Engineer",
+        "Company": "Alliance Finance Company PLC",
+        "JobType": "Internship",
+        "Location": "Colombo, Western Province, Sri Lanka",
+        "LocationType": "On-site",
+        "Date": "Nov 2023 - Sep 2024",
+        "Description": [
+          "Developed and hosted a MERN stack application for report generation used by 5 departments, integrating Lime’s MongoDB and Finacle’s PostgreSQL.",
+          "Ensured data integrity by writing PostgreSQL and MongoDB scripts to validate backend data from Finacle against in-bank systems.",
+          "Performed manual testing on 40+ core-banking workflows including Customers, Savings, and Fixed Deposits, ensuring functional stability.",
+          "Created 500+ test cases and detailed QA documentation covering both predefined and new Lime workflows.",
+          "Identified, documented, and reported 30+ workflow bugs via JIRA performed regression testing after system updates.",
+          "Developed a sanction list module with database lookups and validation scripts collaborated with Legal & Compliance on risk score security setups.",
+          "Conducted UAT training sessions for 200+ users across AFC branches and provided continuous support post-deployment.",
+          "Trained 2 interns using customized guides and practical exercises reducing onboarding time by ~80%."
+        ]
+      }
+    ],
+    "URL": "Aaroophan",
+    "UpdatedAt": {
+      "$date": "2026-10-17T22:32:24.883Z"
+    }
+  },
+  "Education": {
+    "Title": "Academic Qualifications",
+    "Educations": [
+      {
+        "Image": "/images/UoM-min.JPG",
+        "Name": "University of Moratuwa",
+        "Title": "MSc in Computer Science",
+        "Date": "Jan 2026 - March 2028 (Present)",
+        "Description": [
+          "Software Architecture"
+        ]
+      },
+      {
+        "Image": "/images/UoB-min.JPG",
+        "Name": "University of Bedfordshire",
+        "Title": "BSc (Hons) Computer Science & Software Engineering",
+        "Date": "Sep 2023 - May 2024",
+        "Description": [
+          "Second Class, Upper Division"
+        ]
+      },
+      {
+        "Image": "/images/SCU-min.JPG",
+        "Name": "SLIIT City UNI",
+        "Title": "Higher Diploma in Information Technology",
+        "Date": "May 2021 - Jun 2023",
+        "Description": [
+          "Dean's List Award (GPA - 3.8 / 4.0) "
+        ]
+      },
+      {
+        "Image": "/images/SMC-min.JPG",
+        "Name": "St. Michael's College",
+        "Title": "High School",
+        "Date": "Jan 2006 - Aug 2019",
+        "Description": []
+      },
+      {
+        "Image": "https://firebasestorage.googleapis.com/v0/b/digital-c-a0939.firebasestorage.app/o/home%2Fhero%2Fimage.png?alt=media&token=64386499-d186-4c29-af75-a760fc88c847",
+        "Name": "The Computer Society of Sri Lanka (CSSL)",
+        "Title": "Associate Member (AMCSSL)",
+        "Date": "September 2026 - Present",
+        "Description": [
+          ""
+        ]
+      }
+    ],
+    "URL": "Aaroophan",
+    "UpdatedAt": {
+      "$date": "2026-10-17T22:35:05.107Z"
+    }
+  },
+  "Skills": {
+    "Title": "Skills",
+    "Description": "A full-stack engineering ecosystem shaped around metadata-driven platforms, dynamic UI runtimes, and secure distributed integrations.",
+    "Guidance": "Follow the infinite stream to inspect each engineering lane, then hover a skill to reveal its role in the platform.",
+    "Highlights": [
+      {
+        "Title": "Metadata-driven architecture",
+        "Description": "Build configurable platforms where schemas, workflows, and admin surfaces are rendered from runtime data instead of hard-coded screens.",
+        "Icon": "Layers3"
+      },
+      {
+        "Title": "Secure transport layers",
+        "Description": "Typed APIs and backend services that connect storage, identity, messaging, and third-party systems without losing observability.",
+        "Icon": "ShieldCheck"
+      },
+      {
+        "Title": "Delivery with confidence",
+        "Description": "Automation-first engineering with CI, testing, deployment tooling, and feedback loops that keep changes reliable as products scale.",
+        "Icon": "Rocket"
+      }
+    ],
+    "Skills": [
+      [
+        "Experience Layer",
+        "Dynamic UI runtimes, workflow builders, and operator-facing interfaces that stay configurable without feeling generic.",
+        [
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+            "Next.js",
+            "Powers the app shell, routing, and server-client composition for portfolio and platform-facing experiences."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+            "React",
+            "Drives reusable interactive components and runtime-rendered surfaces for complex UI flows."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+            "TypeScript",
+            "Keeps large frontends safe and navigable when interfaces are generated from metadata."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+            "Tailwind CSS",
+            "Shapes fast-moving UI systems with consistent tokens, rapid iteration, and responsive control."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+            "Redux Toolkit",
+            "Coordinates predictable client state for dynamic builders, forms, and admin tooling."
+          ],
+          [
+            "https://cdn.simpleicons.org/framer/0F73FF",
+            "Framer Motion",
+            "Adds intentional motion and feedback without sacrificing clarity in utility-driven interfaces."
+          ]
+        ]
+      ],
+      [
+        "Platform Core",
+        "Typed backend services and orchestration layers that turn configuration into reliable product behavior.",
+        [
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg",
+            "ASP.NET Core",
+            "Builds the service layer behind configurable systems, messaging flows, and enterprise integrations."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg",
+            "C#",
+            "Implements strongly typed business logic and backend contracts for large application surfaces."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
+            "FastAPI",
+            "Supports lightweight Python services, automation endpoints, and AI-adjacent workflows."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+            "Python",
+            "Used for integrations, automation, data-heavy utilities, and service-side experimentation."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+            "Node.js",
+            "Handles supporting services and JavaScript tooling around full-stack product delivery."
+          ],
+          [
+            "https://cdn.simpleicons.org/openapiinitiative/0F73FF",
+            "OpenAPI",
+            "Keeps service contracts explicit so frontends, QA, and integrations move with fewer surprises."
+          ]
+        ]
+      ],
+      [
+        "Data and Messaging",
+        "Persistence, queues, and event flow across the parts of a system that need to stay in sync.",
+        [
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg",
+            "SQL Server",
+            "Supports stored-procedure driven enterprise workflows and operational application data."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+            "PostgreSQL",
+            "Provides relational depth for products that need robust querying and transactional safety."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+            "MongoDB",
+            "Fits flexible content, document-heavy data, and rapidly evolving application models."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
+            "Redis",
+            "Speeds up stateful workflows with caching, fast lookups, and transient coordination."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg",
+            "RabbitMQ",
+            "Moves events across distributed features so background processing stays reliable and observable."
+          ],
+          [
+            "https://cdn.simpleicons.org/socketdotio/0F73FF",
+            "Event Channels",
+            "Represents the real-time and asynchronous glue used to connect configurable product behavior."
+          ]
+        ]
+      ],
+      [
+        "Delivery and Quality",
+        "Tooling and automation that keep releases safe while preserving velocity across teams.",
+        [
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+            "Docker",
+            "Packages services and supporting infrastructure into reproducible environments."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg",
+            "Jenkins",
+            "Automates CI pipelines so testing and shipping stay dependable as systems grow."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg",
+            "Selenium",
+            "Drives large-scale UI automation to catch regressions before they reach users."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+            "GitHub",
+            "Anchors collaboration, reviews, and versioned delivery across codebases."
+          ],
+          [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
+            "Vercel",
+            "Deploys frontend experiences quickly with strong preview workflows and iteration speed."
+          ],
+          [
+            "https://cdn.simpleicons.org/render/0F73FF",
+            "Render",
+            "Supports pragmatic hosting for side projects, APIs, and proof-of-concept deployments."
+          ]
+        ]
+      ],
+      [
+        "Security and Integration",
+        "Identity, contracts, and trust boundaries that let enterprise systems talk safely to each other.",
+        [
+          [
+            "https://cdn.simpleicons.org/openid/0F73FF",
+            "OAuth / OIDC",
+            "Handles delegated identity flows and secure access boundaries across integrated systems."
+          ],
+          [
+            "https://cdn.simpleicons.org/jsonwebtokens/0F73FF",
+            "JWT",
+            "Encodes auth context and trusted claims between services and clients."
+          ],
+          [
+            "https://cdn.simpleicons.org/postman/0F73FF",
+            "Postman",
+            "Exercises and validates APIs quickly while refining contracts and edge cases."
+          ],
+          [
+            "https://cdn.simpleicons.org/swagger/0F73FF",
+            "Swagger",
+            "Documents endpoints so teams can move faster without losing clarity on request and response shape."
+          ],
+          [
+            "https://cdn.simpleicons.org/ngrok/0F73FF",
+            "Webhook Flows",
+            "Represents the signed callback and integration patterns used for external platform communication."
+          ],
+          [
+            "https://cdn.simpleicons.org/sentry/0F73FF",
+            "Observability",
+            "Captures what happened, where it failed, and how distributed flows behave in production."
+          ]
+        ]
+      ]
+    ],
+    "URL": "Aaroophan"
+  },
+  "Projects": {
+    "Title": "Personal Projects Archive",
+    "Description": "A growing archive of product experiments, internal tools, interactive systems, and delivery-focused builds shaped by the same engineering mindset behind the Skills section.",
+    "Guidance": "Shift between project lanes, spotlight a build, and inspect its brief, stack, links, and delivery context.",
+    "Highlights": [
+      {
+        "Title": "Product-minded builds",
+        "Description": "Projects are designed as complete experiences, not just isolated code samples, with attention to usability, polish, and delivery.",
+        "Icon": "Layers3"
+      },
+      {
+        "Title": "Full-stack range",
+        "Description": "The archive spans frontend systems, APIs, developer tools, automation, games, and enterprise integrations.",
+        "Icon": "ShieldCheck"
+      },
+      {
+        "Title": "Iteration at speed",
+        "Description": "Several builds were executed under tight time constraints without sacrificing clarity of scope or implementation quality.",
+        "Icon": "Rocket"
+      }
+    ],
+    "Lanes": [
+      [
+        "Developer Platforms",
+        "Tools, utilities, and configurable interfaces built to improve workflows for developers, creators, and operators.",
+        [
+          "HarkDB",
+          "OneWorkLoc",
+          "SkrinePlae",
+          "anaphora",
+          "SVG-ify",
+          "PixelPainter",
+          "Grid-ify"
+        ]
+      ],
+      [
+        "Interactive Systems",
+        "Games, simulations, and immersive interfaces where engagement, rules, and feedback loops are part of the engineering challenge.",
+        [
+          "Tic-Tac-Bot",
+          "Mend-Tale-Game",
+          "CIS-Domeytoe-Game",
+          "EveryMove",
+          "2D Animation Short"
+        ]
+      ],
+      [
+        "Applied Delivery",
+        "Business systems, assessments, and academic builds that solve practical problems under real deadlines and constraints.",
+        [
+          "AFC's LOD Web Application",
+          "LocDev",
+          "MovieList",
+          "BaratieBakery",
+          "TimeTicker"
+        ]
+      ]
+    ],
+    "Projects": [
+      {
+        "Image": "/images/HarkBase-min.JPG",
+        "Name": "HarkDB",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://harkdb.onrender.com"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/HarkDB"
+          }
+        ],
+        "Date": "July 2025",
+        "Description": "Lightweight Database-as-a-Service platform that provisions isolated SQLite databases per project through a FastAPI REST interface. Built as a monolithic service on Render with Redis for caching, locks, and background jobs, and Google Drive used for durable SQLite file storage.",
+        "Skills": "FastAPI, Python, SQLite, Redis, Pydantic, Google OAuth, Google Drive API"
+      },
+      {
+        "Image": "/images/OneWorkLoc-min.JPG",
+        "Name": "OneWorkLoc",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://OneWorkLoc.vercel.app"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/OneWorkLoc"
+          }
+        ],
+        "Date": "June 2025",
+        "Description": "Built a modern web application for encoding and sharing text, code, JSON, and diagrams through compact, versioned URLs. Enabled real-time content compression, syntax-highlighted code sharing, and diagram visualization—all accessible via shareable links without requiring user accounts or backend infrastructure. Focused on developer experience, responsive UI, and multi-format content support.",
+        "Skills": "Next.js 14, React, TypeScript, Tailwind CSS, Shadcn UI, Lucide, custom URL encoding, localStorage"
+      },
+      {
+        "Image": "/images/SkrinePlae-min.JPG",
+        "Name": "SkrinePlae",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://skrineplae.vercel.app"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/SkrinePlae"
+          }
+        ],
+        "Date": "June 2025",
+        "Description": "Built a modern, web-based screenwriting application with industry-standard formatting and a rich, interactive editor. Enabled users to create, edit, and manage multiple screenplays with persistent local storage, keyboard navigation, responsive design, and customizable theming. Focused on usability, professional formatting, and a seamless experience across devices—all without a backend.",
+        "Skills": "React, Next.js, TypeScript, Tailwind CSS, Radix UI, Lucide, localStorage, GitHub"
+      },
+      {
+        "Image": "/images/anaphora-min.JPG",
+        "Name": "anaphora",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://aaroophan.dev"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/GildedIn"
+          }
+        ],
+        "Date": "June 2025",
+        "Description": "Developed a fully customizable, data-driven portfolio system where each user has a unique URL and personalized content. Enabled real-time content updates, interactive animations, responsive layouts, and 3D visual elements—all without requiring code changes. Prioritized performance, accessibility, and seamless user experience across devices.",
+        "Skills": "Next.js, TypeScript, Tailwind, Framer-Motion, Redux, GitHub"
+      },
+      {
+        "Image": "/images/Tic-Tac-Bot-min.JPG",
+        "Name": "Tic-Tac-Bot",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://aaroophan.github.io/Tic-Tac-Bot/"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/Tic-Tac-Bot"
+          }
+        ],
+        "Date": "May 2025",
+        "Description": "Designed a strategy-driven Tic Tac Toe platform featuring Classic, Super, and Continuous game modes with AI opponents, adaptive difficulty, and AI vs AI simulations. Included innovative mechanics like decision-tree visualizations, interactive tutorials, and persistent play through dynamic board updates. Prioritized user engagement with responsive UI, intuitive controls, and a polished gameplay experience.",
+        "Skills": "React, TypeScript, Tailwind, Framer-Motion, GitHub"
+      },
+      {
+        "Image": "/images/Grid-ify-min.JPG",
+        "Name": "Grid-ify",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://aaroophan.github.io/Grid-ify/"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/Grid-ify"
+          }
+        ],
+        "Date": "May 2025",
+        "Description": "Built an interactive 3D spatial data editor that lets users input and visualize coordinates in real time. Designed a seamless experience where data entry (via a spreadsheet-style interface or raw input) instantly reflects in a dynamic 3D scene with support for point, line, and vector render modes. Enabled full control over axis naming, graph scaling, and scene manipulation, tailored for educators, engineers, and designers working with spatial data.",
+        "Skills": "React, TypeScript, Tailwind, Framer-Motion Three, Zod, GitHub"
+      },
+      {
+        "Image": "/images/SVG-ify-min.JPG",
+        "Name": "SVG-ify",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://aaroophan.github.io/SVG-ify/"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/SVG-ify"
+          }
+        ],
+        "Date": "May 2025",
+        "Description": "Built an API that converts text into clean, scalable SVGs with individual path elements per character. Enabled real-time font selection from web-safe and Google Fonts, with customizable styling, spacing, and persistent font preferences. Designed for easy integration into design tools with graceful fallbacks and high-quality vector output.",
+        "Skills": "React, TypeScript, Tailwind, FastAPI, Python, GitHub"
+      },
+      {
+        "Image": "/images/PixelPainter-min.JPG",
+        "Name": "PixelPainter",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://aaroophan.github.io/PixelPainter/"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/PixelPainter"
+          }
+        ],
+        "Date": "May 2025",
+        "Description": "Created an interactive web app for designing customizable pixel art icons using a grid-based editor. Enabled features like zoom, undo/redo, fill/erase tools, and export options for clean SVG files or React-ready JSX/TSX code. Included advanced customization (color palettes, stroke/size options), responsive UI, and local save/load functionality for a seamless design workflow.",
+        "Skills": "React, TypeScript, Tailwind, GitHub"
+      },
+      {
+        "Image": "/images/AFCLOD-min.JPG",
+        "Name": "AFC's LOD Web Application",
+        "Links": [],
+        "Date": "Jul 2024 - Jul 2024",
+        "Description": "Developed and implemented a new Letter of Demand (LOD) Web Application for Alliance Finance PLC's LIME banking solution in just one day using the MERN Stack and PostgreSQL. This secondary MERN Stack application integrates with Lime's MongoDB and Finacle's PostgreSQL databases to generate LOD issued details. The Audit and Legal teams use it to input parameters and produce a comprehensive LOD posting list in PDF format for their daily tasks.",
+        "Skills": "JavaScript, MongoDB, Express, React, Node, PostgreSQL, Bootstrap, Mongoose"
+      },
+      {
+        "Image": "/images/MT-min.JPG",
+        "Name": "Mend-Tale-Game",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://mend-tale-game.onrender.com/"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/Mend-Tale-Game"
+          },
+          {
+            "Name": "Demo",
+            "Icon": "play-circle",
+            "Href": "https://mend-tale-game.onrender.com/"
+          }
+        ],
+        "Date": "Dec 2023 - Apr 2024",
+        "Description": "The idea of MendTale is to develop a text-based adventure game website that analyses user's mood by utilizing machine learning and provide feedback through storytelling using Natural Language Processing to promote a sense of emotional-awareness among its users. By combining gaming, personal journaling, machine learning, and storytelling, users will be encouraged to interact with the platform regularly, turning this emotional-awareness promotion into an enjoyable and informative experience.",
+        "Skills": "JavaScript, Python, MongoDB, Express, React, Node, Flask, PyTorch, OpenAI, Bootstrap, Mongoose, GitHub"
+      },
+      {
+        "Image": "/images/Dom-min.JPG",
+        "Name": "CIS-Domeytoe-Game",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://cis-domeytoe-game.onrender.com/"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/CIS-Domeytoe-Game"
+          },
+          {
+            "Name": "Demo",
+            "Icon": "play-circle",
+            "Href": "https://www.youtube.com/watch?v=Q0trwCC5dgE"
+          }
+        ],
+        "Date": "Oct 2023 - Dec 2023",
+        "Description": "Developed the game 'Domeytoe' in MERN Stack to use the 'Tomato' API. This Computer Integrated Systems module assignment asks to reflect on various concepts, paradigms and architectures related to Software Development. Software design principles, event-driven programming, interoperability, and virtual identity.",
+        "Skills": "JavaScript, MongoDB, Express, React, Node, Bootstrap, Mongoose, GitHub"
+      },
+      {
+        "Image": "/images/LocDev-min.JPG",
+        "Name": "LocDev",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://loc-dev-assessment.onrender.com/"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/loc-dev-assessment"
+          }
+        ],
+        "Date": "Apr 2024 - Apr 2024",
+        "Description": "This one day project manages locations that control multiple devices, with a REST service and user interfaces for storing and displaying information about these locations and their associated devices. All data is securely stored in a MongoDB database.",
+        "Skills": "JavaScript, MongoDB, Express, React, Node, Bootstrap, Mongoose, GitHub"
+      },
+      {
+        "Image": "/images/ML-min.JPG",
+        "Name": "MovieList",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://3d2y-genin-com.stackstaging.com/"
+          }
+        ],
+        "Date": "Jun 2023 - Jun 2023",
+        "Description": "Developed a movie database website as a project to enhance my React skills. The website includes various functions such as the Home Page, Movie Page, Series Page, Search, Theme, Sign in, Sign up, Watchlist, Watch History, Dashboard, Profile, Edit Profile.",
+        "Skills": "HTML, JavaScript, CSS, SQL, PHP, VS Code, React, MySQL, phpMyAdmin, Bootstrap, GitHub"
+      },
+      {
+        "Image": "/images/EveryMoveProgress-min.JPG",
+        "Name": "EveryMove",
+        "Links": [
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/NeroBrutal/EveryMoveApp"
+          }
+        ],
+        "Date": "May 2023 - May 2023",
+        "Description": "Developed 'Progress' function of a fitness nutrition tracking android app for a gym's members as a group project for Higer Diploma in Information Technology. The Progress function combines progress tracking, chart visualization, data saving, and post management.",
+        "Skills": "Java, XML, Studio, Firebase, GitHub"
+      },
+      {
+        "Image": "/images/BB1-min.JPG",
+        "Name": "BaratieBakery",
+        "Links": [
+          {
+            "Name": "Link",
+            "Icon": "link",
+            "Href": "https://baratiebakery-asv.stackstaging.com/"
+          },
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/BaratieBakery"
+          }
+        ],
+        "Date": "Nov 2022 - Dec 2022",
+        "Description": "Developed an e-commerce website for a model bakery as a project for Higher Diploma in Information Technology. The website includes various pages such as the Home Page, Product Page, Search, Sign in, Sign up, Cart, Checkout Bill, Order History, Dashboard, Profile, Edit Profile, Admin Product Page (with options to Edit, Delete, and set Availability, exclusive to administrators), and Admin Add Product.",
+        "Skills": "HTML, CSS, JavaScript, jQuery, SQL, PHP, DreamWeaver, MySQL, phpMyAdmin, GitHub"
+      },
+      {
+        "Image": "/images/2D-min.JPG",
+        "Name": "2D Animation Short",
+        "Links": [
+          {
+            "Name": "Demo",
+            "Icon": "play-circle",
+            "Href": "https://www.youtube.com/watch?v=Q0trwCC5dgE"
+          }
+        ],
+        "Date": "Nov 2022 - Nov 2022",
+        "Description": "This is a 2D animation short video I animated as a part for a group project for Interactive Design Concepts & Practices module for Higer Diploma in Information Technology.",
+        "Skills": "Adobe Illustrator, After Effects"
+      },
+      {
+        "Image": "/images/TT-min.JPG",
+        "Name": "TimeTicker",
+        "Links": [
+          {
+            "Name": "GitHub",
+            "Icon": "github",
+            "Href": "https://github.com/Aaroophan/PaperClips"
+          }
+        ],
+        "Date": "May 2022 - Jun 2022",
+        "Description": "Developed a Java Swing application for a watch sales and repair shop. Implemented features for managing watch sales invoices, watch repair jobs, spare parts, and part suppliers. Developed functionality for allocating employees to repair jobs and generating monthly income and expense reports. Integrated ability to send notifications to suppliers when parts are out of stock and to customers when repair job is completed via email.",
+        "Skills": "Java, NetBeans IDE, MySQL, phpMyAdmin, GitHub"
+      }
+    ],
+    "URL": "Aaroophan",
+    "UpdatedAt": {
+      "$date": "2026-05-16T21:13:59.773Z"
+    }
+  },
+  "Blogs": {
+    "RSS": "https://medium.com/feed/@Aaroophan",
+    "URL": "Aaroophan"
+  },
+  "References": {
+    "Title": "References",
+    "References": [
+      {
+        "Name": "Lasintha Ferdinando",
+        "Education": "FCMA (UK), FIB (SL), MBA (UOC), CCM (FASEC), CGMA, GSLID MSc - IT & Strategic innovation (UK)",
+        "Job": "Managing Director",
+        "Company": "JKSE Consultants",
+        "Phone": "+94 77 759 0523",
+        "Email": "lasintha@jkseconsultants.com"
+      },
+      {
+        "Name": "Aruni Samaraweera",
+        "Education": null,
+        "Job": "Project Manager",
+        "Company": "Alliance Finance Company PLC",
+        "Phone": "+94 77 477 3665",
+        "Email": "aruni@alliancefinance.lk"
+      }
+    ],
+    "URL": "Aaroophan"
+  },
+  "Contact": {
+    "Title": "Get In Touch",
+    "Contact": {
+      "Email": "mailto:arophn@gmail.com",
+      "Phone": "https://wa.me/+94768505131",
+      "Location": "Colombo, Sri Lanka.",
+      "Message": "I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, drop a message and I'll get back to you!"
+    },
+    "URL": "Aaroophan"
+  }
+}

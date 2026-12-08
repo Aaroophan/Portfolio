@@ -43,7 +43,7 @@ jobs:
           test "$GITHUB_REF" = refs/heads/main
           npm run release
       - name: Upload immutable static artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: portfolio-${{ github.sha }}-${{ github.run_id }}
           path: |

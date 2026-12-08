@@ -253,7 +253,7 @@
     "Title": "Career Timeline",
     "Experiences": [
       {
-        "Image": "https://lh3.googleusercontent.com/a/ACg8ocJ2kMfaELHRcampJRBiv7N5-f9lR4CwjNnG9eKK9_GK1Q89lyg=s192-c-mo",
+        "Image": "/images/AR_logo-min.JPG",
         "Title": "Founder",
         "Company": "AxleRook",
         "JobType": "Full-time",
@@ -270,7 +270,7 @@
         ]
       },
       {
-        "Image": "https://eldulabs.com/images/eldu-icon.png",
+        "Image": "/images/ELDU_logo-min.JPG",
         "Title": "Software Engineer",
         "Company": "Eldu Labs",
         "JobType": "Full-time",
@@ -385,7 +385,7 @@
         "Description": []
       },
       {
-        "Image": null,
+        "Image": "/images/CSSL-min.JPG",
         "Name": "The Computer Society of Sri Lanka (CSSL)",
         "Title": "Associate Member (AMCSSL)",
         "Date": "September 2026 - Present",

@@ -58,7 +58,7 @@ export function KineticInteractions() {
         const step = Math.floor((now - item.start) / 65);
         if (step !== item.last) { item.last = step; const pool = /[a-z]/.test(item.original) ? small : field; node.dataset.glyph = pool[Math.floor(random() * pool.length)]; }
       }
-      if (full && pointerKnown && halo) { cx += (x-cx)*.22; cy += (y-cy)*.22; halo.style.transform = `translate3d(${cx}px,${cy}px,0)`; }
+      if (full && pointerKnown && halo) { cx += (x-cx); cy += (y-cy); halo.style.transform = `translate3d(${cx}px,${cy}px,0)`; }
       if (magnet && !magnet.isConnected) magnet = magnetHit = null;
       if (tilt && !tilt.isConnected) tilt = null;
       ax += (mx-ax)*.23; ay += (my-ay)*.23; rx += (tx-rx)*.19; ry += (ty-ry)*.19;

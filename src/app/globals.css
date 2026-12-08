@@ -421,8 +421,15 @@ section[id], [data-section-anchor] { scroll-margin-top: var(--header-height); }
 .kinetic-character[data-glyph]::after { content: attr(data-glyph); position:absolute; inset:0; display:grid; place-content:center; color:var(--mono-4); pointer-events:none; text-shadow:0 0 8px var(--mono-4); }
 .magnet-inner { display:inline-flex; min-width:0; align-items:center; justify-content:center; gap:inherit; translate:var(--magnet-x,0px) var(--magnet-y,0px); }
 :is(.header-action,.footer-social,.ui-action,.contact-submit) svg { translate:var(--magnet-x,0px) var(--magnet-y,0px); }
-.kinetic-cursor { position:fixed; z-index:55; top:0; left:0; width:0; height:0; pointer-events:none; opacity:0; transition:opacity .14s; }
+.kinetic-cursor { position:fixed; z-index:55; top:0; left:0; width:0; height:0; pointer-events:none; opacity:0; transition:opacity .08s; }
 .kinetic-cursor[data-visible="true"] { opacity:.85; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-motion-mode="full"][data-motion-paused="false"] *,
+  :root[data-motion-mode="full"][data-motion-paused="false"] *::before,
+  :root[data-motion-mode="full"][data-motion-paused="false"] *::after { cursor: none !important; }
+  :root[data-motion-mode="full"][data-motion-paused="false"] :is(input, textarea, [contenteditable="true"]) { cursor: text !important; }
+  :root[data-motion-mode="full"][data-motion-paused="false"] select { cursor: default !important; }
+}
 .kinetic-cursor::before { content:""; position:absolute; width:124px; height:124px; inset:-62px; background:radial-gradient(circle,rgba(15,115,255,.13),transparent 67%); border-radius:50%; }
 .kinetic-cursor i { position:absolute; width:8px; height:8px; border-color:var(--mono-4); border-style:solid; border-width:0; }
 .kinetic-cursor i:nth-child(1){top:-14px;left:-14px;border-width:2px 0 0 2px;border-top-left-radius:4px}.kinetic-cursor i:nth-child(2){top:-14px;right:-14px;border-width:2px 2px 0 0;border-top-right-radius:4px}.kinetic-cursor i:nth-child(3){bottom:-14px;left:-14px;border-width:0 0 2px 2px;border-bottom-left-radius:4px}.kinetic-cursor i:nth-child(4){bottom:-14px;right:-14px;border-width:0 2px 2px 0;border-bottom-right-radius:4px}.kinetic-cursor b{position:absolute;inset:-3px;width:6px;height:6px;border:1px solid var(--mono-4);border-radius:50%}

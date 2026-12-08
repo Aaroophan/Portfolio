@@ -37,7 +37,7 @@ export function ProjectJourney({ projects, selectedId, onSelect }: { projects: r
       const eligible = innerWidth >= 1280 && innerHeight >= 650 && inner.offsetHeight + headerHeight + 48 < innerHeight && available > 80;
       pinned.current = eligible; outer.dataset.pinned = String(eligible);
       // Bound the automatic segment; the rest of the archive remains natively browsable.
-      travel = Math.min(available, Math.round(innerWidth * .75)); distance = Math.min(travel, Math.round(innerHeight * .7), 640);
+      travel = Math.min(available, Math.round(innerWidth * .75)); distance = Math.min(travel, Math.round(innerHeight * 0), 640);
       outer.style.setProperty("--journey-pin-distance", eligible ? `${distance}px` : "0px");
       outer.style.setProperty("--journey-pin-top", `${headerHeight}px`);
     };

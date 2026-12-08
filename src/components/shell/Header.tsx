@@ -75,7 +75,7 @@ export function Header({ slug, ownerName, navigation, info }: HeaderProps) {
     </header>
     <MobileNav id={drawerId} open={open === "menu"} navigation={navigation} active={active} home={home} onClose={closeOverlay} />
     <CaseFileDialog open={open === "info"} title="Information" size="compact" closeLabel="Close information" onClose={closeOverlay}>
-      <p className="font-comic leading-relaxed">{info}</p><p className="text-sm text-muted">Preferences stay on this device. The contact form prepares a local email draft; no message is stored by this site. Live blog updates use RSS2JSON and Medium image hosts when enabled.</p><ThemePreferences /><MotionPreferences />
+      <ThemePreferences /><MotionPreferences />
     </CaseFileDialog>
   </>;
 }

@@ -1,23 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { getPortfolio } from "@/content/load";
+import { portfolioMetadata } from "@/content/metadata";
 import "./globals.css";
 import { fontVariables } from "./fonts";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 
-// A static-only development foundation; Issue 4 adds canonical per-route metadata.
+// All route metadata is generated from the same public content projection.
 export const dynamic = "error";
-
-export function generateMetadata(): Metadata {
-  const { hero, site } = getPortfolio();
-  return {
-    title: { default: site.seo.title ?? hero.name, template: `%s | ${hero.name}` },
-    description: site.seo.description ?? hero.tagline,
-    robots: { index: false, follow: false },
-    icons: { icon: site.favicon.src },
-  };
-}
+export function generateMetadata(): Metadata { return portfolioMetadata("home"); }
 
 export const viewport: Viewport = {
   width: "device-width",

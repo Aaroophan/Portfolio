@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import { getPortfolio } from "@/content/load";
-import { FoundationPage } from "@/components/shell/FoundationPage";
-
-export function generateMetadata(): Metadata {
-  return { title: getPortfolio().sectionTitles.education };
-}
-
-export default function EducationPage() {
-  return <FoundationPage portfolio={getPortfolio()} section="education" />;
-}
+import { portfolioMetadata } from "@/content/metadata";
+import { SectionPage } from "@/components/shell/SectionPage";
+export function generateMetadata(): Metadata { return portfolioMetadata("education"); }
+export default function EducationPage() { return <SectionPage section="education" />; }

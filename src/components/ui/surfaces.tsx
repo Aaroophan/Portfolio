@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { TechnicalCorners, type TechnicalCornersProps } from "./TechnicalCorners";
 export function SectionFrame({ id, children, decoration, className = "", layout = "standard", standalone = false }: { id: string; children: ReactNode; decoration?: ReactNode; className?: string; layout?: "standard" | "archive"; standalone?: boolean }) {
-  return <section id={id} data-section-anchor className={`relative isolate min-h-svh ${layout === "archive" ? "px-3 py-16 lg:px-5 lg:py-24" : "px-4 py-20"} ${standalone ? "pt-[calc(var(--header-height)+2rem)]" : ""} ${className}`}>
+  return <section id={id} tabIndex={-1} data-section-anchor className={`relative isolate min-h-svh ${layout === "archive" ? "px-3 py-16 lg:px-5 lg:py-24" : "px-4 py-20"} ${standalone ? "pt-[calc(var(--header-height)+2rem)]" : ""} ${className}`}>
     {decoration}<div className={`relative z-[2] mx-auto min-w-0 ${layout === "archive" ? "max-w-[90rem]" : "container px-4 sm:px-6 lg:px-8"}`}>{children}</div>
   </section>;
 }

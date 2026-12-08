@@ -33,9 +33,9 @@ Route entrypoints consume `getPortfolio()` and `getSection(key)`. Final home com
 
 | Directory | Ownership / import policy |
 |---|---|
-| `src/app/` | Route entrypoints, layout, metadata, global CSS. May import loader and section wrappers. The root and `[username]` home share a single skeleton now; replace both with one composition in Issue 4. |
+| `src/app/` | Route entrypoints, layout, metadata, global CSS. May import loader and section wrappers. The root and `[username]` home share the PortfolioHome composition. |
 | `src/content/` | Input validation and typed projections. `schema.ts` can be imported by build scripts; `load.ts` only from server rendering. Public types may be imported anywhere via type-only imports. No UI or browser code. |
-| `src/components/shell/` | Issue 1 FoundationPage is preview-only. Issues 3/4 add Header, MobileNav, Footer, PortfolioShell, small presentation provider. No raw JSON. |
+| `src/components/shell/` | Issue 4 implements Header, MobileNav, Footer, PortfolioShell, PortfolioHome, SectionPage and the page-scoped CASE_FILE URL controller. No raw JSON. |
 | `src/components/sections/` | Server section wrappers plus scoped client islands. Depend on public types, UI and motion wrappers, never another route. |
 | `src/components/ui/` | Design primitives (TechCorners, cards, icons, modal, timeline, tooltip, media); use props, tokens and pure helpers. Must not import sections. |
 | `src/components/motion/` | Scoped effects/hooks; no biography, route lookup, network or global event bus. |
@@ -63,7 +63,7 @@ Server render contains meaningful text before animation. Avoid `window`, `docume
 
 ## 5. Route and metadata contract
 
-The owner segment is generated once via `generateStaticParams()` in `[username]/layout.tsx`; `dynamicParams = false` and `dynamic = "error"` prevent request-time owners and route data. The root `/` is the same document scaffold as `/<owner>/`. Case-sensitive section directories are explicit so downstream issues can implement their own server wrappers. `/Reference/` renders the References content through the same shared scaffold; later canonical metadata points to plural. `not-found.tsx` is genuine error content. `manifest.ts` reads identity from the same loader; `robots.ts` disallows indexing and `sitemap.ts` contains no URLs until the approved origin and real sections are implemented. Production canonical and schema.org fields belong to Issues 2/4/10. Build does not require an environment variable, API URL or live network for content. Issue 3 uses next/font/google during compilation; access to Google Fonts is needed for font preparation, not for content preparation or static serving. No host domain is guessed or copied into a new content document.
+The owner segment is generated once via `generateStaticParams()` in `[username]/layout.tsx`; `dynamicParams = false` and `dynamic = "error"` prevent request-time owners and route data. The root `/` renders the same PortfolioHome and shell as `/<owner>/`. Case-sensitive section directories are explicit so downstream issues can implement their own server wrappers. `/Reference/` renders the References content through the same SectionPage; canonical metadata points to plural when the origin is approved. `not-found.tsx` is genuine error content. `manifest.ts` reads identity from the same loader; `robots.ts` disallows indexing and `sitemap.ts` produces the nine canonical URLs only after explicit origin approval; noindex remains until Issue 10. Production canonical and schema.org fields belong to Issues 2/4/10. Build does not require an environment variable, API URL or live network for content. Issue 3 uses next/font/google during compilation; access to Google Fonts is needed for font preparation, not for content preparation or static serving. No host domain is guessed or copied into a new content document.
 
 ## 6. Authoring and release sequence
 
@@ -88,3 +88,7 @@ The owner segment is generated once via `generateStaticParams()` in `[username]/
 | 10 | Completed content, assets, responsive UI and enhancements | Production budgets, accessibility/security implementation, SEO, static host config and release workflow; no test suite. |
 
 No dependency on later issues is required to understand or use the Issues 1–3 scaffold. No implementation of finished content sections or advanced effects is claimed at this stage.
+
+## Issue 4 route and presentation boundaries
+
+The owner layout mounts `PortfolioShell` once around its sibling routes. Root mounts the same shell around `PortfolioHome`. Only owner identity, navigation, Info copy and footer projection are passed to the shell. Static server components render each content section using its own normalized model, not a complete client-side portfolio store. `CaseFileHost` accepts only public identities and server-rendered detail slots for the current page. The URL controller observes query state after hydration without `useSearchParams`, dynamic request reads or additional routes. The selected slot mounts within the shared native dialog. The header's reading-line observer and scroll progress share the existing scroll/resize frame scheduler. See `docs/navigation.md` for the route registry, layout and extension contracts.

@@ -35,12 +35,12 @@ function schedule() {
 export function subscribeScrollFrame(fn: (time: number) => void) {
   scrollListeners.add(fn);
   if (scrollListeners.size === 1) {
-    window.addEventListener("scroll", schedule, { passive: true }); window.addEventListener("resize", schedule, { passive: true }); document.addEventListener("visibilitychange", schedule);
-    if (typeof ResizeObserver !== "undefined") { resize = new ResizeObserver(schedule); resize.observe(document.documentElement); }
+    window.addEventListener("scroll", schedule, { passive: true }); window.addEventListener("resize", schedule, { passive: true }); document.addEventListener("visibilitychange", schedule); window.addEventListener("popstate", schedule); window.addEventListener("hashchange", schedule); document.addEventListener("load", schedule, true); document.fonts?.ready.then(schedule).catch(() => {});
+    if (typeof ResizeObserver !== "undefined") { resize = new ResizeObserver(schedule); resize.observe(document.documentElement); if (document.body) resize.observe(document.body); }
   }
   schedule();
   return () => {
     scrollListeners.delete(fn);
-    if (!scrollListeners.size) { window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); document.removeEventListener("visibilitychange", schedule); resize?.disconnect(); resize = undefined; if (frame !== undefined) cancelAnimationFrame(frame); frame = undefined; }
+    if (!scrollListeners.size) { window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); document.removeEventListener("visibilitychange", schedule); window.removeEventListener("popstate", schedule); window.removeEventListener("hashchange", schedule); document.removeEventListener("load", schedule, true); resize?.disconnect(); resize = undefined; if (frame !== undefined) cancelAnimationFrame(frame); frame = undefined; }
   };
 }

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { getPortfolio } from "@/content/load";
+import { PortfolioShell } from "@/components/shell/PortfolioShell";
 
 export const dynamicParams = false;
 export const dynamic = "error";
@@ -15,6 +16,7 @@ export default async function OwnerLayout({ children, params }: Readonly<{
   params: Promise<{ username: string }>;
 }>) {
   const { username } = await params;
-  if (username !== getPortfolio().owner.slug) notFound();
-  return children;
+  const { owner, navigation, footer, site } = getPortfolio();
+  if (username !== owner.slug) notFound();
+  return <PortfolioShell owner={owner} navigation={navigation} footer={footer} info={site.labels.info}>{children}</PortfolioShell>;
 }

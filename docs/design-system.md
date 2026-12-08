@@ -83,3 +83,7 @@ All inset and dimensions are quarter-rem units. Four independent 2px top/left, t
 ## Scope, compatibility and verification
 
 No changes to package.json/package-lock.json, Node/npm pins, JSON, static route directories, normalized schema or generated media files. No runtime backend, new availability indicator, back-to-top button or analytics. The npm audit findings from the user's Issue 2 run remain unresolved; review and patch before production, do not use force upgrades blindly. The dependency registry is unavailable here, so Next.js install, full TypeScript semantic checking, browser rendering and production compilation could not be verified. The source and CSS were checked with available local parsers; this is not a claim of full accessibility conformance or pixel-level visual verification. The optional font build network requirement is the one deliberate exception to the offline content/media pipeline.
+
+### Issue 4 handoff
+
+The temporary `DesignSystemPreview`, `FoundationPage` and `FoundationControls` were removed. Their shared UI primitives remain. The live development shell now exercises the same theme, motion, Technical Corners, native CASE_FILE dialog and other primitives through the actual route/section composition. See `docs/navigation.md`.

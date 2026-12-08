@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-
+import { getPortfolio } from "@/content/load";
+import { canonicalSectionUrl, SECTION_ROUTES } from "@/lib/routes";
 export const dynamic = "force-static";
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  // No guessed canonical domain or discoverable unfinished pages.
-  // Issue 2 adds the approved origin; Issue 4 builds canonical entries.
-  return [];
+  const { owner, site } = getPortfolio();
+  if (!site.originApproved) return [];
+  return SECTION_ROUTES.map(route => ({ url: canonicalSectionUrl(site.origin, owner.slug, route.key) }));
 }

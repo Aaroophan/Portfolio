@@ -11,7 +11,6 @@ export function Footer({ footer }: { footer: Portfolio["footer"] }) {
   return <footer className="relative z-10 border-t border-primary/10 bg-background/50 py-8 backdrop-blur-sm">
     <div className="footer-inner container mx-auto flex flex-col items-center justify-between gap-4 px-4 md:flex-row">
       <div className="flex min-w-0 flex-wrap items-center justify-center gap-2 font-mono">
-        <a href={author} {...attrs} className="rounded-sm font-oswald text-base text-primary">{footer.brand}</a><span className="font-mono text-xs text-foreground/50">{footer.credit}</span>
         <a href={author} {...attrs} className="flex min-w-0 items-center justify-center gap-2 rounded-sm font-inkfree font-medium text-foreground"><span className="relative block h-5 w-5 shrink-0 overflow-hidden rounded-full"><ResponsiveMedia media={{ ...footer.image, alt: "" }} sizes="20px" fallbackLabel={footer.authorName} /></span><i>{footer.authorName}</i></a>
       </div>
       <div aria-hidden="true" className="h-px w-full bg-primary/30 md:w-auto md:flex-1" />

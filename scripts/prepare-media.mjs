@@ -4,10 +4,11 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { ROOT, PUBLIC, TMP, MANIFEST, digest, exactFile, localFile, mediaFormat, icoDimensions, importedFile, atomicWrite, replaceDirectory, optionalJson } from './media-files.mjs';
 import { sanitizeSvg } from './svg-safety.mjs';
+import { decodeIco } from './favicon.mjs';
 import { MEDIA_POLICY_VERSION, mediaKey, fallbackAsset } from '../src/content/media.ts';
 
 // Increment the policy version when encoders, caps or variant rules change.
-const widths = { portrait:[320,640,960], background:[640,1280,1920], logo:[64,128], icon:[64,128], card:[320,640,960], share:[640,1200], favicon:[32,64,128,192] };
+const widths = { portrait:[320,640,960], background:[640,1280,1920], logo:[64,128], icon:[64,128], card:[320,640,960], share:[640,1200], favicon:[32,64,128,180,192,256] };
 const settings = { quality: { webp:82, avif:53, jpeg:82 }, video: { maxDimension:960, fps:24, crf:24, maxrate:'1500k', bufsize:'3000k' }, maxPixels:64_000_000, version:MEDIA_POLICY_VERSION };
 const formatExt = {jpeg:'jpg',png:'png',webp:'webp',avif:'avif',ico:'ico',svg:'svg'};
 const safeHash = /^[a-f0-9]{64}$/;
@@ -87,7 +88,7 @@ export async function prepareMedia(requests){
     if(format==='ico'&&request.role!=='favicon')throw new Error('ICO is permitted only for the favicon');
     if(format==='mp4'&&!['background','portrait'].includes(request.role))throw new Error('Video is not supported for this media role');
     if(format==='mp4'&&!/^Hero\.(?:Backgrounds|Images)\[\d+\]$/.test(request.path))throw new Error('Video is allowed only in Hero.Backgrounds and Hero.Images');
-    const sourceHash=digest(source.bytes);const fingerprint=digest(JSON.stringify([sourceHash,request.role,settings,widths[request.role]]));
+    const sourceHash=digest(source.bytes);const fingerprint=digest(JSON.stringify([sourceHash,request.role,settings,widths[request.role],...(request.role==='favicon'?['issue4-icons-v1']:[])]));
     if(generated.has(fingerprint)){const result=generated.get(fingerprint);entries[key]=result;reused++;return result;}
     // Keep pre-generated video outputs portable; the encoder/tool version is recorded
     // as provenance, while the versioned conversion policy controls invalidation.
@@ -108,16 +109,30 @@ export async function prepareMedia(requests){
       }
     }
     let result;
-    if(format==='ico'&&source.publicUrl){const size=icoDimensions(source.bytes);result={asset:{kind:'image',src:source.publicUrl,...size,variants:[{src:source.publicUrl,format:'ico',...size,bytes:source.bytes.length}]},files:{[source.publicUrl]:sourceHash},encoder:'original ICO'};}
-    else{
-      const staging=await mkdtemp(path.join(TMP,'media-'));const baseUrl=`/media/${fingerprint}`;
-      try{
-        if(format==='mp4')result={...await video(source,staging,baseUrl,request.role),encoder:`${ff('ffmpeg',['-version']).split('\n')[0]}; sharp ${sharp.versions.sharp}`};
-        else if(format==='ico'){const size=icoDimensions(source.bytes);await writeFile(path.join(staging,'icon.ico'),source.bytes);const src=`${baseUrl}/icon.ico`;result={asset:{kind:'image',src,...size,variants:[{src,format:'ico',...size,bytes:source.bytes.length}]},files:{[src]:sourceHash},encoder:'original ICO'};}
-        else result={...await raster(format==='svg'?sanitizeSvg(source.bytes):source.bytes,request.role,staging,baseUrl),encoder:`sharp ${sharp.versions.sharp}; libvips ${sharp.versions.vips}`};
-        await replaceDirectory(staging,path.join(PUBLIC,'media',fingerprint));
-      }finally{await rm(staging,{recursive:true,force:true});}
-    }
+    const staging=await mkdtemp(path.join(TMP,'media-'));const baseUrl=`/media/${fingerprint}`;
+    try{
+      if(format==='mp4')result={...await video(source,staging,baseUrl,request.role),encoder:`${ff('ffmpeg',['-version']).split('\n')[0]}; sharp ${sharp.versions.sharp}`};
+      else if(format==='ico'){
+        const size=icoDimensions(source.bytes);
+        const src=source.publicUrl??`${baseUrl}/icon.ico`;
+        if(!source.publicUrl)await writeFile(path.join(staging,'icon.ico'),source.bytes);
+        const icon={src,format:'ico',...size,bytes:source.bytes.length};
+        const variants=[icon],files={[src]:sourceHash};
+        const png=await decodeIco(source.bytes);
+        if(png){
+          const input=await newSharp(png).metadata();
+          for(const width of [32,64,128,180,192,256].filter(w=>w<=Math.min(input.width,input.height))){
+            const filename=`icon-${width}.png`;
+            const data=await newSharp(png).resize(width,width,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}}).png({compressionLevel:9}).toBuffer();
+            await writeFile(path.join(staging,filename),data);
+            const url=`${baseUrl}/${filename}`;variants.push({src:url,format:'png',width,height:width,bytes:data.length});files[url]=digest(data);
+          }
+        }else warnings.push(`${request.path}: unsupported ICO encoding; retaining original favicon without PNG equivalents`);
+        result={asset:{kind:'image',src,...size,variants},files,encoder:`original ICO; sharp ${sharp.versions.sharp} PNG derivatives`};
+      }
+      else result={...await raster(format==='svg'?sanitizeSvg(source.bytes):source.bytes,request.role,staging,baseUrl),encoder:`sharp ${sharp.versions.sharp}; libvips ${sharp.versions.vips}`};
+      if(Object.keys(result.files).some(url=>url.startsWith(`${baseUrl}/`)))await replaceDirectory(staging,path.join(PUBLIC,'media',fingerprint));
+    }finally{await rm(staging,{recursive:true,force:true});}
     const entry={...result,fingerprint,sourceHash};entries[key]=entry;generated.set(fingerprint,entry);converted++;return entry;
   }
   for(const request of requests){try{await prepareOne(request);}catch(error){throw fail(request.path,error);}}

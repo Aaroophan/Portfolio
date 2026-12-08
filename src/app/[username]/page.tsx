@@ -1,6 +1,3 @@
 import { getPortfolio } from "@/content/load";
-import { FoundationPage } from "@/components/shell/FoundationPage";
-
-export default function PortfolioHomePage() {
-  return <FoundationPage portfolio={getPortfolio()} section="home" />;
-}
+import { PortfolioHome } from "@/components/shell/PortfolioHome";
+export default function PortfolioHomePage() { return <PortfolioHome portfolio={getPortfolio()} />; }

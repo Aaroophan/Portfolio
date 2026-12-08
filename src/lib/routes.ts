@@ -18,3 +18,27 @@ export function sectionHref(slug: string, section: SectionKey): string {
   if (!route) throw new Error(`Unknown section: ${section}`);
   return `/${slug}/${route.suffix ? `${route.suffix}/` : ""}`;
 }
+
+export const REFERENCE_ALIAS = "Reference";
+
+/** Normalize only the optional directory slash, never case or unknown suffixes. */
+export function directoryPath(pathname: string): string {
+  return pathname === "/" ? "/" : `${pathname.replace(/\/$/, "")}/`;
+}
+export function sectionFromPath(slug: string, pathname: string): SectionKey | undefined {
+  const path = directoryPath(pathname);
+  if (path === "/") return "home";
+  if (path === `/${slug}/${REFERENCE_ALIAS}/`) return "references";
+  return SECTION_ROUTES.find(route => sectionHref(slug, route.key) === path)?.key;
+}
+export function sectionFragment(section: SectionKey): string {
+  const route = SECTION_ROUTES.find(item => item.key === section);
+  if (!route) throw new Error(`Unknown section: ${section}`);
+  return route.fragment;
+}
+export function sectionJumpHref(slug: string, section: SectionKey): string {
+  return `${sectionHref(slug, "home")}#${sectionFragment(section)}`;
+}
+export function canonicalSectionUrl(origin: string, slug: string, section: SectionKey): string {
+  return new URL(sectionHref(slug, section), origin).href;
+}

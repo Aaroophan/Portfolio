@@ -1,6 +1,6 @@
-# Static portfolio — Issue 3
+# Static portfolio — Issue 4
 
-Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1–3. The design-system preview uses real normalized data to demonstrate shared primitives. It is not the finished UI; final shell, full section layouts, cinematic motion and production publishing belong to later issues. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
+Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1–4. The source-faithful shared header, footer, navigation, static routes and section composition are now in place. All nine section bodies use real normalized data and remain intentionally simple until their final visual implementations in Issues 5–8. Cinematic motion and production publishing follow in Issues 9–10. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
 
 ## Setup (Windows / PowerShell)
 
@@ -41,7 +41,7 @@ For a project, add a record to `Projects.Projects`, then use its exact Name in `
 
 ### Publication decisions
 
-Reference contact details are removed from the working source and public projection unless explicitly approved (`PublishContact: true`). The original supplied reference records remain in your original upload outside this repository. The credential-bearing remote education image has been replaced with an explicit missing value/local fallback. No fabricated blog articles or changed career dates. `Site.Origin` records the original proposed canonical origin, with `OriginApproved: false` until you approve it. Existing opportunity prose remains unchanged; no availability indicator is introduced. Do not deploy the unfinished scaffold publicly: robots disallows crawling, metadata is noindex, and the sitemap is empty. These are not access controls.
+Reference contact details are removed from the working source and public projection unless explicitly approved (`PublishContact: true`). The original supplied reference records remain in your original upload outside this repository. The credential-bearing remote education image has been replaced with an explicit missing value/local fallback. No fabricated blog articles or changed career dates. `Site.Origin` records the original proposed canonical origin, with `OriginApproved: false` until you approve it. Existing opportunity prose remains unchanged; no availability indicator is introduced. Do not deploy the unfinished scaffold publicly: robots disallows crawling, metadata is noindex, and the sitemap is empty while `Site.OriginApproved` is false. These are not access controls.
 
 ## Static routes
 
@@ -72,10 +72,11 @@ src/content/schema.ts                # original shape + extensions; Zod parsing
 src/content/normalize.ts             # explicit public projections and media requests
 src/content/types.ts                 # readonly public types
 src/content/load.ts                  # server-only accessors
+src/content/metadata.ts              # per-route metadata and favicon projections
 src/content/generated/               # generated media manifest (versioned)
 src/lib/                             # route grammar, URLs, icons, formatting, tokens
-src/components/shell/                # preview scaffold; later real shell
-src/components/sections/             # Issues 5–8
+src/components/shell/                # shared shell, route composition and case-file URL controller
+src/components/sections/             # real-data base bodies; final visuals in Issues 5–8
 src/components/ui/                   # Issue 3 shared surfaces and controls
 src/components/motion/               # Issue 3 capabilities and scheduler; Issue 9 choreography
 src/components/providers/            # Theme state and preferences
@@ -90,6 +91,7 @@ docs/                                # implementation and operational documentat
 
 ## Implementation handoff and limitations
 
+- [Shell, routes and navigation integration guide](docs/navigation.md)
 - [Design system and component integration guide](docs/design-system.md)
 - [Complete implementation plan](docs/implementation-plan.md)
 - [Content model and authoring guide](docs/content-model.md)
@@ -97,4 +99,6 @@ docs/                                # implementation and operational documentat
 - [Architecture](docs/architecture.md), [decisions and verification](docs/decisions.md)
 - [Original migration map](docs/migration-map.md), [source component inventory](docs/source-component-inventory.md), [motion direction](docs/motion-direction.md)
 
-The supplied lockfile retains the historical dependency versions from Issue 1, with Sharp added as a direct build dependency from the same existing resolved package. Registry DNS remained unavailable in the implementation environment. The full npm install, Zod runtime parse, TypeScript semantic check and Next build could not be performed here. Source syntax, actual normalization, media conversion and cached reuse were verified with locally available tools. The delivered media was generated with Sharp 0.34.1 and the installed FFmpeg; the manifest records encoder versions. Its verified hashes permit reuse by the pinned Sharp 0.34.5 toolchain. To regenerate all raster and video derivatives on your own installed tools, remove `src/content/generated/media-manifest.json` and run `npm run prepare:portfolio` (with FFmpeg installed). Old generated media can be cleaned by removing the generated hash directories before regeneration; do not remove authored originals. Keep framework/security dependency refresh on the production checklist before exposing the application to the network; see decisions. Issue 3 adds reusable UI foundations and the temporary development showcase, not the completed sections or cinematic scenes. No new dependencies, testing framework, deployment or Git push are included. The previous reported dependency vulnerabilities remain a production release concern.
+No dependency or engine changes were introduced in Issue 4. The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; a full dependency installation, Zod runtime preparation, Next.js build, semantic TypeScript checking and browser-level verification could not be run here. Source syntax/imports, CSS parsing, the pure route and CASE_FILE identity resolvers and media preparation were verified with available local tools. The favicon was regenerated into six PNG sizes while all other media was reused. The original ICO, JSON content and source media remain intact. Previously reported npm vulnerabilities are still a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
+
+Issue 4 replaces the temporary Issue 3 design-system preview. Final section-specific layout, timelines, media behavior, archive interactions, blog import, contact form and advanced motion are later work. The current route scaffold is not a public production release. See [navigation.md](docs/navigation.md) for the section/route handoff and query contract.

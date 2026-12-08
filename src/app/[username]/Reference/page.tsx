@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
-import { getPortfolio } from "@/content/load";
-import { FoundationPage } from "@/components/shell/FoundationPage";
-
-// Static compatibility alias; Issue 4 adds canonical metadata to the plural route.
-export function generateMetadata(): Metadata {
-  return { title: getPortfolio().sectionTitles.references };
-}
-
-export default function ReferenceAliasPage() {
-  return <FoundationPage portfolio={getPortfolio()} section="references" />;
-}
+import { portfolioMetadata } from "@/content/metadata";
+import { SectionPage } from "@/components/shell/SectionPage";
+export function generateMetadata(): Metadata { return portfolioMetadata("references"); }
+export default function ReferencePage() { return <SectionPage section="references" />; }

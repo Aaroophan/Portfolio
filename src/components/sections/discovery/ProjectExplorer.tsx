@@ -35,25 +35,16 @@ function ProjectCard({ project, active, headingLevel, onSelect, onHover, onOpen 
 }
 function ProjectSpotlight({ project, index, total, archiveIndex, archiveTotal, laneLabel, headingLevel, onRotate, onOpen }: { project: Project; index: number; total: number; archiveIndex: number; archiveTotal: number; laneLabel?: string; headingLevel: 2 | 3; onRotate: (offset: number) => void; onOpen: () => void }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
-  const panel = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const element = panel.current;
-    if (!element) return;
-    const header = document.querySelector("header");
-    const measure = () => { element.dataset.stickyFit = String(element.getBoundingClientRect().height + (header?.getBoundingClientRect().height ?? 80) + 32 <= window.innerHeight); };
-    measure(); window.addEventListener("resize", measure, { passive: true });
-    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(measure);
-    observer?.observe(element); if (header) observer?.observe(header);
-    return () => { observer?.disconnect(); window.removeEventListener("resize", measure); };
-  }, []);
-  return <aside ref={panel} aria-label="Project spotlight" className="project-spotlight relative min-w-0 self-start rounded-[1.75rem] border border-primary/16 bg-background/78 p-5 backdrop-blur-xl" data-active-project={project.id}>
+  return <aside aria-label="Project spotlight" className="project-spotlight discovery-sticky-panel relative min-w-0 self-start rounded-[1.75rem] border border-primary/16 bg-background/78 backdrop-blur-xl" data-active-project={project.id}>
     <TechnicalCorners padding={1} width={6} height={6} />
-    <div className="flex items-center justify-between gap-3"><Heading className="min-w-0 font-oswald text-3xl tracking-[.08em]">{project.name}</Heading><div className="project-enhancement flex shrink-0 gap-2"><IconButton label="Show previous project" disabled={total < 2} onClick={() => onRotate(-1)} className="rounded-full"><PortfolioIcon name="ArrowLeft" size={16} /></IconButton><IconButton label="Show next project" disabled={total < 2} onClick={() => onRotate(1)} className="rounded-full"><PortfolioIcon name="ArrowRight" size={16} /></IconButton></div></div>
-    <div key={project.id} className="project-spotlight-body mt-5 space-y-5"><ProjectImage project={project} index={archiveIndex} total={archiveTotal} sizes="(min-width: 1280px) 380px, 95vw" />
-      {laneLabel && <p className="text-accent"><ProjectCounter index={index} total={total} label={laneLabel} /></p>}
-      <p className="whitespace-pre-line text-sm leading-7 text-muted">{project.description}</p><ProjectStack skills={project.skills} /><ProjectLinks project={project} />
+    <div className="discovery-panel-scroll p-5">
+      <div className="flex items-center justify-between gap-3"><Heading className="min-w-0 font-oswald text-3xl tracking-[.08em]">{project.name}</Heading><div className="project-enhancement flex shrink-0 gap-2"><IconButton label="Show previous project" disabled={total < 2} onClick={() => onRotate(-1)} className="rounded-full"><PortfolioIcon name="ArrowLeft" size={16} /></IconButton><IconButton label="Show next project" disabled={total < 2} onClick={() => onRotate(1)} className="rounded-full"><PortfolioIcon name="ArrowRight" size={16} /></IconButton></div></div>
+      <div key={project.id} className="project-spotlight-body mt-5 space-y-5"><ProjectImage project={project} index={archiveIndex} total={archiveTotal} sizes="(min-width: 1280px) 380px, 95vw" />
+        {laneLabel && <p className="text-accent"><ProjectCounter index={index} total={total} label={laneLabel} /></p>}
+        <p className="whitespace-pre-line text-sm leading-7 text-muted">{project.description}</p><ProjectStack skills={project.skills} /><ProjectLinks project={project} />
+      </div>
+      <ActionButton data-project-spotlight-open data-case-file-trigger={`project:${project.id}`} aria-haspopup="dialog" aria-label={`Open case file: ${project.name}`} variant="primary" className="project-enhancement mt-5 rounded-full px-5 py-3 font-mono text-[11px] tracking-widest uppercase">Open</ActionButton>
     </div>
-    <ActionButton data-project-spotlight-open data-case-file-trigger={`project:${project.id}`} aria-haspopup="dialog" aria-label={`Open case file: ${project.name}`} onClick={onOpen} variant="primary" className="project-enhancement mt-5 rounded-full px-5 py-3 font-mono text-[11px] tracking-widest uppercase">Open</ActionButton>
   </aside>;
 }
 interface ExplorerState { laneId: string; activeId: string; expanded: boolean; lastCaseId: string | undefined; initialized: boolean; }

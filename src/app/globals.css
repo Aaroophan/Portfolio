@@ -370,7 +370,25 @@ section[id], [data-section-anchor] { scroll-margin-top: var(--header-height); }
 .project-overflow > summary::-webkit-details-marker { display:none; }
 .project-overflow[open] > summary .archive-expand, .project-overflow:not([open]) > summary .archive-collapse { display:none; }
 .project-overflow[open] > summary svg { transform:rotate(180deg); }
-@media (min-width:1280px) { .project-spotlight[data-sticky-fit="true"] { position:sticky; top:calc(var(--header-height) + 1rem); } }
+/* Native sticky discovery panels: the grid/track owns the scroll boundary,
+   while only the inner content can scroll when it exceeds the viewport.
+   Keep Technical Corners and the skill tilt surface outside that scroll box. */
+.discovery-panel-scroll { min-inline-size: 0; }
+@media (min-width: 1280px) and (min-height: 420px) {
+  .discovery-sticky-panel {
+    --discovery-sticky-top: calc(var(--header-height) + 1rem);
+    position: sticky;
+    top: var(--discovery-sticky-top);
+    z-index: 3;
+  }
+  .discovery-sticky-panel .discovery-panel-scroll {
+    max-block-size: calc(100vh - var(--discovery-sticky-top) - 1rem - 2px);
+    max-block-size: calc(100dvh - var(--discovery-sticky-top) - 1rem - 2px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scroll-padding-block: .5rem;
+  }
+}
 @media (hover:hover) and (pointer:fine) { .project-archive-card:hover { border-color:color-mix(in srgb,var(--primary-color) 50%,transparent); box-shadow:0 0 20px rgba(15,115,255,.10); transform:translateY(-3px); } .project-archive-card:hover .project-card-image { transform:scale(1.035); opacity:1; } }
 @keyframes discovery-panel-enter { from { transform:translateY(9px); opacity:.65; } to { transform:none; opacity:1; } }
 :root[data-motion-mode="full"][data-motion-paused="false"] .project-spotlight-body { animation:discovery-panel-enter 280ms ease-out; }

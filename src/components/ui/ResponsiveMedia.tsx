@@ -37,7 +37,7 @@ function Picture({ src, variants, alt, width, height, sizes, priority, eager = f
     {avif && <source type="image/avif" srcSet={avif} sizes={sizes} />}{webp && <source type="image/webp" srcSet={webp} sizes={sizes} />}
     {/* Static export uses already-prepared files, not the Next runtime optimizer. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img ref={image} src={src} srcSet={fallback} sizes={fallback ? sizes : undefined} alt={alt} width={width} height={height} loading={priority || eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding={priority ? "auto" : "async"} className="h-full w-full [object-fit:inherit] [object-position:inherit]" onLoad={event => ready(event.currentTarget)} onError={onError} />
+    <img ref={image} src={src} referrerPolicy={src.startsWith("https://") ? "no-referrer" : undefined} srcSet={fallback} sizes={fallback ? sizes : undefined} alt={alt} width={width} height={height} loading={priority || eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding={priority ? "auto" : "async"} className="h-full w-full [object-fit:inherit] [object-position:inherit]" onLoad={event => ready(event.currentTarget)} onError={onError} />
   </picture>;
 }
 export function MediaFallback({ alt = "", label, className = "" }: { alt?: string; label?: string; className?: string }) {

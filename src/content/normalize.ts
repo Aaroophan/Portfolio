@@ -6,6 +6,7 @@ import { resolveIconName, resolveGradient, resolveSolid } from "../lib/display-t
 import { dateLabel, skillChips, nonblankLines, stableId, caseFileNumber, referenceContact, contactDisplay } from "../lib/format.ts";
 import { normalizeHref } from "../lib/urls.ts";
 import { canonicalArticleUrl } from "../lib/article-url.ts";
+import { blogImage } from "../lib/blog-media.ts";
 import { SECTION_ROUTES, sectionHref } from "../lib/routes.ts";
 
 function deepFreeze<T>(value: T): T {
@@ -73,7 +74,7 @@ export function normalizePortfolio(input: PortfolioInput, resolveMedia: MediaRes
     const key = canonicalArticleUrl(article.Href);
     if (seenArticles.has(key)) continue;
     seenArticles.add(key);
-    articles.push({ id: idArticle(article.Id, `article-${createHash("sha256").update(key).digest("hex").slice(0, 20)}`, `Blogs.Articles[${i}].Id`), title: article.Title, href: article.Href, description: article.Description, publishedAt: article.PublishedAt, image: asset(article.Image, "card", article.ImageAlt ?? `${article.Title} thumbnail`, `Blogs.Articles[${i}].Image`), categories: article.Categories ?? [] });
+    articles.push({ id: idArticle(article.Id, `article-${createHash("sha256").update(key).digest("hex").slice(0, 20)}`, `Blogs.Articles[${i}].Id`), title: article.Title, href: article.Href, description: article.Description, publishedAt: article.PublishedAt, image: blogImage(article.Image, article.ImageAlt ?? `${article.Title} thumbnail`, asset(article.Image, "card", article.ImageAlt ?? `${article.Title} thumbnail`, `Blogs.Articles[${i}].Image`)), categories: article.Categories ?? [] });
   }
   articles.sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const portfolio: Portfolio = {
@@ -99,7 +100,7 @@ export function normalizePortfolio(input: PortfolioInput, resolveMedia: MediaRes
     education: { title: input.Education.Title, educations: input.Education.Educations.map((v, i) => ({ id: idEdu(v.Id, `${v.Name}-${v.Title}`, `Education.Educations[${i}]`), logo: asset(v.Image, "logo", "", `Education.Educations[${i}].Image`), institution: v.Name, title: v.Title, dateLabel: dateLabel(v.Date), details: nonblankLines(v.Description) })) },
     skills: { title: input.Skills.Title, description: input.Skills.Description, guidance: input.Skills.Guidance, highlights: highlights(input.Skills.Highlights, "Skills.Highlights"), lanes: skillLanes },
     projects: { title: input.Projects.Title, description: input.Projects.Description, guidance: input.Projects.Guidance, highlights: highlights(input.Projects.Highlights, "Projects.Highlights"), lanes: projectLanes, projects, byId: projectById },
-    blog: { title: input.Blogs.Title, rss: input.Blogs.RSS, profileHref: input.Blogs.ProfileHref ?? heroLinks.find(l => l.id === "medium")?.href, description: input.Blogs.Description, guidance: input.Blogs.Guidance, emptyMessage: input.Blogs.EmptyMessage, articles, refreshedAt: input.Blogs.RefreshedAt },
+    blog: { title: input.Blogs.Title, rss: input.Blogs.RSS, liveRefresh: input.Blogs.LiveRefresh, profileHref: input.Blogs.ProfileHref ?? heroLinks.find(l => l.id === "medium")?.href, description: input.Blogs.Description, guidance: input.Blogs.Guidance, emptyMessage: input.Blogs.EmptyMessage, articles, refreshedAt: input.Blogs.RefreshedAt },
     references: { title: input.References.Title, references: input.References.References.map((v, i) => ({ id: idReference(v.Id, v.Name, `References.References[${i}].Name`), name: v.Name, education: v.Education?.trim() || undefined, job: v.Job, company: v.Company, publishContact: v.PublishContact, ...(v.PublishContact ? { contact: referenceContact(true, v.Email, v.Phone) } : {}) })), unavailableMessage: s.Labels.ReferenceContactUnavailable, requestHref: sectionHref(owner.slug, "contact") },
     contact: { title: input.Contact.Title, email: input.Contact.Contact.Email ? { href: normalizeHref(input.Contact.Contact.Email), display: contactDisplay(input.Contact.Contact.Email) } : undefined, phone: input.Contact.Contact.Phone ? { href: normalizeHref(input.Contact.Contact.Phone), display: contactDisplay(input.Contact.Contact.Phone) } : undefined, location: input.Contact.Contact.Location, message: input.Contact.Contact.Message, mapHref: input.Contact.Contact.MapHref, composeLabel: input.Contact.ComposeLabel },
     sectionTitles: { home: h.Name, about: a.Title, experience: input.Experience.Title, education: input.Education.Title, projects: input.Projects.Title, skills: input.Skills.Title, blog: input.Blogs.Title, references: input.References.Title, contact: input.Contact.Title },

@@ -123,3 +123,11 @@ Shared alternating timeline, source square connectors, three-item native disclos
 - Preserve source card geometry, Technical Corners, archive behavior and two-column contact layout; use static SVG wireframe as the Issue 9 scene fallback. No availability badge or false delivery status.
 - The form cannot send mail; it opens a bounded, encoded compose URI or offers an explicit copy fallback. The draft is not cleared or persisted. Without hydration fields are disabled and direct communication anchors remain usable.
 - External thumbnail candidates remain local fallbacks until the existing media importer receives explicit permission/license provenance.
+
+## Issue 8 correction — Automatic Blog feed and thumbnails
+
+- Owner explicitly requested live refresh on loading and direct rendering of the thumbnails returned in the Medium feed. This supersedes the earlier snapshot-only/approved-local-thumbnail rules for the Blog only. Preserve the original implementation plan as historical scope; the current correction is authoritative.
+- Restore the original GildedIn RSS2JSON integration, driven by `Blogs.RSS`; no login, backend, key, Python or new dependency for browser refresh. The public service can cache responses, impose quotas, or fail; the static snapshot and link to Medium remain available.
+- `Blogs.LiveRefresh` defaults to true; set it to false for snapshot-only rendering. Merge by Medium story ID or canonical URL without deleting saved articles or modifying the source JSON. No durable visitor storage is introduced.
+- Render HTTPS thumbnails from the three existing Medium CDN hosts directly when a local derivative is absent. Keep lazy loading, fixed card geometry, no-referrer requests and the existing one-shot fallback. All other external media import rules remain unchanged.
+- The manual RSS import still provides a committed archive for no-JS users, offline builds and posts beyond the feed's recent window. The source and lockfile are preserved.

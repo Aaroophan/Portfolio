@@ -6,6 +6,7 @@ import { ROOT, PUBLIC, TMP, MANIFEST, digest, exactFile, localFile, mediaFormat,
 import { sanitizeSvg } from './svg-safety.mjs';
 import { decodeIco } from './favicon.mjs';
 import { MEDIA_POLICY_VERSION, mediaKey, fallbackAsset } from '../src/content/media.ts';
+import { mediumThumbnailUrl } from '../src/lib/blog-media.ts';
 
 // Increment the policy version when encoders, caps or variant rules change.
 const widths = { portrait:[320,640,960], background:[640,1280,1920], logo:[64,128], icon:[64,128], card:[320,640,960], share:[640,1200], favicon:[32,64,128,180,192,256] };
@@ -83,7 +84,7 @@ export async function prepareMedia(requests){
     const key=mediaKey(request.source,request.role);
     if(Object.hasOwn(entries,key))return entries[key];
     const source=await sourceFor(request);
-    if(!source){const result=await fallbackEntry(request,'missing-optional-or-unapproved-remote');entries[key]=result;if(request.source!==null)warnings.push(`${request.path}: external asset not imported; using local fallback`);return result;}
+    if(!source){const result=await fallbackEntry(request,'missing-optional-or-unapproved-remote');entries[key]=result;if(request.source!==null)warnings.push(/^Blogs\.Articles\[\d+\]\.Image$/.test(request.path)&&mediumThumbnailUrl(request.source)?`${request.path}: no local copy; using Medium thumbnail URL with error fallback`:`${request.path}: external asset not imported; using local fallback`);return result;}
     const ext=path.extname(source.file);const format=mediaFormat(source.bytes,ext);
     if(format==='ico'&&request.role!=='favicon')throw new Error('ICO is permitted only for the favicon');
     if(format==='mp4'&&!['background','portrait'].includes(request.role))throw new Error('Video is not supported for this media role');

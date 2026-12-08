@@ -111,7 +111,7 @@ try {
       const newline=original.includes('\r\n')?'\r\n':'\n';
       const rendered=JSON.stringify(updated,null,indent).replace(/\n/g,newline)+(original.endsWith('\n')?newline:'');
       await atomicWrite(file,rendered);
-      console.log('Snapshot saved in portfolio.json. Restart dev or run npm run prepare:portfolio before building. Thumbnail URLs are not downloaded until separately approved.');
+      console.log('Snapshot saved in portfolio.json. Restart dev or run npm run prepare:portfolio before building. Medium thumbnails can render directly; optional approved imports generate local variants.');
     }else console.log('Preview only; portfolio.json unchanged. Add --apply when ready to accept the feed snapshot.');
   }
 }catch(error){console.error(`Blog refresh failed: ${error instanceof Error?error.message:String(error)}. Existing snapshot was not replaced.`);process.exitCode=1;}

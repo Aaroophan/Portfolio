@@ -43,9 +43,9 @@ For a project, add a record to `Projects.Projects`, then use its exact Name in `
 
 Reference contact details are removed from the working source and public projection unless explicitly approved (`PublishContact: true`). The original supplied reference records remain in your original upload outside this repository. The credential-bearing remote education image has been replaced with an explicit missing value/local fallback. No fabricated blog articles or changed career dates. `Site.Origin` records the original proposed canonical origin, with `OriginApproved: false` until you approve it. Existing opportunity prose remains unchanged; no availability indicator is introduced. Do not deploy the unfinished scaffold publicly: robots disallows crawling, metadata is noindex, and the sitemap is empty while `Site.OriginApproved` is false. These are not access controls.
 
-## Blog snapshot refresh (optional)
+## Automatic Blog refresh and optional offline snapshot
 
-The supplied article array is empty. Populate it by reviewing the owner's Medium RSS feed or adding approved articles to `portfolio.json`. Install a maintained Python 3 release if you want to use the RSS importer (Windows: `py -3 --version`; Linux/macOS: `python3 --version`). Python is not required for `npm ci`, dev, normal build or deployment.
+The Blog automatically refreshes the public Medium feed on page load through the original GildedIn RSS2JSON service. No backend, API key or manual import is required for live posts. `Blogs.RSS` remains the single feed configuration. The saved `Blogs.Articles` array provides a static/offline archive and is merged with live posts without overwriting JSON. To disable client refresh, set `Blogs.LiveRefresh` to `false`. Populate the optional snapshot by reviewing the owner's feed or adding approved articles to `portfolio.json`. Install a maintained Python 3 release if you want to use the RSS importer (Windows: `py -3 --version`; Linux/macOS: `python3 --version`). Python is not required for `npm ci`, dev, normal build or deployment.
 
 ```powershell
 npm run refresh:blog
@@ -53,7 +53,7 @@ npm run refresh:blog -- --apply
 npm run prepare:portfolio
 ```
 
-The first command previews new records only. The second explicitly authorizes a fresh feed merge and atomic source update; previous articles and manual edits to existing records are retained. Thumbnail candidates require the existing approved media-import workflow; they otherwise use a local fallback. Restart dev to load changed content. See [blog and contact guide](docs/blog-contact.md).
+The first command previews new records only. The second explicitly authorizes a fresh feed merge and atomic source update; previous articles and manual edits to existing records are retained. Medium CDN thumbnail URLs render directly when no approved local variant is available. They use a lazy image request, no referrer and a local error fallback. The optional approved media-import workflow still provides optimized, offline thumbnail copies. Restart dev to load changed content. See [blog and contact guide](docs/blog-contact.md).
 
 ## Static routes
 
@@ -116,6 +116,6 @@ docs/                                # implementation and operational documentat
 - [Architecture](docs/architecture.md), [decisions and verification](docs/decisions.md)
 - [Original migration map](docs/migration-map.md), [source component inventory](docs/source-component-inventory.md), [motion direction](docs/motion-direction.md)
 
-No dependency or engine changes were introduced in Issue 8; the optional RSS refresh uses Python 3.10+ (prefer a maintained current release). The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; full dependency installation, Next.js build, semantic TypeScript checking and browser verification could not be completed here. Source syntax/local imports, CSS parsing and all 313 media hashes were checked. Previously reported npm vulnerabilities remain a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
+No dependency or engine changes were introduced in Issue 8 or its live-blog correction; the optional RSS refresh uses Python 3.10+ (prefer a maintained current release). The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; full dependency installation, Next.js build, semantic TypeScript checking and browser verification could not be completed here. Source syntax/local imports, CSS parsing and all 313 media hashes were checked. Previously reported npm vulnerabilities remain a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
 
-All nine base sections are implemented; the original content, privacy flags, routes and prepared media are unchanged. The blog snapshot is empty pending an explicit refresh. The cinematic effects and production optimization follow in Issues 9–10. This development project is not a public production release.
+All nine base sections are implemented; the original content, privacy flags, routes and prepared media are unchanged. The supplied blog snapshot is empty; runtime refresh now loads actual articles when the public feed service is reachable. The cinematic effects and production optimization follow in Issues 9–10. This development project is not a public production release.

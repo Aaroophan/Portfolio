@@ -47,7 +47,7 @@ export interface Portfolio {
   readonly education: { readonly title: string; readonly educations: readonly Education[] };
   readonly skills: { readonly title: string; readonly description: string; readonly guidance: string; readonly highlights: readonly Highlight[]; readonly lanes: readonly SkillLane[] };
   readonly projects: { readonly title: string; readonly description: string; readonly guidance: string; readonly highlights: readonly Highlight[]; readonly lanes: readonly ProjectLane[]; readonly projects: readonly Project[]; readonly byId: Readonly<Record<string, Project>> };
-  readonly blog: { readonly title: string; readonly rss: string; readonly profileHref?: string; readonly description?: string; readonly guidance?: string; readonly emptyMessage: string; readonly articles: readonly BlogArticle[]; readonly refreshedAt?: string };
+  readonly blog: { readonly title: string; readonly rss: string; readonly liveRefresh: boolean; readonly profileHref?: string; readonly description?: string; readonly guidance?: string; readonly emptyMessage: string; readonly articles: readonly BlogArticle[]; readonly refreshedAt?: string };
   readonly references: { readonly title: string; readonly references: readonly Reference[]; readonly unavailableMessage: string; readonly requestHref: string };
   readonly contact: { readonly title: string; readonly email?: ContactLink; readonly phone?: ContactLink; readonly location?: string; readonly message: string; readonly mapHref?: string; readonly composeLabel: string };
   readonly sectionTitles: Readonly<Record<SectionKey, string>>;

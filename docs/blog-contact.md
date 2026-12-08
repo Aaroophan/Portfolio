@@ -2,7 +2,7 @@
 
 ## Scope and source fidelity
 
-The original `sections/Blog.tsx` and `sections/Contact.tsx` are the visual references. The source Blog uses a centered Oswald heading and blue scanning underline, masked grid, 1/2/3-column archive with `gap-8`, six initial cards, h-60 thumbnails, Technical Corners (2,8,8), three-line excerpts, `ACCESS_Blog`, date chips and an expandable archive. Contact uses the same heading treatment and handwritten source message, `max-w-7xl`, two columns at `lg`, three stacked channel cards at left and a framed form at right. On mobile both stack. The new source preserves these geometry and icon choices while using the shared Issue 3 controls. Full source text remains in static HTML; no fake loading states, third-party thumbnail fallback URLs or remote form endpoint.
+The original `sections/Blog.tsx` and `sections/Contact.tsx` are the visual references. The source Blog uses a centered Oswald heading and blue scanning underline, masked grid, 1/2/3-column archive with `gap-8`, six initial cards, h-60 thumbnails, Technical Corners (2,8,8), three-line excerpts, `ACCESS_Blog`, date chips and an expandable archive. Contact uses the same heading treatment and handwritten source message, `max-w-7xl`, two columns at `lg`, three stacked channel cards at left and a framed form at right. On mobile both stack. The new source preserves these geometry and icon choices while using the shared Issue 3 controls. Saved article text remains in static HTML; no fake loading states or remote form endpoint. The owner-requested live Blog enhancement loads public Medium articles and approved-host thumbnails in the browser.
 
 ## Implementation map
 
@@ -21,7 +21,7 @@ The original `sections/Blog.tsx` and `sections/Contact.tsx` are the visual refer
 
 ## Owner-controlled blog snapshot
 
-All entries live in `portfolio.json` at `Blogs.Articles`. The supplied array is empty. Do not infer posts from profile descriptions or manufacture dates. `Blogs.RSS` is refresh provenance, `Blogs.ProfileHref` is optional (otherwise the Hero Medium link supplies it), `Title`, `Description`, `Guidance`, and `EmptyMessage` configure presentation. `RefreshedAt` is recorded only on an explicit successful apply. Every article uses this shape (illustrative placeholders, not actual article data):
+Saved entries live in `portfolio.json` at `Blogs.Articles`. Live entries are a read-only overlay on the static snapshot, not another authoring source. The supplied array is empty. Do not infer posts from profile descriptions or manufacture dates. `Blogs.RSS` is the public feed configuration, `Blogs.ProfileHref` is optional (otherwise the Hero Medium link supplies it), `Title`, `Description`, `Guidance`, and `EmptyMessage` configure presentation. `RefreshedAt` is recorded only on an explicit successful apply. Every article uses this shape (illustrative placeholders, not actual article data):
 
 ```text
 { Id?, Title, Href, Description, PublishedAt, Image?, ImageAlt?, Categories? }
@@ -31,7 +31,7 @@ All entries live in `portfolio.json` at `Blogs.Articles`. The supplied array is 
 
 ### Refresh commands
 
-Use a maintained Python 3 installation (minimum 3.10) for the parser; the npm script defaults to `py -3` on Windows and `python3` elsewhere. Set `PORTFOLIO_PYTHON` to an executable path if your installation uses a different command. Do not include command-line arguments in this variable. Normal development/build and visitors do not use Python or fetch the feed.
+Use a maintained Python 3 installation (minimum 3.10) for the parser; the npm script defaults to `py -3` on Windows and `python3` elsewhere. Set `PORTFOLIO_PYTHON` to an executable path if your installation uses a different command. Do not include command-line arguments in this variable. Normal development/build does not use Python or fetch RSS. Visitors fetch the public RSS-to-JSON response after hydration, without Python.
 
 ```powershell
 py -3 --version
@@ -42,7 +42,7 @@ npm run prepare:portfolio
 
 The first command prints new titles, dates, links and candidate images without changing the JSON. `--apply` explicitly approves a new fetch/merge, validates the complete candidate document with Zod and the normalizer, checks for intervening file changes and atomically replaces `portfolio.json`. Do not run concurrent content edits, preparation or refresh commands. The feed may change between preview and apply; review the resulting source diff before publishing. Only new canonical URLs are appended; existing records, old articles no longer in RSS, and manually edited fields remain intact. Refresh does not sort or rewrite unrelated content values. On the supplied two-space formatted JSON, unrelated formatting is retained; unusual custom whitespace may be normalized to the detected indent/newline convention. A fetch/parse/validation failure leaves the last-known-good JSON intact. Restart dev after preparation; deploy only the exported site.
 
-The importer accepts only HTTPS `medium.com`/`www.medium.com` `/feed/@author` paths and same-author redirects (up to three). It rejects credentials, non-default ports, query/fragment, private DNS answers, unexpected HTTP status or content type, compressed/oversize responses, and uses a checked public IPv4 address with normal TLS hostname verification. Overall network deadline 20 seconds, feed cap 4 MiB. Python parsing is a bounded subprocess (10 seconds), strict UTF-8; DTD/entity declarations are rejected before ElementTree parsing and HTMLParser never executes HTML or dereferences external URLs. RSS item title, link or URL GUID, timezone-aware publication date, description or content excerpt, and optional categories are extracted. A summary is whitespace-normalized and capped at 320 characters; full post text is not saved. Feed thumbnails are limited to approved Medium CDN hosts and validated again in Node. Feed retrieval is optional and may be blocked by Medium; manually author approved records if so. No paywall bypass, scraping other websites, automatic thumbnail fetch or scheduled feed refresh.
+The importer accepts only HTTPS `medium.com`/`www.medium.com` `/feed/@author` paths and same-author redirects (up to three). It rejects credentials, non-default ports, query/fragment, private DNS answers, unexpected HTTP status or content type, compressed/oversize responses, and uses a checked public IPv4 address with normal TLS hostname verification. Overall network deadline 20 seconds, feed cap 4 MiB. Python parsing is a bounded subprocess (10 seconds), strict UTF-8; DTD/entity declarations are rejected before ElementTree parsing and HTMLParser never executes HTML or dereferences external URLs. RSS item title, link or URL GUID, timezone-aware publication date, description or content excerpt, and optional categories are extracted. A summary is whitespace-normalized and capped at 320 characters; full post text is not saved. Feed thumbnails are limited to approved Medium CDN hosts and validated again in Node. Feed retrieval is optional and may be blocked by Medium; manually author approved records if so. No paywall bypass, scraping other websites, automatic source-file mutation or scheduled feed refresh.
 
 For an approved candidate thumbnail, use the existing importer after the record has been added to `portfolio.json`:
 
@@ -51,7 +51,7 @@ npm run import:media -- --source "<candidate HTTPS URL>" --license "<permission 
 npm run prepare:portfolio
 ```
 
-Otherwise omit `Image` or leave the candidate unresolved: `ResponsiveMedia` will render its local fallback. To use an approved local thumbnail, add the original to `assets/originals/images/` and set its exact logical `/images/...` path. No second editable data document is created.
+Otherwise a valid Medium CDN `Image` renders directly without manual import; invalid/missing sources or unsuccessful image requests use the local fallback. Other image hosts still need an approved local import. To use an approved local thumbnail, add the original to `assets/originals/images/` and set its exact logical `/images/...` path. No second editable data document is created.
 
 ## Contact behavior and privacy
 
@@ -65,4 +65,12 @@ Email/WhatsApp/phone/location are derived from `Contact.Contact`; values may be 
 
 ## Handoff limitations
 
-The supplied snapshot remains empty. No live feed download is needed to implement this issue or run an ordinary build. Live Medium network access, the pinned npm environment, Next compilation and browser verification are not available in the implementation sandbox; do not infer a successful production build. The existing npm security audit findings remain a separate Issue 10 concern. No new dependency versions or lockfile changes were made.
+The supplied snapshot remains empty. No live feed download is needed to run an ordinary build. Live Medium network access, the pinned npm environment, Next compilation and browser verification are not available in the implementation sandbox; do not infer a successful production build. The existing npm security audit findings remain a separate Issue 10 concern. No new dependency versions or lockfile changes were made.
+
+## Automatic refresh (owner correction)
+
+`BlogSection` remains a static server wrapper. Its `BlogArchive` client island prerenders the saved articles and calls `loadLiveArticles` on mount on the root, portfolio home and dedicated Blog routes. `Blogs.LiveRefresh` is an optional boolean defaulting to true, so existing JSON documents need no edit. `src/lib/live-blog.ts` uses the same public RSS2JSON endpoint as original GildedIn, with the configured Medium feed URL as an encoded parameter, no API key or credentials, a 12-second deadline, 4 MiB response limit and shared in-flight request/30-second recent-result reuse for rapid client navigation. Each hard page load makes a new attempt. A failure leaves the static and last successfully retrieved in-memory posts intact, exposes a retry, and retains the Medium/RSS links. The upstream may cache or rate-limit responses; exact real-time freshness is not guaranteed.
+
+Incoming records are validated, excerpts are extracted as plain text in an inert template (never inserted as feed HTML), thumbnails are selected from thumbnail/enclosure/description/content fields and only accepted on the three Medium CDN hosts. Medium story IDs deduplicate URL variants; authored records retain their IDs and content, while new articles are sorted newest-first and missing saved thumbnails can be filled. No live changes are written to `portfolio.json` or persisted to visitor storage. Static snapshots remain optional for retaining posts beyond the recent feed window.
+
+`blogImage` prefers a prepared local image and otherwise permits the Medium thumbnail URL. The ordinary build remains network-free for content/media preparation. Images load lazily, use no-referrer, and fall back once on error. This is a deliberate remote-media exception, not a relaxation of the skill/company media policy. Browser visitors contact RSS2JSON and the Medium CDN; deploy CSP should allow `connect-src https://api.rss2json.com` and `img-src https://cdn-images-1.medium.com https://cdn-images-2.medium.com https://miro.medium.com` in addition to existing requirements. Do not put secret keys in public source.

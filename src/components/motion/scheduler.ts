@@ -44,3 +44,37 @@ export function subscribeScrollFrame(fn: (time: number) => void) {
     if (!scrollListeners.size) { window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); document.removeEventListener("visibilitychange", schedule); window.removeEventListener("popstate", schedule); window.removeEventListener("hashchange", schedule); document.removeEventListener("load", schedule, true); resize?.disconnect(); resize = undefined; if (frame !== undefined) cancelAnimationFrame(frame); frame = undefined; }
   };
 }
+
+/** One passive pointer source for cinematic consumers; coalesce native events to one frame. */
+type PointerSubscriber = { move: (event: PointerEvent) => void; clear: () => void };
+const pointerSubscribers = new Set<PointerSubscriber>();
+let pointerFrame = 0;
+let pointerEvent: PointerEvent | undefined;
+function dispatchPointer(event: PointerEvent) {
+  pointerEvent = event;
+  if (!pointerFrame) pointerFrame = requestAnimationFrame(() => {
+    pointerFrame = 0; const latest = pointerEvent; pointerEvent = undefined;
+    if (latest && !document.hidden) pointerSubscribers.forEach(subscriber => subscriber.move(latest));
+  });
+}
+function clearPointer() {
+  cancelAnimationFrame(pointerFrame); pointerFrame = 0; pointerEvent = undefined;
+  pointerSubscribers.forEach(subscriber => subscriber.clear());
+}
+export function subscribePointer(move: PointerSubscriber["move"], clear: PointerSubscriber["clear"]) {
+  const subscriber = { move, clear }; pointerSubscribers.add(subscriber);
+  if (pointerSubscribers.size === 1) {
+    document.addEventListener("pointermove", dispatchPointer, { passive: true });
+    document.documentElement.addEventListener("pointerleave", clearPointer);
+    window.addEventListener("blur", clearPointer);
+  }
+  return () => {
+    pointerSubscribers.delete(subscriber);
+    if (!pointerSubscribers.size) {
+      document.removeEventListener("pointermove", dispatchPointer);
+      document.documentElement.removeEventListener("pointerleave", clearPointer);
+      window.removeEventListener("blur", clearPointer);
+      clearPointer();
+    }
+  };
+}

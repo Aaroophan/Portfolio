@@ -131,3 +131,11 @@ Shared alternating timeline, source square connectors, three-item native disclos
 - `Blogs.LiveRefresh` defaults to true; set it to false for snapshot-only rendering. Merge by Medium story ID or canonical URL without deleting saved articles or modifying the source JSON. No durable visitor storage is introduced.
 - Render HTTPS thumbnails from the three existing Medium CDN hosts directly when a local derivative is absent. Keep lazy loading, fixed card geometry, no-referrer requests and the existing one-shot fallback. All other external media import rules remain unchanged.
 - The manual RSS import still provides a committed archive for no-JS users, offline builds and posts beyond the feed's recent window. The source and lockfile are preserved.
+
+## Issue 9 decisions
+
+- Retain the original static page composition and all content/URLs. Use procedural Blueprint Core, constellation and globe, with a shared lazy Fiber canvas and static SVGs. Reuse the original Three/Fiber lock versions.
+- Use native WAAPI/CSS and Canvas2D for the text/particle requirements instead of unverified Anime.js/tsParticles dependencies. Registry access is unavailable here; no CDN scripts are introduced.
+- Bound the Hero overlap and project journey by actual viewport geometry. The journey drives native horizontal scroll instead of a translated duplicate track, so manual/keyboard scrolling stays coherent.
+- The native cursor, semantic document, existing motion preferences and live Blog behavior are retained. The schema accepts optional `Presentation.AnimatedFavicon` (default true).
+- Scene performance limits are policy, not measured results; GPU behavior and full build remain unverified in this environment. Issue 10 handles production budgets and outstanding security/deployment work. See `docs/cinematic-layer.md`.

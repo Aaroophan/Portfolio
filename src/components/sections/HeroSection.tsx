@@ -6,6 +6,9 @@ import { ExternalLink, PortfolioIcon } from "../ui/Buttons";
 import { TechnicalCorners } from "../ui/TechnicalCorners";
 import { MotionPauseToggle } from "../motion/MotionPauseToggle";
 import { SectionJump } from "../shell/SectionJump";
+import { FloatPanel } from "../motion/Surfaces";
+import { SplitReveal, Magnetic, ScrambleText } from "../motion/KineticText";
+import { BlueprintSlot } from "../scenes/SceneSlots";
 import { RotatingTags, TimelyGreeting } from "./HeroIdentity";
 
 interface HeroProps { model: Hero; presentation: Pick<Presentation, "heroHoldMs" | "heroFadeMs" | "decorativeScenes">; caseLabel: Portfolio["site"]["labels"]["caseFileNumber"]; aboutLabel: string; }
@@ -17,24 +20,24 @@ export function HeroSection({ model, presentation, caseLabel, aboutLabel }: Hero
     <div className="hero-composition container relative z-10 mx-auto grid min-w-0 items-center px-4 sm:px-6" data-motion="hero-composition">
       <div className="hero-breathing-space" aria-hidden="true" />
       <div className="hero-dossier-column flex min-w-0 flex-col items-center justify-center">
-        <div className="hero-dossier relative mt-5 w-full min-w-0 rounded-2xl border border-foreground/10 px-4 pb-7 pt-12 shadow-2xl sm:px-6 sm:pb-8 sm:pt-14 md:px-8 lg:px-10" data-motion="hero-dossier">
+        <FloatPanel tilt className="hero-dossier relative mt-5 w-full min-w-0 rounded-2xl border border-foreground/10 px-4 pb-7 pt-12 shadow-2xl sm:px-6 sm:pb-8 sm:pt-14 md:px-8 lg:px-10" data-motion="hero-dossier">
           <TechnicalCorners padding={2} width={25} height={25} />
-          <span aria-hidden="true" className="hero-case-label absolute right-3 top-3 max-w-[calc(100%-1.5rem)] text-right text-[8px] font-bold tracking-widest text-accent sm:right-6 sm:top-4 sm:text-[10px]">{caseLabel}: {model.caseFileNumber}</span>
+          <span aria-hidden="true" className="hero-case-label absolute right-3 top-3 max-w-[calc(100%-1.5rem)] text-right text-[8px] font-bold tracking-widest text-accent sm:right-6 sm:top-4 sm:text-[10px]"><ScrambleText text={`${caseLabel}: ${model.caseFileNumber}`} /></span>
           <div className="flex min-w-0 flex-col items-center gap-5 text-center sm:gap-4">
             <TimelyGreeting title={model.title} greeting={model.greeting} greetings={model.greetings} />
             <div className="relative mt-2 flex w-full min-w-0 flex-col items-center justify-center sm:mt-4">
               <h1 id="hero-name" className="hero-name w-full font-oswald font-bold leading-[1.06] drop-shadow-lg" data-motion="identity-name">
-                {nameParts.map((word, i) => <span className="block hover:text-primary transition-colors" key={`${i}-${word}`}>{word}{i < nameParts.length - 1 ? " " : ""}</span>)}
+                {nameParts.map((word, i) => <span className="block hover:text-primary transition-colors" key={`${i}-${word}`}><SplitReveal text={word} />{i < nameParts.length - 1 ? " " : ""}</span>)}
               </h1>
               <p className="mt-3 w-full px-1 font-inkfree text-xs font-bold leading-relaxed text-foreground/85 sm:mt-5 sm:px-4 sm:text-sm md:text-base" data-motion="hero-tagline">{model.tagline}</p>
               <div className="hero-scan-line mt-4 h-1 w-full rounded-full sm:mt-5 sm:h-2" aria-hidden="true" data-ambient />
             </div>
             <RotatingTags tags={model.tags} />
           </div>
-        </div>
+        </FloatPanel>
         {model.links.length > 0 && <ul aria-label="Social and portfolio links" className="mt-4 flex w-full max-w-5xl flex-wrap justify-center gap-2 px-1 font-bold sm:mt-6 sm:gap-3 lg:mt-10 lg:gap-6" data-motion="hero-socials">
           {model.links.map(link => <li key={link.id} className="min-w-0"><ExternalLink href={link.href} aria-label={link.name} title={link.name} className="hero-social group relative flex flex-col items-center justify-center gap-1 rounded-full border border-foreground/10 bg-primary/10 text-foreground/80 backdrop-blur-sm" data-motion="hero-link">
-            <PortfolioIcon name={link.icon} size={21} />
+            <Magnetic><PortfolioIcon name={link.icon} size={21} /></Magnetic>
             <span aria-hidden="true" className="hero-social-node absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-primary opacity-0 transition-opacity group-hover:opacity-100" />
           </ExternalLink></li>)}
         </ul>}

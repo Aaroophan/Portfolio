@@ -3,6 +3,8 @@ import { useEffect, useState, type CSSProperties } from "react";
 import type { Media } from "@/content/types";
 import { ResponsiveMedia } from "./ResponsiveMedia";
 import { useVisibility } from "../motion/visibility";
+import { ParallaxLayer } from "../motion/Surfaces";
+import { useActiveChapter } from "../motion/ScrollChoreography";
 import { useMotionPolicy } from "../motion/MotionProvider";
 
 interface PendingSlide { index: number; ticket: number; ready: boolean; holdDone: boolean; }
@@ -26,7 +28,8 @@ function queue(media: readonly Media[], state: SequenceState, holdDone: boolean)
 function BackgroundSequence({ media, holdMs, fadeMs }: FadingBackgroundProps) {
   const { ref, visible } = useVisibility<HTMLDivElement>();
   const { mode, ambientEnabled } = useMotionPolicy();
-  const active = visible && ambientEnabled;
+  const chapter = useActiveChapter();
+  const active = visible && ambientEnabled && (chapter === null || chapter === "home");
   const reduced = mode === "reduced";
   const [state, setState] = useState<SequenceState>(() => ({ ...initial, reduced }));
   // Reset the two slots before rendering after a reduced-motion change. No stale decoded
@@ -79,7 +82,7 @@ function BackgroundSequence({ media, holdMs, fadeMs }: FadingBackgroundProps) {
   const visibleIndex = reduced ? 0 : current;
   const indices = !reduced && pending ? [current, pending.index] : [visibleIndex];
   return <div ref={ref} aria-hidden="true" className="hero-photography absolute inset-0 z-0 overflow-hidden bg-background" data-scene-slot="hero-photography" style={{ "--hero-fade-ms": `${fadeMs}ms` } as CSSProperties}>
-    <div className="hero-photo-stack absolute inset-0">
+    <ParallaxLayer className="hero-photo-stack absolute inset-0">
       {indices.map(index => {
         const asset = media[index];
         const incoming = !reduced && pending?.index === index;
@@ -100,7 +103,7 @@ function BackgroundSequence({ media, holdMs, fadeMs }: FadingBackgroundProps) {
             onEnded={() => { if (active && canAdvance && mode === "full") setState(previous => previous.current === index && !previous.pending ? queue(media, previous, true) : previous); }} />
         </div>;
       })}
-    </div>
+    </ParallaxLayer>
     <div className="hero-photo-scrim absolute inset-0 pointer-events-none" />
   </div>;
 }

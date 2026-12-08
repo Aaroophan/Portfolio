@@ -5,6 +5,7 @@ import { portfolioMetadata } from "@/content/metadata";
 import "./globals.css";
 import { fontVariables } from "./fonts";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { CinematicLayer } from "@/components/motion/CinematicLayer";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 
 // All route metadata is generated from the same public content projection.
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           <MotionProvider defaultMode={presentation.motionDefault}>
             <a className="skip-link" href="#main-content">Skip to content</a>
             {children}
+            <CinematicLayer animateFavicon={presentation.animatedFavicon} scenes={presentation.decorativeScenes} particles={presentation.particleDensity} favicon={site.favicon.variants.find(v => v.format === "png" && v.width === 32)?.src ?? site.favicon.src} />
           </MotionProvider>
         </ThemeProvider>
       </body>

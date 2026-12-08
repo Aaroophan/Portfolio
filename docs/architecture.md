@@ -110,3 +110,7 @@ ProjectsSection and SkillsSection are server wrappers over typed, section-specif
 ## Issue 8 handoff
 
 Blog and Contact replace the remaining simplified section bodies. `BlogSection` renders the immutable article snapshot using shared media, Technical Corners and native Disclosure; `refresh-blog.mjs` is an author-only bounded HTTPS feed importer with a Python standard-library parser and the existing Zod/content pipeline, never called by dev/build. `ContactSection` is server-rendered and `ContactForm` receives only the approved mailto destination and button label. No form endpoint, storage, analytics or automatic sending exists. The `contact-globe` slot renders a local SVG and exposes DOM geometry/eligibility for Issue 9. `CommunicationReveal` uses the shared observer and cancels finite WAAPI enhancements when not eligible. The existing routes, navigation, theme and motion providers are unchanged. See [blog-contact.md](blog-contact.md).
+
+## Issue 9 cinematic layer
+
+`RootLayout` mounts one `CinematicLayer` under the existing providers. Native scroll produces measured chapter progress; text and pointer feedback update isolated visual layers; a lazy shared scene portal owns the only active WebGL canvas; bounded Canvas2D particles and the favicon have independent lifecycle gates. Owner data remains build-time JSON except the existing live Blog refresh. See `docs/cinematic-layer.md` for effect and fallback contracts.

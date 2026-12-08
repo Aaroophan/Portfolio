@@ -33,7 +33,7 @@ const site = z.strictObject({
 });
 const presentation = z.strictObject({
   MotionDefault: z.enum(["full", "balanced", "reduced"]).default("full"), HeroHoldMs: z.number().int().min(3000).max(15000).default(5000), HeroFadeMs: z.number().int().min(200).max(2000).default(1000),
-  DecorativeScenes: z.boolean().default(true), ParticleDensity: z.enum(["off", "low", "balanced"]).default("balanced"), ProjectJourney: z.boolean().default(true), DefaultProjectLane: z.union([z.literal("all"), id]).default("all"), SkillsMode: z.enum(["stream", "orbit"]).default("stream"),
+  DecorativeScenes: z.boolean().default(true), AnimatedFavicon: z.boolean().default(true), ParticleDensity: z.enum(["off", "low", "balanced"]).default("balanced"), ProjectJourney: z.boolean().default(true), DefaultProjectLane: z.union([z.literal("all"), id]).default("all"), SkillsMode: z.enum(["stream", "orbit"]).default("stream"),
 });
 
 export const portfolioSchema = z.strictObject({

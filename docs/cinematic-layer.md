@@ -1,0 +1,44 @@
+# Issue 9 — Cinematic interaction layer
+
+The original blue GildedIn interface remains the semantic document. Issue 9 adds optional visual behavior to its existing slots; it does not replace a section with a canvas, introduce a loading intro, add an availability indicator, change URLs, or intercept native wheel/touch scrolling. The Issue 8 live Blog exception is retained.
+
+## Implementation map
+
+| Issue | Owner | Behavior / static fallback |
+| --- | --- | --- |
+| 9.1 | `src/lib/motion/chapters.ts`, `ScrollChoreography.tsx` | Source-compatible section IDs, measured geometry, native scroll progress, coarse chapter subscription. CSS properties carry scroll values; static content is independent. |
+| 9.2 | `KineticText.tsx`, `KineticInteractions.tsx` | React-owned grapheme spans for the name, section headings, brand, tags and nav labels. The original glyph reserves width; pseudo-element substitutions are finite and restored. Accessible text is never scrambled. Intersection-triggered WAAPI reveal runs once per mounted text element. |
+| 9.3 | `KineticInteractions.tsx`, `Buttons.tsx`, `KineticText.tsx` | Native cursor stays visible, additive 28px technical-corner halo and trailing glow, bounded single-card spotlight, magnetic inner visual layers, existing Lucide hover/press feedback. Pointer handling is delegated. No pointer React-state loop. |
+| 9.4 | `SceneHost.tsx`, `SceneCanvas.tsx`, `scene-registry.ts`, `SceneSlots.tsx` | Lazy single R3F Canvas, procedural Blueprint Core (faceted wireframe center, independently rotating rings, instanced seeded nodes, technical struts, transmissive shell). Root-level scene host admits at most one attached WebGL canvas. Scene slots retain SVG fallback. |
+| 9.5 | `SceneControls.tsx`, `SceneCanvas.tsx`, `SkillsExplorer.tsx` | Explicit drag target with pointer capture, bounded pitch, damped angular velocity, arrow/reset controls. One optional transmission surface. Stream/Orbit toggle shares the existing active skill/lane selection and DOM node buttons; the static constellation is available even without WebGL. |
+| 9.6 | `ParticleField.tsx`, existing `GridBackground.tsx` and `TechnicalCorners.tsx` | Seeded sparse linked particles behind the active chapter, mild pointer repulsion, capped DPR/point count and cadence. Existing seeded grid/corner generation is preserved. No heavy particle field when an active WebGL canvas has produced a frame. |
+| 9.7 | `ScrollChoreography.tsx`, `ProjectJourney.tsx`, `Surfaces.tsx` | Bounded sticky hero plus equal About overlap, photo fade/depth, scroll-driven portrait/project media expansion. Desktop journey maps native vertical travel to the real horizontal scroll container; focus, touch and manual horizontal browsing remain native. |
+| 9.8 | `Surfaces.tsx`, `KineticInteractions.tsx`, CSS | Parallax layer, small tilt surface, four-pixel floating hero dossier, glass edges/highlights. Independent CSS `translate`, `transform`, opacity and inner-picture scale avoid writing the same property from competing owners. |
+| 9.9 | `SectionTransition.tsx`, `ScrollChoreography.tsx`, CSS | Finite 350ms nonblocking circular navigation overlay and chapter halo, same links/history/focus behavior. No modified/external/hash/back-forward navigation interception. |
+| 9.10 | `AnimatedFavicon.tsx`, `SceneHost.tsx`, `ContactGlobeSlot.tsx` | Sixteen cached 32px PNG favicon frames, 5fps eligible-tab cadence; original icon restored on pause/cleanup. Contact globe reuses shared renderer, rotates slowly, and retains its original procedural SVG when not eligible. |
+
+## Scene ownership and lifecycle
+
+`CinematicLayer` mounts once inside the root motion and theme providers. `ScrollChoreography` selects the chapter using the reading line and cached section geometry, refreshing on resize, DOM changes and fonts. `SceneHost` reads eligible marked DOM slots and mounts its lazily imported scene into one stable portal element. Each scene uses the original blue palette, procedural geometry, shared R3F render scheduler, transparent background and no shadow maps or post-processing. R3F owns disposal of its declarative geometry/materials. The host tears down the scene when the chapter leaves, motion is suspended, the tab is hidden, a dialog opens or the Contact input has focus. A short admission delay allows prior renderer disposal. On context failure the session falls back rather than retrying continuously.
+
+- Hero: left breathing-space Blueprint Core; photo and right dossier are still ordinary HTML/media.
+- Skills: optional Orbit panel; the current lane has visible labelled DOM controls, no raycast requirement, and the existing stream/list stays available (automatic streams pause in Orbit view).
+- Contact: masked wireframe icosahedron globe; no interactions over the form.
+
+The native pointer remains available, and drag capture is restricted to the explicit rotation target. The selected skills and project IDs are the existing section state, never copied into a global content store. The host reads only count/selected index for the orbit visual; it does not receive the raw portfolio document.
+
+## Motion and resource policy
+
+Full mode requires the existing wide/height/fine-pointer capability checks. Balanced mode keeps normal flow, static WebGL fallbacks and a smaller particle count. Reduced/paused/hidden/overlay state stops decorative animation. Current full-mode particle caps are 48 (balanced density) or 28 (low); balanced mode uses 20 or 12, at most 1.5/1 DPR respectively. The Canvas renders on demand with a nominal 33ms ambient timer, 16ms during drag, and clamped dt. Repeated missed ambient deadlines first remove transmission, then reduce DPR, then fall back. These are implementation limits, not measured FPS or verified production benchmark results. The particle field reduces its own count after sustained expensive draws. The project journey's pinned vertical travel is at most 640px and only activates on sufficiently large desktop viewports with real overflow. Its automatic horizontal segment is bounded; remaining projects are always accessible by native horizontal scroll or archive controls. Manual interaction takes precedence for that mounted lane. The Hero stage adds an equal padding/negative-margin overlap, only if the natural Hero fits the viewport. Scroll-linked styles are disabled when motion is suspended, and never hide essential text.
+
+## Configuration (single JSON)
+
+The existing `Presentation` settings remain authoritative: `MotionDefault`, `DecorativeScenes`, `ParticleDensity`, `ProjectJourney`, `SkillsMode`, `HeroHoldMs`, `HeroFadeMs`. The schema additionally accepts optional `AnimatedFavicon` (boolean, defaults true). `false` keeps the original static icon. No separate content/config document was added. The uploaded JSON was not changed. The Info panel's existing motion preferences and Hero pause/resume control govern the entire layer, including favicon and scenes.
+
+## Dependency and implementation decisions
+
+- Added `three` 0.182.0, `@react-three/fiber` 9.4.2 and `@types/three` 0.182.0 from the original GildedIn dependency lock. Three/Fiber are imported only in the lazy SceneCanvas. Drei is unnecessary for these simple primitives. The original React, Next and other resolved versions were not upgraded. The transitive package closure is pinned in `package-lock.json`.
+- Anime.js and tsParticles are not in the original lock or the available package cache; the registry could not be accessed to resolve a trustworthy new closure. Text uses WAAPI/CSS, and particles use a small Canvas2D implementation. These are intentional substitutions for the proposed libraries, not claims that those packages were installed. No CDN script dependency is introduced. Original Lucide icons use local CSS interactions rather than copied third-party AnimateIcons code.
+- Project journey uses native `scrollLeft` rather than a translated duplicate track. This keeps actual focus targets, scrollbar and manual scrolling aligned.
+- The scene uses procedural geometry and local fallback illustrations; no external HDR, imported model or new media dependency. Favicon frames are generated in the browser from an existing local 32px PNG, so the future production CSP must permit `data:` image URLs for this optional animation (or replace with pre-generated PNG frames).
+- The available environment has Node 22.16.0/npm 10.9.2, not the pinned Windows development toolchain. Syntax/local-import checks, CSS compilation, dependency lock dry-run and pure helper checks do not constitute a Next build or a WebGL/browser verification. Run `npm ci`, `npm run typecheck`, `npm run dev`, and `npm run build` on the pinned toolchain with registry/font access. Existing audit findings are not remediated by this issue. Final production optimization/verification remains Issue 10.

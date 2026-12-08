@@ -100,3 +100,7 @@ When adding a real content field, update the strict Zod schema, explicit public 
 ### Issue 8 communication projection
 
 `Contact.Contact.Email`, `Phone` and `Location` may be omitted; invalid nonempty destinations still fail schema validation. The normalized contact projection exposes optional channels; omit the form when the approved email address is absent. `ComposeLabel` configures the button. Contact prose stays unchanged. No visitor fields belong in the JSON, public data, analytics or persistent storage. `Blogs.Articles` records are deduplicated using the shared canonical URL helper (fragment, UTM and RSS source tracking stripped from identity); the snapshot importer appends only new records. See [blog-contact.md](blog-contact.md).
+
+### Issue 9 presentation extension
+
+`Presentation.AnimatedFavicon` is an optional boolean (defaults to `true`). `DecorativeScenes`, `ParticleDensity`, `ProjectJourney` and `SkillsMode` govern the cinematic layer. No other content fields change.

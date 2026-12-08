@@ -4,6 +4,7 @@ import { Brain, Coffee, Compass, Globe, Sunset } from "lucide-react";
 import type { Hero } from "@/content/types";
 import { TechnicalCorners } from "../ui/TechnicalCorners";
 import { useMotionPolicy } from "../motion/MotionProvider";
+import { ScrambleText } from "../motion/KineticText";
 import { useVisibility } from "../motion/visibility";
 
 type GreetingPeriod = keyof NonNullable<Hero["greetings"]>;
@@ -53,7 +54,7 @@ function TagCycle({ tags }: { tags: readonly string[] }) {
   return <div ref={ref} className="hero-tag-cycle mt-3 min-w-0 w-full px-1 text-center font-mono text-xs font-bold tracking-wider sm:mt-4 sm:text-sm md:text-base lg:text-lg" tabIndex={tags.length > 1 ? 0 : undefined}
     onPointerEnter={() => { if (finePointer) setHovered(true); }} onPointerLeave={() => setHovered(false)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
     <span className="sr-only">{tags.join("; ")}</span>
-    <div className="grid min-w-0" aria-hidden="true">{tags.map((tag, i) => <span key={`${i}-${tag}`} className="hero-tag col-start-1 row-start-1" data-active-tag={i === selected ? "true" : "false"}>{tag}</span>)}</div>
+    <div className="grid min-w-0" aria-hidden="true">{tags.map((tag, i) => <span key={`${i}-${tag}`} className="hero-tag col-start-1 row-start-1" data-active-tag={i === selected ? "true" : "false"}><ScrambleText text={tag} /></span>)}</div>
   </div>;
 }
 export function RotatingTags({ tags }: { tags: readonly string[] }) {

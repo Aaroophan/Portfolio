@@ -1,3 +1,5 @@
+import { ScrollImageExpansion } from "../../motion/Surfaces";
+import { SplitReveal } from "../../motion/KineticText";
 import type { Highlight, Project, Skill } from "@/content/types";
 import { ArrowUpRight, Code2 } from "lucide-react";
 import { caseCounter } from "@/lib/format";
@@ -8,7 +10,7 @@ import { TechnicalCorners } from "../../ui/TechnicalCorners";
 export function DiscoveryHeading({ title, description, guidance, standalone }: { title: string; description: string; guidance: string; standalone: boolean }) {
   const Heading = standalone ? "h1" : "h2";
   return <div className="mx-auto mb-10 max-w-4xl text-center lg:mb-14">
-    <div className="inline-block"><Heading data-motion="section-heading" className="mb-2 font-oswald text-4xl font-bold tracking-[.08em] sm:text-6xl">{title}</Heading><div aria-hidden="true" className="discovery-underline h-2 overflow-hidden rounded-full bg-gradient-to-r from-transparent via-primary to-transparent" /></div>
+    <div className="inline-block"><Heading data-motion="section-heading" className="mb-2 font-oswald text-4xl font-bold tracking-[.08em] sm:text-6xl"><SplitReveal text={title} /></Heading><div aria-hidden="true" className="discovery-underline h-2 overflow-hidden rounded-full bg-gradient-to-r from-transparent via-primary to-transparent" /></div>
     {description && <p className="mx-auto mt-5 max-w-3xl font-mono text-sm leading-relaxed text-muted">{description}</p>}
     {guidance && <p className="mx-auto mt-2 max-w-3xl font-mono text-xs leading-relaxed text-muted">{guidance}</p>}
   </div>;
@@ -23,13 +25,13 @@ export function ProjectCounter({ index, total, label }: { index: number; total: 
   return <span className="font-mono text-[11px] tracking-[.12em]">{label && <span>{label} · </span>}{caseCounter(index + 1)} / {caseCounter(total)}</span>;
 }
 export function ProjectImage({ project, wide = false, index, total, laneLabel, sizes }: { project: Project; wide?: boolean; index?: number; total?: number; laneLabel?: string; sizes: string }) {
-  return <div data-motion="project-image" className={`project-media relative isolate overflow-hidden rounded-[1.25rem] border border-primary/16 ${wide ? "aspect-video" : "aspect-[4/3]"}`}>
+  return <ScrollImageExpansion tilt={!wide} data-motion="project-image" className={`project-media relative isolate overflow-hidden rounded-[1.25rem] border border-primary/16 ${wide ? "aspect-video" : "aspect-[4/3]"}`}>
     <ResponsiveMedia media={project.image} sizes={sizes} fallbackLabel={project.name} />
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#000e230d] to-[#000e23c4]" /><div aria-hidden="true" className="discovery-scanlines pointer-events-none absolute inset-0" />
     <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 p-3 text-white sm:p-4">
       {wide ? <span className="font-oswald text-3xl tracking-[.1em] sm:text-4xl">{project.name}</span> : <><span className="project-image-pill">{project.date}</span>{index !== undefined && total !== undefined && <span className="project-image-pill"><ProjectCounter index={index} total={total} label={laneLabel} /></span>}</>}
     </div>
-  </div>;
+  </ScrollImageExpansion>;
 }
 export function ProjectStack({ skills, square = false }: { skills: readonly string[]; square?: boolean }) {
   return skills.length ? <ul aria-label="Technology stack" className="flex flex-wrap gap-2">{skills.map((skill, index) => <li key={`${skill}-${index}`} className={`${square ? "rounded-none border-foreground/10 bg-foreground/5 px-2 py-1" : "rounded-full border-primary/16 bg-background/78 px-3 py-1.5"} border font-mono text-[10px] tracking-wide text-muted`}>{skill}</li>)}</ul> : null;

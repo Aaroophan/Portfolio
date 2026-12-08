@@ -1,3 +1,4 @@
+import { SplitReveal } from "../motion/KineticText";
 import type { HTMLAttributes, ReactNode } from "react";
 import { TechnicalCorners, type TechnicalCornersProps } from "./TechnicalCorners";
 export function SectionFrame({ id, children, decoration, className = "", layout = "standard", standalone = false }: { id: string; children: ReactNode; decoration?: ReactNode; className?: string; layout?: "standard" | "archive"; standalone?: boolean }) {
@@ -8,7 +9,7 @@ export function SectionFrame({ id, children, decoration, className = "", layout 
 export function SectionHeading({ title, description, level = 2, headingAlign = "center", children, id, className = "" }: { title: string; description?: string; level?: 1 | 2 | 3; headingAlign?: "center" | "left"; children?: ReactNode; id?: string; className?: string }) {
   const Heading = `h${level}` as const;
   return <div className={`mb-12 sm:mb-16 ${headingAlign === "center" ? "text-center" : "text-left"} ${className}`}>
-    <Heading id={id} className="font-oswald text-4xl font-bold tracking-[.04em] sm:text-6xl" data-motion="section-heading">{title}</Heading>
+    <Heading id={id} className="font-oswald text-4xl font-bold tracking-[.04em] sm:text-6xl" data-motion="section-heading"><SplitReveal text={title} /></Heading>
     <div aria-hidden="true" className={`mt-4 h-px w-24 max-w-full bg-gradient-to-r from-transparent via-primary to-transparent ${headingAlign === "center" ? "mx-auto" : ""}`} />
     {description && <p className={`mt-4 max-w-3xl font-mono text-sm leading-relaxed text-muted ${headingAlign === "center" ? "mx-auto" : ""}`}>{description}</p>}{children}
   </div>;

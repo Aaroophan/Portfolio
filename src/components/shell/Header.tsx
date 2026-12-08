@@ -1,4 +1,5 @@
 "use client";
+import { SplitReveal, Magnetic, ScrambleText } from "../motion/KineticText";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Info, Menu, Moon, Sun } from "lucide-react";
@@ -57,11 +58,11 @@ export function Header({ slug, ownerName, navigation, info }: HeaderProps) {
     <header ref={header} data-portfolio-header data-scrolled={scrolled} className="portfolio-header fixed inset-x-0 top-0 z-50 border-b font-inkfree font-bold">
       <div className="header-inner container mx-auto flex min-w-0 items-center justify-between px-4 sm:px-6">
         <Link href={homeHref} prefetch={false} onNavigate={() => requestRouteFocus(homeHref)} aria-label={`${ownerName} — Home`} className="header-brand min-w-0 shrink-0 rounded-sm px-2 font-oswald text-2xl font-bold tracking-tight" data-motion="brand">
-          <span aria-hidden="true" className="inline-flex">{Array.from(slug).map((character, index) => <span key={index} className="header-brand-letter inline-block">{character}</span>)}</span>
+          <SplitReveal text={slug} />
         </Link>
         <nav aria-label="Portfolio navigation" className="header-desktop-nav hidden min-w-0 items-center xl:flex">
           {navigation.map(item => { const selected = item.key === active; return <Link key={item.key} href={item.href} prefetch={false} onNavigate={() => requestRouteFocus(item.href)} aria-current={selected ? home ? "location" : "page" : undefined} className={`header-nav-link group relative flex items-center whitespace-nowrap rounded-sm text-base ${selected ? "font-semibold text-primary" : "text-foreground/80 hover:text-primary"}`} data-motion="navigation">
-            {item.icon && <PortfolioIcon name={item.icon} size={16} className={selected ? "text-primary" : "text-foreground/70 group-hover:text-primary"} />}<span className="header-nav-label">{item.label}</span><span aria-hidden="true" className="header-nav-underline" />
+            {item.icon && <PortfolioIcon name={item.icon} size={16} className={selected ? "text-primary" : "text-foreground/70 group-hover:text-primary"} />}<span className="header-nav-label"><Magnetic><ScrambleText text={item.label} /></Magnetic></span><span aria-hidden="true" className="header-nav-underline" />
           </Link>; })}
         </nav>
         <div className="header-actions flex shrink-0 items-center">

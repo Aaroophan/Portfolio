@@ -160,3 +160,8 @@ All native buttons, internal/external anchors, Next route links and details summ
 - Share the skill image CSP sources between the resolver and static export finalizer. Keep image SVGs as `<img>` resources, not inline markup; no new dependencies or remote scripts.
 - Keep the media manifest local-only and make preparation notices describe actual CDN use. Use a pale inner logo tile and smaller badge padding for legibility without changing the discovery layout.
 - Verified the normalized projection of all 30 uploaded skill tuples, local precedence, disallowed URL cases and CSP generation. Actual CDN responses and browser rendering remain unverified.
+
+
+## Vercel managed runtime compatibility
+
+The owner selected Vercel and reported EBADENGINE with Node 24.22.3/npm 11.19.1. Root engines in package.json and package-lock.json now accept Node 24.x/npm 11.x, preserving engine-strict=true, the local reference .nvmrc and packageManager, and every dependency resolution. The root vercel.json publishes the finalized static out/ artifact with Vercel-specific headers. The default build stays noindex; the explicit audited release remains unchanged. No account or domain changes were made.

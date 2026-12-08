@@ -6,7 +6,7 @@ All UI actions and Lucide icons now use the shared `ActionButton` and `Portfolio
 
 ## Setup (Windows / PowerShell)
 
-The exact Node/npm pair from the corrected Issue 1 project is unchanged: **Node 24.14.0, npm 11.12.1**. Extract this archive to a clean directory containing both `package.json` and `package-lock.json`. Preserve the supplied lockfile and `public/media` folder. No `.env`, database or service credentials are required. The source font families are bound using `next/font/google`; first compilation requires Google Fonts connectivity, with font files self-hosted in the resulting static export. The media/content pipeline remains offline-capable.
+The supported runtime is **Node 24.x and npm 11.x** (strictly enforced). The local reference toolchain remains Node 24.14.0 / npm 11.12.1 in `.nvmrc` and `packageManager`; Vercel may supply a newer compatible patch release. Package dependency versions remain pinned. Extract this archive to a clean directory containing both `package.json` and `package-lock.json`. Preserve the supplied lockfile and `public/media` folder. No `.env`, database or service credentials are required. The source font families are bound using `next/font/google`; first compilation requires Google Fonts connectivity, with font files self-hosted in the resulting static export. The media/content pipeline remains offline-capable.
 
 ```powershell
 nvm use 24.14.0
@@ -118,6 +118,10 @@ docs/                                # implementation and operational documentat
 - [Media attribution and preparation workflow](docs/media-attribution.md)
 - [Architecture](docs/architecture.md), [decisions and verification](docs/decisions.md)
 - [Original migration map](docs/migration-map.md), [source component inventory](docs/source-component-inventory.md), [motion direction](docs/motion-direction.md)
+
+## Deploy on Vercel
+
+The root `vercel.json` selects the static/Other framework preset, runs `npm ci --include=dev` and `npm run build`, and publishes only `out/`. Set the dashboard Node.js Version to **24.x**; leave the project root at the repository root (or the directory containing this project). Do not override the build with plain `next build`: the project build also prepares media and finalizes security policies. Disable Vercel Toolbar / HTML injection for this hash-based CSP. The default build remains a noindex preview, including when deployed on a Vercel production branch. For an indexable site, first satisfy the release requirements below and deliberately change the production build command to `npm run release`. Keep preview deployments on `npm run build`. See [Vercel deployment notes](docs/production-release.md#vercel-git-deployments).
 
 ## Production release
 

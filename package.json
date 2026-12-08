@@ -4,8 +4,8 @@
   "private": true,
   "description": "Single-owner, statically exported JSON-driven portfolio.",
   "engines": {
-    "node": "24.14.0",
-    "npm": "11.12.1"
+    "node": "24.x",
+    "npm": "11.x"
   },
   "packageManager": "npm@11.12.1",
   "scripts": {

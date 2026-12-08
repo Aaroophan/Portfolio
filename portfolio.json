@@ -16,7 +16,7 @@
   "Hero": {
     "ID": "1775636482-AaroophanVaratharajan",
     "Title": "Hello, I'm",
-    "Image": "/images/Aaroophan-Main.png",
+    "Image": "/images/Aaroophan-Main.jpg",
     "Greeting": "I am",
     "Name": "Aaroophan Varatharajan",
     "Tagline": "I design and build metadata-driven, AI-enabled web platforms using UI runtimes, reusable component systems, orchestration layers, REST APIs, event-driven workflows, and architectures.",
@@ -87,6 +87,12 @@
     "URL": "Aaroophan",
     "UpdatedAt": {
       "$date": "2026-05-16T21:26:39.223Z"
+    },
+    "Greetings": {
+      "morning": "Good morning! Ready to explore?",
+      "afternoon": "Good afternoon! Let’s dive in.",
+      "lateAfternoon": "Late afternoon already? Perfect time to browse.",
+      "evening": "Good evening! Glad to have you here."
     }
   },
   "About": {
@@ -94,7 +100,7 @@
     "Tagline": "Full Stack Software Engineer | MSc in CS (In Progress) | Metadata-Driven Platforms | Next.js, React, JavaScript/TypeScript • C# (.NET) • Node.js • Python (FastAPI) • T-SQL • PostgreSQL • MongoDB | Agile Team Player | Blog Writer",
     "About": {
       "Description": "Hi, I’m Aaroophan Varatharajan, a Full Stack Software Engineer with 2+ years of experience building scalable web platforms across customer engagement, finance, internal systems, and AI-driven products. I’m currently pursuing an MSc in Computer Science at the University of Moratuwa, with a focus on software architecture.\n\nMy work spans Next.js, React, and TypeScript frontends, combined with backend services using ASP.NET Core, FastAPI, NestJS, Node.js, Python, and SQL-based systems. I enjoy designing systems that are configurable, maintainable, and built around clean architecture rather than one-off hard-coded solutions.\n\nI have strong experience building metadata-driven platforms, dynamic UI runtimes, reusable CRUD engines, WYSIWYG configuration interfaces, secure API layers, and backend orchestration flows. In previous work, I contributed to a white-label Customer Engagement Platform where backend-defined schemas dynamically generated admin screens, workflow builders, messaging configurations, and operational interfaces.\n\nMy experience includes:\n\n• Building scalable full-stack applications using Next.js, React, TypeScript, FastAPI, NestJS, ASP.NET Core, and SQL databases\n• Designing metadata-driven CRUD engines and reusable UI frameworks for configurable admin platforms\n• Developing secure backend APIs with authentication, session handling, OAuth2, JWT, 2FA/TOTP, and HMAC-signed webhooks\n• Working with SQL Server, PostgreSQL, MongoDB, Redis, stored procedures, query optimization, and data modeling\n• Building event-driven and distributed workflows using RabbitMQ, background processing, dead-letter handling, logging, and observability\n• Managing cloud deployments, CI/CD pipelines, monitoring, and production-ready infrastructure across AWS, GCP, Vercel, Render, and Docker-based environments\n• Developing AI/ML-driven systems, intelligent workflows, local LLM experiments, and AI-assisted product features\n\nEarlier in my career, I also worked deeply with QA automation and testing infrastructure, including 1000+ Selenium-based UI test scenarios, regression testing workflows, and internal automation tools that helped teams ship features with more confidence.\n\nCore Technologies:\nNext.js • React • TypeScript • ASP.NET Core • FastAPI • NestJS • Node.js • Python • SQL Server • PostgreSQL • MongoDB • Redis • RabbitMQ • Docker • Jenkins • AWS • GCP • Selenium • OpenAI API • PyTorch\n\nI’m always interested in discussions around full-stack engineering, metadata-driven systems, platform architecture, distributed systems, AI-enabled products, and developer tooling.",
-      "Image": "/images/Aaroophan-Main.png"
+      "Image": "/images/Aaroophan-Main.jpg"
     },
     "Values": [
       {
@@ -227,6 +233,12 @@
     "URL": "Aaroophan",
     "UpdatedAt": {
       "$date": "2026-05-16T21:19:35.338Z"
+    },
+    "TabLabels": {
+      "about": "About Me",
+      "values": "Core Values",
+      "interests": "Interests",
+      "trivia": "Trivia"
     }
   },
   "Experience": {
@@ -331,7 +343,7 @@
     "Title": "Academic Qualifications",
     "Educations": [
       {
-        "Image": "/images/UoM-min.JPG",
+        "Image": "/images/UoM-min.png",
         "Name": "University of Moratuwa",
         "Title": "MSc in Computer Science",
         "Date": "Jan 2026 - March 2028 (Present)",
@@ -340,7 +352,7 @@
         ]
       },
       {
-        "Image": "/images/UoB-min.JPG",
+        "Image": "/images/UoB-min.png",
         "Name": "University of Bedfordshire",
         "Title": "BSc (Hons) Computer Science & Software Engineering",
         "Date": "Sep 2023 - May 2024",
@@ -365,7 +377,7 @@
         "Description": []
       },
       {
-        "Image": "https://firebasestorage.googleapis.com/v0/b/digital-c-a0939.firebasestorage.app/o/home%2Fhero%2Fimage.png?alt=media&token=64386499-d186-4c29-af75-a760fc88c847",
+        "Image": null,
         "Name": "The Computer Society of Sri Lanka (CSSL)",
         "Title": "Associate Member (AMCSSL)",
         "Date": "September 2026 - Present",
@@ -644,7 +656,7 @@
     ],
     "Projects": [
       {
-        "Image": "/images/HarkBase-min.JPG",
+        "Image": "/images/HarkBase-min.png",
         "Name": "HarkDB",
         "Links": [
           {
@@ -682,7 +694,7 @@
         "Skills": "Next.js 14, React, TypeScript, Tailwind CSS, Shadcn UI, Lucide, custom URL encoding, localStorage"
       },
       {
-        "Image": "/images/SkrinePlae-min.JPG",
+        "Image": "/images/SkrinePlae-min.png",
         "Name": "SkrinePlae",
         "Links": [
           {
@@ -953,7 +965,10 @@
   },
   "Blogs": {
     "RSS": "https://medium.com/feed/@Aaroophan",
-    "URL": "Aaroophan"
+    "URL": "Aaroophan",
+    "Title": "Blog",
+    "Articles": [],
+    "EmptyMessage": "The article archive has not been captured yet. Explore my writing on Medium."
   },
   "References": {
     "Title": "References",
@@ -963,16 +978,14 @@
         "Education": "FCMA (UK), FIB (SL), MBA (UOC), CCM (FASEC), CGMA, GSLID MSc - IT & Strategic innovation (UK)",
         "Job": "Managing Director",
         "Company": "JKSE Consultants",
-        "Phone": "+94 77 759 0523",
-        "Email": "lasintha@jkseconsultants.com"
+        "PublishContact": false
       },
       {
         "Name": "Aruni Samaraweera",
         "Education": null,
         "Job": "Project Manager",
         "Company": "Alliance Finance Company PLC",
-        "Phone": "+94 77 477 3665",
-        "Email": "aruni@alliancefinance.lk"
+        "PublishContact": false
       }
     ],
     "URL": "Aaroophan"
@@ -985,6 +998,94 @@
       "Location": "Colombo, Sri Lanka.",
       "Message": "I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, drop a message and I'll get back to you!"
     },
-    "URL": "Aaroophan"
+    "URL": "Aaroophan",
+    "ComposeLabel": "Compose Email"
+  },
+  "SchemaVersion": 1,
+  "Site": {
+    "Origin": "https://aaroophan.dev",
+    "OriginApproved": false,
+    "Brand": "GildedIn",
+    "Language": "en",
+    "ThemeDefault": "system",
+    "Favicon": "/images/Aaroophan-Main.ico",
+    "FooterAuthorHref": "https://aaroophan.dev",
+    "FooterCredit": "by",
+    "FooterLinkOrder": [
+      "instagram",
+      "linkedin",
+      "github",
+      "medium",
+      "email",
+      "phone",
+      "resume"
+    ],
+    "Navigation": [
+      {
+        "Key": "home",
+        "Label": "Home"
+      },
+      {
+        "Key": "about",
+        "Label": "About",
+        "Icon": "User"
+      },
+      {
+        "Key": "experience",
+        "Label": "Experience",
+        "Icon": "Award"
+      },
+      {
+        "Key": "projects",
+        "Label": "Projects",
+        "Icon": "Briefcase"
+      },
+      {
+        "Key": "skills",
+        "Label": "Skills",
+        "Icon": "Code"
+      },
+      {
+        "Key": "blog",
+        "Label": "Blog",
+        "Icon": "PenLine"
+      },
+      {
+        "Key": "education",
+        "Label": "Education",
+        "Icon": "GraduationCap"
+      },
+      {
+        "Key": "references",
+        "Label": "References",
+        "Icon": "FileText"
+      },
+      {
+        "Key": "contact",
+        "Label": "Contact",
+        "Icon": "Send"
+      }
+    ],
+    "Labels": {
+      "CaseFile": "CASE_FILE",
+      "CaseFileNumber": "CASE_FILE_#",
+      "RenderMode": "RENDER_MODE: STATIC",
+      "SectionId": "SECTION_ID",
+      "TargetId": "TARGET_ID",
+      "Info": "A static, JSON-driven personal portfolio.",
+      "ReferenceContactUnavailable": "Contact details available on request",
+      "ArchiveEmpty": "No entries have been added yet."
+    },
+    "SectionSEO": {}
+  },
+  "Presentation": {
+    "MotionDefault": "full",
+    "HeroHoldMs": 5000,
+    "HeroFadeMs": 1000,
+    "DecorativeScenes": true,
+    "ParticleDensity": "balanced",
+    "ProjectJourney": true,
+    "DefaultProjectLane": "all",
+    "SkillsMode": "stream"
   }
 }

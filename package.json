@@ -2,18 +2,22 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
-  "description": "Single-owner, statically exported portfolio foundation.",
+  "description": "Single-owner, statically exported JSON-driven portfolio.",
   "engines": {
     "node": "24.14.0",
     "npm": "11.12.1"
   },
   "packageManager": "npm@11.12.1",
   "scripts": {
-    "dev": "next dev --hostname 127.0.0.1",
-    "build": "next build",
+    "dev": "npm run prepare:portfolio && next dev --hostname 127.0.0.1",
+    "build": "npm run prepare:portfolio && next build",
     "preview": "http-server out -a 127.0.0.1 -p 3000 -c-1 -d false -i false",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepare:portfolio": "node scripts/prepare-portfolio.mjs",
+    "prepare:content": "npm run prepare:portfolio",
+    "prepare:media": "npm run prepare:portfolio",
+    "import:media": "node scripts/import-media.mjs"
   },
   "dependencies": {
     "next": "16.2.4",
@@ -31,6 +35,8 @@
     "eslint": "9.39.1",
     "eslint-config-next": "16.0.6",
     "typescript": "5.9.3",
-    "http-server": "14.1.1"
-  }
+    "http-server": "14.1.1",
+    "sharp": "0.34.5"
+  },
+  "type": "module"
 }

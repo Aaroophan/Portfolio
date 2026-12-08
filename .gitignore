@@ -6,11 +6,9 @@
 /next-env.d.ts
 *.tsbuildinfo
 
-# Generated media / tooling cache (Issue 2)
+# Transient tooling cache (Issue 2)
 /.cache/
 /.tmp/
-/public/media/*
-!/public/media/.gitkeep
 *.part
 *.download
 
@@ -26,3 +24,7 @@ Thumbs.db
 /.idea/
 /.vscode/
 /.vercel/
+
+# Versioned media derivatives and manifest are deliberately committed.
+# Never commit a private backup of the original portfolio import.
+/assets/private/

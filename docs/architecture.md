@@ -23,9 +23,11 @@ flowchart TD
     I --> J[Static hosting]
 ```
 
-Issue 1 implements `src/content/schema.ts`, `normalize.ts`, `load.ts` and `types.ts` for the narrow scaffold projection. The root JSON is copied without modifying any author data and is a **private working import**. It contains contact details and legacy account metadata. `load.ts` is marked `server-only`; Next handles this marker internally (no runtime `server-only` package is required). It imports JSON from outside `public/`, parses required owner/hero/section headings, reports dotted field paths for invalid input, caches the normalized object and freezes every nested object. The server-only marker prevents direct client imports. The schema strips extra fields rather than spreading source objects. No account record, raw reference, full document or remote token is projected. The current `Portfolio` type contains `owner`, `hero` and `sectionTitles`; this is intentional minimal scaffold scope, not the final schema. Issue 2 expands the schemas and models for the nine sections, validates links and media, normalizes tuples/IDs and consent, and adds metadata and presentation configuration in this same JSON. It must preserve the `getPortfolio()` entrypoint. Never introduce a `projects.json`, `skills.json`, API endpoint or fetch to read the file. Do not publish the private raw import or commit it to a public repository before completing Issue 2's consent decisions.
+Issue 2 implements the complete source schema and public projections in `src/content/schema.ts`, `normalize.ts`, `load.ts`, `types.ts` and `media.ts`. The root authoring document is the original source plus documented `SchemaVersion`, `Site` and `Presentation` extensions, with unapproved reference contacts and credential-bearing image URL removed and five MIME filename corrections. `load.ts` is marked `server-only`; Next handles this marker internally. It parses via Zod, normalizes explicit allowlisted fields, resolves prepared media, caches and deeply freezes the public object. Shared client code imports public types only. The schema rejects unknown source fields; extend the schema, types and normalizer together. No runtime fetch, API or global content store.
 
-Route entrypoints consume `getPortfolio()`. Final home composition selects the nine section projections; dedicated section routes import the same server-first wrappers with the relevant single projection. Header/footer receive only identity, nav and footer links. Interactive children receive minimal serializable readonly lists and stable IDs. Client code imports shared types via `import type`, never `load.ts`, raw JSON or server schema. Browser clients can access HTML and serialized props, so omit anything that has not been approved for publication. `GridBackground` must display bounded designed labels, not raw JSON or executable source. Assets under `public/images/` are byte-identical originals from the archive. Issue 2 derives binary media and a machine-generated manifest reproducibly; the manifest cannot become another editable source. `public/media/` is generated and ignored by Git until an explicit asset publishing policy is adopted.
+`npm run prepare:portfolio` runs before dev/build. It traverses normalized media requests, validates case-sensitive source files/signatures, encodes raster/video variants and writes a checksum-verified generated manifest outside the public directory. `assets/originals/` and approved `assets/imported/` are build inputs, not public assets; only the original ICO, generated derivatives and neutral fallback SVGs are published. `public/media/` and `src/content/generated/media-manifest.json` are deliberately versioned machine output so a cached offline build works after installing dependencies. `import:media` is the only opt-in remote importer. It is never invoked by ordinary builds. See [content-model.md](content-model.md) and [media-attribution.md](media-attribution.md).
+
+Route entrypoints consume `getPortfolio()` and `getSection(key)`. Final home composition selects nine models, and dedicated section routes reuse the matching model. Header/footer receive only identity and nav/footer projections. Client islands receive minimal serializable readonly data, not the root input or media provenance. Use `getProject(id)` for stable-ID lookup. The current scaffold consumes only navigation and identity/headings; later issues implement real sections. The proposed source origin is recorded but not approved for production metadata. Do not publish the unfinished scaffold.
 
 ## 3. Module ownership and direction
 
@@ -41,7 +43,8 @@ Route entrypoints consume `getPortfolio()`. Final home composition selects the n
 | `src/lib/` | Pure route grammar, safe URL helpers, formatting, asset helpers. No DOM APIs at module initialization. `routes.ts` owns path casing, fragment names and original section order. |
 | `src/styles/` | Component/motion CSS; global variables begin in `app/globals.css`. |
 | `scripts/` | Build-only content/media preparation (Issue 2). May import schema and normalization, not React or routes. Writes reproducible generated assets, never edits author content silently. |
-| `public/` | Source images, generated media, icons and scene assets. Everything here is publicly readable after export. No JSON authoring data, secrets, server code or reference contact documents. |
+| `public/` | Generated media, original favicon, fallback icons and scene assets. Everything here is publicly readable after export. No JSON authoring data, secrets, server code or reference contact documents. |
+| `assets/` | Nonpublic originals and approved imports/provenance. |
 | `docs/` | Source evidence, decisions, architecture, plan and operational notes. Not served by static host. |
 
 Dependency direction: `app → content + shell + sections`; `sections → public types + ui + motion`; `shell → public types + ui + lib`; `ui → tokens + lib + optional motion`; `scenes → capabilities + presentation props`. No reverse imports into routes, no section-to-section coupling, no server modules in the client graph. Empty future directories are represented in the ZIP; add source files as the relevant issue is implemented rather than stubbing runtime components.
@@ -65,7 +68,7 @@ The owner segment is generated once via `generateStaticParams()` in `[username]/
 ## 6. Authoring and release sequence
 
 1. Edit the root JSON in a private working repository, with owner-approved factual content and media.
-2. Issue 2 preparation will validate the full schema and create static responsive image/poster/asset derivatives. For Issue 1 the minimal loader validates required scaffold values during rendering and original assets are already present.
+2. `npm run prepare:portfolio` validates the schema and prepares the responsive image/poster/asset derivatives. It runs automatically before dev/build.
 3. Install with the pinned Node/npm versions and `npm ci`; refresh security-sensitive dependency pins before any network-facing development or release (see decisions).
 4. `npm run build` compiles and exports files. `npm run preview` serves the exported directory on loopback. No database migration, auth setup, background job, backend URL or `.env` is needed.
 5. Commit only reviewed source and approved content, with the lockfile. Do not commit `.next`, `out` or temporary artifacts. Host only `out/` when all issues and publication decisions are complete. Update content by rebuild/redeploy; the runtime cannot modify it.
@@ -74,7 +77,7 @@ The owner segment is generated once via `generateStaticParams()` in `[username]/
 
 | Issue | Inputs from Issue 1 / prerequisite | Files to implement or extend |
 |---|---|---|
-| 2 | Private unchanged JSON, 37 original assets, loader interface, route grammar | Expand `content/schema.ts`, `normalize.ts`, `types.ts`, loader and `lib/urls.ts`; add `Site`, presentation policy and consent, prepare scripts, public media manifest. |
+| 2 | Private unchanged JSON, 37 original assets, loader interface, route grammar | Expand `content/schema.ts`, `normalize.ts`, `types.ts`, loader and `lib/urls.ts`; add `Site`, presentation policy and consent, prepare scripts, generated manifest outside public (implemented). |
 | 3 | Exact source classes/geometry and tokens; Issue 2 projections/assets | Extend `globals.css`, local font bindings, UI components, tokens, theme and motion capability primitives. |
 | 4 | Static route files, original ordering and legacy alias; Issues 2–3 | Replace `FoundationPage` with PortfolioShell and shared home composition, JSON nav/footer labels, canonical metadata and active route handling. |
 | 5 | Hero/About data, section/UI foundation | `sections/Hero`, `About`, fading media and stable hero takeover wrappers. |
@@ -84,4 +87,4 @@ The owner segment is generated once via `generateStaticParams()` in `[username]/
 | 9 | Complete semantic DOM sections, motion contract, baseline | `components/motion/`, `scenes/`, animation libraries introduced individually; no route/data regressions. |
 | 10 | Completed content, assets, responsive UI and enhancements | Production budgets, accessibility/security implementation, SEO, static host config and release workflow; no test suite. |
 
-No dependency on later issues is required to understand or use the Issue 1 scaffold. No implementation of finished content sections or advanced effects is claimed at this stage.
+No dependency on later issues is required to understand or use the Issues 1–2 scaffold. No implementation of finished content sections or advanced effects is claimed at this stage.

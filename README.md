@@ -1,40 +1,51 @@
-# Static portfolio — Issue 1
+# Static portfolio — Issue 2
 
-A new single-owner, JSON-driven portfolio with the original GildedIn public design as its reference. The final result will be exported HTML, CSS, JavaScript and static media, with progressively enhanced motion and 3D. This snapshot implements **Issue 1 — Establish the static portfolio architecture, development foundation and GildedIn migration contract**. It is deliberately a small, non-indexable development scaffold, not the finished GildedIn UI.
+Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1 and 2. The static route scaffold is deliberately not the finished UI; actual section layouts, shared components, motion and production publishing belong to later issues. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
 
-## Prerequisites
+## Setup (Windows / PowerShell)
 
-- Node.js **24.14.0** (LTS line), npm **11.12.1**. This exact pair matches the owner's installed Windows toolchain. `.nvmrc` and `package.json` record the versions; `.npmrc` enforces them through strict engines. Windows users with nvm-windows can run `nvm use 24.14.0` (install that version first only if absent). POSIX nvm users can run `nvm install` then `nvm use` from this directory. Verify both `node --version` and `npm --version` before installing.
-- Internet access for npm package installation. No database, API credential, `.env`, account or separate backend.
-- This ZIP contains private working content, including legacy account metadata and third-party reference fields. Keep the repository private until Issue 2 has resolved and removed all unapproved public content. Do not publish this snapshot.
+The exact Node/npm pair from the corrected Issue 1 project is unchanged: **Node 24.14.0, npm 11.12.1**. Extract this archive to a clean directory containing both `package.json` and `package-lock.json`. Preserve the supplied lockfile and `public/media` folder. No `.env`, database or service credentials are required.
 
-**Dependency limitation:** package versions are the original source-locked development baseline (including Next 16.2.4), not the current security-patched production selection. Registry DNS was unavailable during implementation. See [docs/decisions.md](docs/decisions.md) for the security refresh requirement, lock provenance and verification limits. Refresh the framework/React pins and lockfile together with internet access before any network-facing use or deployment. The dev/preview commands bind to loopback. The container could validate the lock by npm dry-run only, not actually install or compile.
-
-## Local setup
-
-Extract the ZIP and open a terminal in the `portfolio/` directory (the directory containing both `package.json` and `package-lock.json`). Preserve the supplied lockfile; `npm ci` cannot create one. If it was deleted, restore it from this archive before running the following commands.
-
-```bash
+```powershell
+nvm use 24.14.0
 node --version
 npm --version
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000/` or `http://localhost:3000/Aaroophan/`. The page should show the owner name, tagline and a development-only scaffold navigation. Stop development with Ctrl+C before starting static preview on the same port.
+Open `http://localhost:3000/` or `http://localhost:3000/Aaroophan/`. Both `dev` and `build` run content and media preparation first. After a content or original-media edit, restart the dev command (or run `npm run prepare:portfolio` again). Do not run simultaneous preparation commands against the same working tree.
 
-```bash
+```powershell
+npm run prepare:portfolio
 npm run build
 npm run preview
 ```
 
-Open `http://localhost:3000/Aaroophan/Projects/` to access the exported route. `next build` is configured to write `out/`. `npm run preview` serves files using a pinned `http-server` on 127.0.0.1:3000, with no proxy or SPA fallback, not `next start`. The static host in production must serve directory indexes and `404.html` with genuine HTTP 404 for missing routes. The build and preview commands are intended for a dependency-installed environment; no successful local Next build is claimed in this delivery. If the source-derived lock requires online repair, run `npm install --package-lock-only` under the pinned tools and review/commit the resulting lock alongside the security refresh; then run `npm ci` again. Do not use `--force` or `--legacy-peer-deps` to bypass dependency constraints.
+Stop the dev server before starting preview. `npm run build` calls `next build` after preparation; Next exports `out/`. `npm run preview` serves that directory on loopback using the pinned static HTTP server, not `next start`. `npm run prepare:content` and `npm run prepare:media` are aliases for the same complete preparation, so one step cannot accidentally leave mismatched content and media. `npm run lint` and `npm run typecheck` remain ordinary development tools; no test framework is added.
 
-`npm run lint` and `npm run typecheck` are ordinary developer tooling, not a testing framework. Next generates `next-env.d.ts` on `dev`/`build`; it is not copied from the old archive. No test suite is included. The development scaffold uses system font fallbacks; exact local font assets and complete design system are Issue 3.
+## Media tools
+
+- Sharp 0.34.5 is an explicit, pinned development dependency. It produces orientation-normalized, metadata-stripped WebP, AVIF where supported, and JPEG/PNG fallback variants. No runtime Next image optimizer is used.
+- FFmpeg and ffprobe must be on PATH to create or regenerate video variants. The supplied generated assets and manifest include both videos and their posters; **FFmpeg is not needed for an unchanged cached build**. If a new/changed video needs encoding without the tools, preparation uses an approved still when available or the local neutral fallback and reports the omission.
+- On Windows, install a trusted FFmpeg distribution containing both executables (for example `winget install --id Gyan.FFmpeg --exact`), reopen PowerShell and check `ffmpeg -version` and `ffprobe -version`. On Debian/Ubuntu CI, `apt-get install ffmpeg` is the corresponding system dependency. Pin the CI toolchain when exact encoder output reproducibility matters.
+- The media importer is opt-in; ordinary builds do not download any remote asset or refresh the RSS feed. Use only owner-approved, license-compatible media. See [media attribution and importer policy](docs/media-attribution.md).
+
+## Content editing
+
+Edit only the root `portfolio.json` for owner-specific values. The strict source schema retains PascalCase/nested data and skill/project tuples; `SchemaVersion`, `Site` and `Presentation` are extensions in that same file. `src/content/load.ts` is server-only and exposes cached, deeply frozen normalized models. Do not put the raw JSON in `public/`, import it into client components or expose it through an API.
+
+For new media, store the approved original under `assets/originals/images/` (or the appropriate permitted local namespace) and refer to its logical `/images/...` path, with exact filename spelling and correct actual MIME extension. The preparer resolves private originals and generates fingerprinted browser assets. Do not paste fingerprinted output URLs into the authoring document. `public/images/` contains only the original ICO; `public/media/` contains generated variants; `public/icons/` contains local fallback images. The generated manifest at `src/content/generated/media-manifest.json` is machine data, not editable content. The manifest and derived assets are intentionally versioned and shipped with this project to support offline rebuilds after dependency installation.
+
+For a project, add a record to `Projects.Projects`, then use its exact Name in `Projects.Lanes[n][2]`. All projects remain in the complete archive even when no lane lists them. Optional stable `Id` fields keep deep links stable when changing names. See [content model and editing guide](docs/content-model.md) for all structures, IDs, selectors and examples.
+
+### Publication decisions
+
+Reference contact details are removed from the working source and public projection unless explicitly approved (`PublishContact: true`). The original supplied reference records remain in your original upload outside this repository. The credential-bearing remote education image has been replaced with an explicit missing value/local fallback. No fabricated blog articles or changed career dates. `Site.Origin` records the original proposed canonical origin, with `OriginApproved: false` until you approve it. Existing opportunity prose remains unchanged; no availability indicator is introduced. Do not deploy the unfinished scaffold publicly: robots disallows crawling, metadata is noindex, and the sitemap is empty. These are not access controls.
 
 ## Static routes
 
-The slug is read from `User.PortfolioURL` in `portfolio.json`, preserving case. For the supplied JSON:
+The slug comes from `User.PortfolioURL`. The original case and trailing slash policy are retained; the singular reference route remains a static compatibility alias.
 
 | Page | Static route |
 |---|---|
@@ -47,47 +58,41 @@ The slug is read from `User.PortfolioURL` in `portfolio.json`, preserving case. 
 | Blog | `/Aaroophan/Blog/` |
 | Education | `/Aaroophan/Education/` |
 | References | `/Aaroophan/References/` |
-| Legacy references alias | `/Aaroophan/Reference/` |
+| References alias | `/Aaroophan/Reference/` |
 | Contact | `/Aaroophan/Contact/` |
-
-Every dedicated page has a real case-sensitive route entrypoint and renders the same preview scaffold component. Unknown owners and pages are not generated. Original home composition and full navigation are Issue 4; real section bodies are Issues 5–8. `robots.txt` disallows indexing, `sitemap.xml` is empty, and page metadata is noindex. These are not access controls; do not deploy this scaffold publicly.
 
 ## Repository guide
 
 ```text
-portfolio.json                  # sole private authoring document
-src/app/                        # root and owner routes, metadata, global CSS
-src/content/                    # narrow build-only schema, normalization, getPortfolio, public types
-src/components/shell/           # development scaffold; future header/footer/navigation
-src/components/sections/        # Issues 5–8: reusable server wrappers and client islands
-src/components/ui/              # Issue 3: Technical Corners and UI primitives
-src/components/motion/          # Issue 9: isolated animation hooks and wrappers
-src/components/scenes/          # Issue 9: lazy 3D and fallback scenes
-src/lib/                        # route grammar, future pure URL/format helpers
-src/styles/                     # future component-specific CSS
-scripts/                        # Issue 2: build-time preparation
-public/images/                  # 36 original referenced assets + original ICO
-public/media/                   # generated variants (Issue 2)
-public/icons/                   # approved icons (later)
-public/scenes/                  # approved scene assets (later)
-docs/                           # original source evidence and implementation contracts
+portfolio.json                       # sole authoring document
+assets/originals/                    # private source images/videos, not exported
+assets/imported/                     # approved remote imports and provenance
+src/app/                             # static App Router routes, metadata, global CSS
+src/content/schema.ts                # original shape + extensions; Zod parsing
+src/content/normalize.ts             # explicit public projections and media requests
+src/content/types.ts                 # readonly public types
+src/content/load.ts                  # server-only accessors
+src/content/generated/               # generated media manifest (versioned)
+src/lib/                             # route grammar, URLs, icons, formatting, tokens
+src/components/shell/                # preview scaffold; later real shell
+src/components/sections/             # Issues 5–8
+src/components/ui/                   # Issue 3
+src/components/motion/               # Issue 9
+src/components/scenes/               # Issue 9
+scripts/                             # prepare-portfolio, media encoders, approved importer
+public/media/                        # versioned generated variants
+public/images/                       # original static favicon
+public/icons/                        # local neutral fallbacks
+public/scenes/                       # future approved scene assets
+docs/                                # implementation and operational documentation
 ```
 
-The build-only loader is `src/content/load.ts`; never import it or the raw JSON into client components. `src/content/types.ts` contains readonly public contracts. `src/lib/routes.ts` owns source-compatible route order, capitalization and fragments. The minimal `FoundationPage` consumes only name, tagline and section titles. Extend the existing loader and projections in Issue 2 rather than creating a fake service per section. The user-facing content is not duplicated in React state. Optional libraries are introduced only with the issue that uses them.
+## Implementation handoff and limitations
 
-## Editing content and assets
+- [Complete implementation plan](docs/implementation-plan.md)
+- [Content model and authoring guide](docs/content-model.md)
+- [Media attribution and preparation workflow](docs/media-attribution.md)
+- [Architecture](docs/architecture.md), [decisions and verification](docs/decisions.md)
+- [Original migration map](docs/migration-map.md), [source component inventory](docs/source-component-inventory.md), [motion direction](docs/motion-direction.md)
 
-For this foundation, edit `portfolio.json` to change scaffold-rendered name, slug, tagline and headings. Other original fields are retained for the later sections. To add a project, modify the original `Projects.Projects` array and the appropriate `Projects.Lanes` name list; Issue 2 will validate and normalize the complete contract, Issue 7 renders it. Do not copy component UI for each project or invent another content JSON. Add owner-approved originals under `public/images/` and refer to their exact path. The supplied original media have not yet been optimized or converted. Issue 2 adds `prepare-content`/`prepare-media` and a generated manifest, responsive variants and posters. Until then no asset preparation command is required; the original referenced media are present. Do not call nonexistent future scripts.
-
-The final update process: edit one JSON, add approved assets, regenerate derived media, build, commit source and approved content, deploy `out/`. No edit dashboard, account creation, upload API, message database, dynamic preview API or runtime content writes. The eventual Contact form composes an email locally. Hosting configuration may add redirects/headers in Issue 10, but must not introduce a runtime backend.
-
-## Implementation handoff
-
-- [Complete implementation plan (10 main issues / 100 sub-issues)](docs/implementation-plan.md)
-- [Migration map and original asset checksums](docs/migration-map.md)
-- [Original component inventory: exact source classes, imports, icons, dependencies](docs/source-component-inventory.md)
-- [Architecture, state boundaries and next-issue dependencies](docs/architecture.md)
-- [Technical Dossier / Living Blueprint motion direction](docs/motion-direction.md)
-- [Architecture decisions, dependency limitations and open content decisions](docs/decisions.md)
-
-Issue 1's deliverable is the clean architecture and static foundation. The actual original fonts, header/footer, Technical Corners, photographs in layout, section components, cinematic transitions, particle fields and 3D enhancements are implemented in their own subsequent issues. Do not treat the scaffold as a completed visual portfolio.
+The supplied lockfile retains the historical dependency versions from Issue 1, with Sharp added as a direct build dependency from the same existing resolved package. Registry DNS remained unavailable in the implementation environment. The full npm install, Zod runtime parse, TypeScript semantic check and Next build could not be performed here. Source syntax, actual normalization, media conversion and cached reuse were verified with locally available tools. The delivered media was generated with Sharp 0.34.1 and the installed FFmpeg; the manifest records encoder versions. Its verified hashes permit reuse by the pinned Sharp 0.34.5 toolchain. To regenerate all raster and video derivatives on your own installed tools, remove `src/content/generated/media-manifest.json` and run `npm run prepare:portfolio` (with FFmpeg installed). Old generated media can be cleaned by removing the generated hash directories before regeneration; do not remove authored originals. Keep framework/security dependency refresh on the production checklist before exposing the application to the network; see decisions. No UI implementation beyond scaffold data integration, testing framework, deployment or Git push is included.

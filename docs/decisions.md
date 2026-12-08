@@ -1,6 +1,6 @@
 # Architecture decisions and open content items
 
-Status: Issue 1 source foundation. This is a private development snapshot, not a production release. No external deployment, Git push, or content publication has occurred.
+Status: Issues 1–2 source, content and media foundation. This is a private development snapshot, not a production release. No external deployment, Git push, or content publication has occurred.
 
 ## Accepted architecture decisions
 
@@ -8,8 +8,8 @@ Status: Issue 1 source foundation. This is a private development snapshot, not a
 |---|---|
 | ADR-001: Fresh single-owner repository | Do not modify or ship the old multi-user platform. Original archive is a visual reference, no inherited `.env`, auth, DB, API, Redux, chatbot, analytics or dashboard. |
 | ADR-002: Next App Router static export | Static HTML plus progressively enhanced islands, `out/` deployed alone; no Next runtime, dynamic APIs or ISR. |
-| ADR-003: One source JSON | Original author values are preserved unchanged in the private root file. Build-only allowlist projection prevents leaking the raw object into HTML/props. Issue 2 adds approved metadata, full validation/normalization and publication flags in this file. |
-| ADR-004: Static route compatibility | Keep root entry and owner prefix, exact casing, trailing slash. Both Reference and References exist. Source header's plural route mismatch is repaired. Canonical origin and final metadata await Issue 2/4. |
+| ADR-003: One source JSON | The root file retains author values except documented privacy and filename corrections. Strict build-only Zod validation, explicit frozen projections, Site/Presentation extensions and publication flags are implemented in Issue 2. |
+| ADR-004: Static route compatibility | Keep root entry and owner prefix, exact casing, trailing slash. Both Reference and References exist. Source header's plural route mismatch is repaired. The source-proposed origin is recorded in Site with approval pending; final canonical metadata awaits Issue 4. |
 | ADR-005: Source-first fidelity | Original component classes, icon imports, exact source paths and original images recorded. No unrelated visual redesign. Issue 1 foundation intentionally minimal, not claimed to be final UI. |
 | ADR-006: Browser enhancement only | Native scrolling, OS cursor, accessible DOM and static fallbacks. Optional effects load only where needed. No availability indicator, back-to-top button, chatbot or login Info link. |
 | ADR-007: Reproducible media | 36 JSON-referenced source assets + original ICO preserved byte-identical. No unrelated images or old build artifacts. Fonts and media derivatives follow Issue 2/3. |
@@ -17,7 +17,7 @@ Status: Issue 1 source foundation. This is a private development snapshot, not a
 
 ## Dependency policy (Issue 1.2 / 1.5)
 
-The selected runtime is Node.js **24.14.0** with npm **11.12.1**, matching the owner's installed nvm-windows toolchain. Issue 1 originally pinned 22.23.5/10.9.9; the owner reported EBADENGINE because neither matched the installed versions. The runtime pin was corrected in `.nvmrc`, `package.json` (`engines` and `packageManager`) and the root package metadata of `package-lock.json`. `.npmrc` still enables exact dependency saves and strict engine enforcement. All declared dependency engine constraints in the existing lock accept the selected pair, including Next 16's Node >=20.9. Windows x64 native package records are present. No dependency version, resolution or integrity was changed. The available container still uses Node 22.16.0/npm 10.9.2 and cannot fetch packages, so installation and compilation under the new toolchain remain unverified. If the lockfile is missing locally, restore the supplied file rather than invoking npm ci without it.
+The selected runtime is Node.js **24.14.0** with npm **11.12.1**, matching the owner's installed nvm-windows toolchain. Issue 1 originally pinned 22.23.5/10.9.9; the owner reported EBADENGINE because neither matched the installed versions. The runtime pin was corrected in `.nvmrc`, `package.json` (`engines` and `packageManager`) and the root package metadata of `package-lock.json`. `.npmrc` still enables exact dependency saves and strict engine enforcement. All declared dependency engine constraints in the existing lock accept the selected pair, including Next 16's Node >=20.9. Windows x64 native package records are present. No previously resolved dependency version, resolution or integrity was changed. Issue 2 promotes already-locked Sharp to a direct build dependency. The available container still uses Node 22.16.0/npm 10.9.2 and cannot fetch packages, so installation and compilation under the new toolchain remain unverified. If the lockfile is missing locally, restore the supplied file rather than invoking npm ci without it.
 
 The execution environment could not resolve registry.npmjs.org (`EAI_AGAIN`), and has no Next package cache. Therefore the scaffold was authored manually using the same App Router/TypeScript/Tailwind configuration rather than running create-next-app. The exact versions below are **a source-locked development baseline, not the latest patched package set**. The lock was reconstructed from actual existing package metadata and pruned via npm's Arborist virtual dependency graph; no invented package hashes or versions. A pinned `http-server` replaces the plan's example `serve out` because a real lock for `http-server` was available. Its preview is bound to 127.0.0.1, no proxy/rewrite and no directory listing. The original lock includes an optional WASM-only Tailwind oxide package with an incomplete bundled dependency record. npm ci dry-run accepted the pruned lock; an online install/refresh is necessary to establish real install success on the target system. Do not copy node_modules from GildedIn.
 
@@ -27,7 +27,8 @@ The execution environment could not resolve registry.npmjs.org (`EAI_AGAIN`), an
 | React + React DOM | 19.2.0 | `react`, `react-dom`; document composition, later interactive islands. |
 | Tailwind CSS + PostCSS plugin | 4.1.17 | `@import "tailwindcss"`, `@tailwindcss/postcss`; source tokens, layout. |
 | Lucide React | 0.555.0 | `lucide-react`; fixed icon imports, allowlist Issue 2/3. Not mounted yet. |
-| Zod | 4.1.13 | `zod`; schema validation in build-only content layer. |
+| Zod | 4.1.13 | `zod`; full schema validation in build-only content layer. |
+| Sharp (Issue 2) | 0.34.5 | `sharp`; build-only raster conversion, existing resolved package. |
 | TypeScript | 5.9.3 | strict TS, `tsc`; Next-compatible bundler resolution. |
 | ESLint / Next config | 9.39.1 / 16.0.6 | `eslint`, `eslint-config-next/core-web-vitals`, `eslint-config-next/typescript`; normal developer linting, not a test suite. |
 | http-server | 14.1.1 | `http-server out`; local preview only. |
@@ -54,25 +55,25 @@ No Redux, auth, API client, MongoDB, Redis, chat SDK, analytics, global UI kit, 
 - [Igloo Inc.](https://www.igloo.inc/): prior live page yielded no readable body. [Procedural crystal case study](https://webgpu.com/showcase/igloo-inc-procedural-crystals/) and [visual case study](https://uiskills.design/websites/igloo-inc) informed the spatial direction. No asset or heavy all-WebGL interface copying.
 - Exact archive file comparison, original layout classes and per-component behavior: [migration-map.md](migration-map.md) and [source-component-inventory.md](source-component-inventory.md).
 
-## Open publication and content decisions (Issue 2/8)
+## Publication and content decisions (Issue 2, remaining approvals)
 
-| Item | Current state / resolution |
+| Item | Resolution / remaining action |
 |---|---|
-| Canonical origin | Original metadata used `https://aaroophan.dev`; approval still needed for final `Site` origin. No runtime environment value. |
-| Eldu Labs dates | Source literal `May 2026 - August 2025` appears reversed. Do not silently correct; owner decides. |
-| Empty bullets | AxleRook descriptions include empty strings, CSSL has a blank bullet. Issue 2 filters empty display items without changing facts. |
-| Blogs | JSON contains only RSS; no fabricated articles. Issue 8 captures reviewed article snapshot in same document. |
-| Reference contacts | Private working JSON has third-party phone/email. Source visually blurred them but exposed them in DOM. No consent assumed. Issue 2 must omit unapproved contact fields from public models and any public Git version; obtain explicit publication approval. |
-| Remote images and access tokens | Use approved local copies where possible; preserve values initially, avoid publishing unnecessary token-bearing links, resolve asset licenses and fallback in Issue 2. |
-| Contact availability wording | Original Message is prose about opportunities; owner explicitly prohibits availability indicators. Keep prose unless changed by owner; no badge/dot/pill. |
-| Branding / navigation labels | Current scaffold uses original fixed nav labels and Blog label (Blogs has no Title). Issue 2 adds missing values to `Site.Navigation` and footer config in the same JSON, Issue 4 consumes them. |
-| Static fonts | Original families/fallbacks and palette recorded. Current scaffold uses system fonts; licensed self-hosted font bindings and accurate type metrics in Issue 3. |
-| Runtime contact | Original form used a mailto URL after an artificial delay; implement truthful compose action and local copy feedback in Issue 8, not a message database. |
+| Canonical origin | `Site.Origin` records the original proposed `https://aaroophan.dev`; `OriginApproved` is false. Owner confirmation is required before final canonical metadata/indexing. |
+| Eldu Labs dates | Source literal `May 2026 - August 2025` appears reversed; unchanged. Owner decides any factual correction. |
+| Empty bullets | AxleRook blank strings and CSSL's blank bullet remain in the authoring source, but are filtered from display models. |
+| Blogs | Source RSS retained; `Articles: []`, title and empty-state copy added. No invented posts. Issue 8 captures reviewed snapshot. |
+| Reference contacts | Unapproved third-party phone/email removed from working JSON, `PublishContact: false` for each record; source upload remains outside the repository. The build rejects private contact fields when the flag is false. No implied consent. Names, roles and qualifications retained. |
+| Remote images and credentials | Original CSSL credential-bearing URL removed; optional Image is null. Other remote URLs remain source-only; 32 active remote media requests resolve to local fallback until license/approval and explicit import. Owner profile uses local portrait. No network dependency in ordinary build. |
+| Media filenames | Five mismatched extensions corrected to actual MIME; source bytes are unchanged. All 36 original media are now under private assets, plus original ICO under public. See media-attribution.md. |
+| Contact availability wording | Source prose retained, no indicator, status pill or badge introduced. WhatsApp outbound links strip the leading plus only; approved digits preserved. |
+| Branding and navigation | Original labels, exact header icon choices, footer brand and order, About labels and neutral technical copy stored in Site / section JSON extensions. Motion presets are bounded config, not new implemented effects. |
+| Fonts / contact UI | Original font bindings remain Issue 3; actual contact compose form remains Issue 8. |
 
-## Implementation limits and verification status
+## Issue 2 implementation and verification
 
-- Source archive overlap and original media checksums inspected; source inventory is lexical evidence, not browser pixel verification.
-- Source TypeScript/TSX syntax parsed without diagnostics; raw JSON and all 37 original asset bytes match the inputs. This was not full TypeScript type checking or a browser test.
-- The package-lock dependency dry-run resolved successfully on the available Node/npm with engine strictness temporarily overridden for inspection. Full package installation, Next compilation and static export could not be performed because the registry is unreachable. No `out/` is included and no build success is claimed.
-- The supplied lock versions are historical. Resolve patched packages online as explained above; keep lock and manifest consistent. No direct service or deployment changes were made.
-- Only Issue 1 foundation is implemented. Full JSON schema, content consent, asset optimization, GildedIn visual port, animations, scenes, production metadata and deployment are remaining issues. No testing framework, test suite or testing issue has been added.
+- Complete source schemas, explicit public DTOs, immutable normalization, route and media selectors, icon/color/URL policies and preparation scripts delivered. Normal `dev` and `build` execute validation and media preparation first. Native Node 24 TypeScript stripping avoids adding a second runner.
+- 37 local media entries (34 raster source files, two MP4s and original ICO) prepared; 70 distinct source/role entries including 33 fallbacks. Both videos were actually encoded silently with posters. 304 image variants including ICO are recorded. A subsequent conversion run reused every local asset without re-encoding. See media-attribution.md for counts, path changes, provenance and cache behavior.
+- The manifest and generated derivatives are versioned machine data, not a second content source. Ordinary offline preparation uses hashes and settings policy. The actual local Sharp encoder was 0.34.1; application pins 0.34.5. Cache provenance records the actual tool version. Cross-version bit-for-bit reproducibility is not claimed.
+- Registry DNS remains unavailable. npm's Arborist resolved the existing lock offline and promoted the existing Sharp version from Next's optional dependency to explicit dev dependency; the package version/resolved/integrity triples and package set remain unchanged. `npm ci --dry-run --offline` succeeded with engine strictness overridden solely for the container's different Node/npm. The delivered `.npmrc` and Node/npm pins are unchanged. Windows native package records retained. Full installation, actual Zod parsing, TypeScript semantic compilation and Next static export remain unverified. This is not a claim of a successful production build. Local TS/TSX and JS syntax checks, actual normalization, media encoding/checksums and reuse were verified. No test suite or testing workstream is added.
+- Source-locked framework versions require the previously documented security refresh before public deployment. All actual content section UI, animation, fonts and final metadata/hosting remain assigned to Issues 3–10. No Git push or deployment occurred.

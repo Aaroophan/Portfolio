@@ -96,3 +96,8 @@ The owner layout mounts `PortfolioShell` once around its sibling routes. Root mo
 ## Issue 5 section boundaries
 
 HeroSection and AboutSection are server-rendered wrappers over the existing public DTOs. The background controller, greeting, rotating tags, optional profile video, tabs and interest reveal are narrow client islands. Both home and standalone About receive the same model, the public owner slug and profile media from Hero.Images, with no raw JSON import in clients. The shared motion policy gates all ambient media. The empty hero scene slot and normal-flow stage reserve the Issue 9 integration boundary; no additional renderer or data service is introduced.
+
+
+## Issue 6 handoff
+
+Experience and Education now render server-owned professional card and case-file slots through the shared `ProfessionalTimeline` client island. Only the timeline geometry, focus, active node and entry effects are browser state. References use consent-gated normalized fields and the shared native disclosure/copy primitives. No new service, data file or route was introduced. `docs/professional-sections.md` describes the interfaces for later motion work.

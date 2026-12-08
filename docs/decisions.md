@@ -100,3 +100,8 @@ No Redux, auth, API client, MongoDB, Redis, chat SDK, analytics, global UI kit, 
 ## Issue 5 — Hero and About decisions
 
 The original right-shifted owner dossier and four-tab About panel are the visual baseline. The fixed left margin is replaced by a responsive grid; the full photo extends behind the transparent header. The dossier scrim is strengthened for contrast. The optional profile video is user-initiated and constrained to the circular portrait; the original still remains the default. Source label `Typical Day` and the five original profile chips are now in the single JSON, with exact skill-name references. No personal facts or asset files changed. Reduced motion uses a static first photo/tag; balanced motion uses posters. The original HeroScene is intentionally deferred to Issue 9 and represented only by an empty scene slot. See `docs/hero-about.md`. The package registry remains unavailable; do not infer complete Next.js compilation, semantic type checking, or browser fidelity from source checks.
+
+
+## Issue 6 — professional timeline decisions
+
+Shared alternating timeline, source square connectors, three-item native disclosures and kind-specific case-file content replace the temporary base cards. Preserve the existing static route registry and URL controller. The source job/study badges and pulsing reference dots are omitted; dates and approved contact policy remain unchanged. No JSON, media, engine or dependency changes. The uploaded IDE modernization agent hooks are omitted from the clean project rather than carrying unrelated telemetry scripts into the portfolio. See `docs/professional-sections.md` for source mappings and verification limits.

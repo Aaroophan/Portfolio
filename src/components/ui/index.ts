@@ -13,3 +13,5 @@ export { Timeline, NumberedList } from "./Timeline";
 export { ThemeToggle, ThemePreferences } from "./ThemeToggle";
 
 export { FadingBackground } from "./FadingBackground";
+
+export { ProfessionalTimeline, type ProfessionalMilestone } from "./ProfessionalTimeline";

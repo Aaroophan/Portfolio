@@ -1,6 +1,6 @@
-# Static portfolio — Issue 5
+# Static portfolio — Issue 6
 
-Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1–5. The source-faithful shared header, footer, navigation, static routes and section composition are now in place. Hero and About now use the source-specific dossier layouts, fading photography, profile media and About tabs. The other section bodies still use the real-data base layouts until Issues 6–8. Cinematic motion and production publishing follow in Issues 9–10. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
+Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1–6. The source-faithful shared header, footer, navigation, static routes and section composition are now in place. Hero and About now use the source-specific dossier layouts, fading photography, profile media and About tabs. Experience, Education and References now use the source-inspired professional timelines and consent-aware dossiers. Projects, Skills, Blog and Contact retain the real-data base layouts until Issues 7–8. Cinematic motion and production publishing follow in Issues 9–10. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
 
 ## Setup (Windows / PowerShell)
 
@@ -76,7 +76,7 @@ src/content/metadata.ts              # per-route metadata and favicon projection
 src/content/generated/               # generated media manifest (versioned)
 src/lib/                             # route grammar, URLs, icons, formatting, tokens
 src/components/shell/                # shared shell, route composition and case-file URL controller
-src/components/sections/             # Hero/About complete; remaining real-data base bodies in Issues 6–8
+src/components/sections/             # Hero/About and professional sections complete; remaining sections in Issues 7–8
 src/components/ui/                   # Issue 3 shared surfaces and controls
 src/components/motion/               # Issue 3 capabilities and scheduler; Issue 9 choreography
 src/components/providers/            # Theme state and preferences
@@ -92,6 +92,7 @@ docs/                                # implementation and operational documentat
 ## Implementation handoff and limitations
 
 - [Hero and About composition, media lifecycle and motion handoff](docs/hero-about.md)
+- [Professional timelines, case files and reference publication policy](docs/professional-sections.md)
 - [Shell, routes and navigation integration guide](docs/navigation.md)
 - [Design system and component integration guide](docs/design-system.md)
 - [Complete implementation plan](docs/implementation-plan.md)
@@ -100,6 +101,6 @@ docs/                                # implementation and operational documentat
 - [Architecture](docs/architecture.md), [decisions and verification](docs/decisions.md)
 - [Original migration map](docs/migration-map.md), [source component inventory](docs/source-component-inventory.md), [motion direction](docs/motion-direction.md)
 
-No dependency or engine changes were introduced in Issue 5. The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; a full dependency installation, Zod runtime preparation, Next.js build, semantic TypeScript checking and browser-level verification could not be run here. Source syntax and local imports were checked across 84 TypeScript files; CSS parsed successfully; all 313 media file hashes and the original assets were checked against the uploaded project. Previously reported npm vulnerabilities remain a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
+No dependency or engine changes were introduced in Issue 6. The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; full dependency installation, Next.js build, semantic TypeScript checking and browser verification could not be completed here. Source syntax/local imports, CSS parsing and all 313 media hashes were checked. Previously reported npm vulnerabilities remain a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
 
-The Hero and About implementation now uses the source-specific layout; remaining professional timelines, archives, blog and contact UI and advanced cinematic effects follow in Issues 6–9. The current development project is not a public production release. See [hero-about.md](docs/hero-about.md) for the media lifecycle, intentional visual deviations and Issue 9 handoff. Only two About display fields were added to the root JSON. No personal facts or prepared media were changed.
+The professional timelines and reference cards are implemented. The original content, privacy flags, routes and media are unchanged. See [professional-sections.md](docs/professional-sections.md) for the implementation mapping and intentional visual differences. The remaining project/skill archive, blog/contact UI and cinematic features follow in Issues 7–9. This development project is not a public production release.

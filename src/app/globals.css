@@ -227,3 +227,92 @@ section[id], [data-section-anchor] { scroll-margin-top: var(--header-height); }
   .header-nav-link svg { flex-shrink: 0; }
 }
 @media (hover: none) { .header-brand-letter:hover, .header-nav-link:hover .header-nav-label, .footer-social:hover { transform: none; } }
+
+/* Issue 5 — source-faithful identity dossier, photographic background and About dossier.
+   Visual wrappers are stable handoff slots for the Issue 9 scroll/scene choreography. */
+.hero-stage { isolation: isolate; }
+.portfolio-hero { padding-block: 2.5rem; padding-top: max(2.5rem, calc(var(--header-height) + 1.25rem)); }
+.hero-composition { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.hero-breathing-space { display: none; }
+.hero-dossier-column { width: 100%; max-width: 24rem; margin-inline: auto; }
+.hero-dossier { container-type: inline-size; background: color-mix(in srgb, var(--background) 68%, transparent); }
+@supports (backdrop-filter: blur(8px)) {
+  .hero-dossier { background: color-mix(in srgb, var(--background) 36%, transparent); backdrop-filter: blur(12px); }
+}
+.hero-name { font-size: clamp(2.2rem, 7vw, 4rem); font-size: clamp(2.2rem, 14cqw, 4rem); overflow-wrap: anywhere; }
+.hero-greeting-wrap { min-height: 2.75rem; }
+.hero-case-label { overflow-wrap: anywhere; }
+.hero-photo-stack { opacity: .4; }
+.hero-photo-slot { opacity: 1; }
+.hero-photo-slot[data-incoming="true"] { opacity: 0; transition: opacity var(--hero-fade-ms, 1000ms) ease-in-out; }
+.hero-photo-slot[data-incoming="true"][data-show="true"] { opacity: 1; }
+.hero-photo-slot[data-active="false"] { transition: none; }
+.hero-photo-scrim { background: linear-gradient(180deg, color-mix(in srgb, var(--background) 64%, transparent) 0%, transparent 26%, transparent 76%, color-mix(in srgb, var(--background) 32%, transparent) 100%); }
+.hero-scan-line { position: relative; overflow: hidden; background: linear-gradient(90deg, transparent, var(--mono-4), transparent); opacity: .5; }
+.hero-scan-line::after { content: ""; position: absolute; inset-block: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, var(--mono-4), transparent); opacity: .7; transform: translateX(-100%); }
+:root[data-motion-mode="full"][data-motion-paused="false"] .hero-scan-line::after { animation: hero-scan 3.5s ease-in-out 1; }
+@keyframes hero-scan { from { transform: translateX(-100%); } to { transform: translateX(335%); } }
+.hero-tag { visibility: hidden; overflow-wrap: anywhere; }
+.hero-tag[data-active-tag="true"] { visibility: visible; }
+:root:not([data-motion-mode="reduced"]) .hero-tag[data-active-tag="true"] { animation: tag-enter 220ms ease-out both; }
+@keyframes tag-enter { from { transform: translateY(3px); opacity: .7; } to { transform: none; opacity: 1; } }
+.hero-social { min-width: 50px; min-height: 50px; padding: .5rem; text-decoration: none; transition: background-color 180ms, border-color 180ms, color 180ms, transform 180ms, box-shadow 180ms; }
+.hero-social:hover, .hero-social:focus-visible { color: var(--text-accent); background: color-mix(in srgb, var(--mono-4) 14%, var(--background)); border-color: var(--mono-4); text-decoration: none; box-shadow: 0 0 16px color-mix(in srgb, var(--mono-4) 20%, transparent); }
+.hero-social:active { transform: scale(.96); }
+.hero-scroll-cue { background: color-mix(in srgb, var(--background) 66%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .hero-social:hover { transform: translateY(-3px) scale(1.045); }
+  .hero-social:hover svg { color: var(--mono-4); }
+}
+@media (min-width: 640px) {
+  .portfolio-hero { padding-block: 4rem; padding-top: max(4rem, calc(var(--header-height) + 1.5rem)); }
+  .hero-dossier-column { max-width: 28rem; }
+  .hero-social { min-width: 58px; min-height: 58px; padding: .65rem; }
+}
+@media (min-width: 768px) { .hero-dossier-column { max-width: 42rem; } }
+@media (min-width: 1024px) {
+  .portfolio-hero { padding-block: 5rem; padding-top: max(5rem, calc(var(--header-height) + 1.5rem)); }
+  .hero-composition { grid-template-columns: minmax(0, 1fr) minmax(0, min(80%, 56rem)); gap: clamp(1rem, 3vw, 4rem); }
+  .hero-breathing-space { display: block; }
+  .hero-dossier-column { max-width: 56rem; margin-inline: 0; }
+  .hero-name { font-size: clamp(3.25rem, 7vw, 8rem); font-size: clamp(3.25rem, 15cqw, 8rem); }
+  .hero-social { min-width: 68px; min-height: 68px; padding: .85rem; }
+}
+/* The stage has the natural height of its child. Issue 9 may add a bounded travel distance;
+   no artificial scroll gap, hidden focusable content or scroll interception is introduced here. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  :root[data-motion-mode="full"][data-motion-paused="false"] .hero-stage > .portfolio-hero { position: sticky; top: 0; }
+}
+
+.about-section { z-index: 2; background-color: var(--background); }
+.about-section > .container { max-width: 80rem; padding-inline: 0; }
+.about-dossier { background: color-mix(in srgb, var(--background) 75%, transparent); }
+@supports (backdrop-filter: blur(4px)) {
+  .about-dossier { background: color-mix(in srgb, var(--background) 25%, transparent); backdrop-filter: blur(4px); }
+}
+.about-heading { margin-bottom: 3rem; }
+.about-heading > div[aria-hidden="true"] { width: 100%; height: .5rem; margin-top: .5rem; border-radius: 9999px; }
+.about-tabs > [role="tablist"] { justify-content: center; gap: 1rem; margin-bottom: 3rem; }
+.about-tabs .ui-tab { position: relative; isolation: isolate; overflow: hidden; min-height: 44px; border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); padding-inline: 1.5rem; letter-spacing: .04em; color: var(--foreground); transition: background-color 180ms, color 180ms, border-color 180ms, transform 180ms; }
+.about-tabs .ui-tab::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--mono-4); opacity: 0; transition: opacity 180ms; }
+.about-tabs .ui-tab[aria-selected="true"] { background: color-mix(in srgb, var(--mono-4) 20%, transparent); border-color: var(--mono-4); box-shadow: 0 0 15px color-mix(in srgb, var(--mono-4) 12%, transparent); }
+.about-tabs .ui-tab[aria-selected="true"]::before { opacity: 1; }
+.about-tabs .ui-tab:hover { border-color: var(--mono-4); color: var(--text-accent); }
+.about-tabs .ui-tab:hover::before { opacity: .5; }
+.about-tabs .ui-tab:active { transform: scale(.97); }
+:root:not([data-motion-mode="reduced"]) .about-tabs > [role="tabpanel"]:not([hidden]) { animation: about-panel-enter 220ms ease-out; }
+@keyframes about-panel-enter { from { opacity: .85; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.about-portrait { background: var(--background); }
+.about-value { background: color-mix(in srgb, var(--background) 50%, transparent); }
+.about-interest, .about-rhythm { background: color-mix(in srgb, var(--background) 30%, transparent); }
+.about-fact { background: color-mix(in srgb, var(--background) 20%, transparent); }
+.about-interactive-card { transition: background-color 220ms, border-color 220ms, box-shadow 220ms; }
+.about-gradient { opacity: 0; transition: opacity 250ms; }
+.about-icon { transition: transform 220ms; }
+@media (hover: hover) and (pointer: fine) {
+  .about-interactive-card:hover { border-color: color-mix(in srgb, var(--mono-4) 50%, transparent); box-shadow: 0 8px 26px color-mix(in srgb, var(--mono-4) 10%, transparent); }
+  .about-interactive-card:hover .about-gradient { opacity: .10; }
+  .about-interactive-card:hover .about-icon { transform: translateY(-2px) scale(1.07); }
+}
+@media (min-width: 1024px) { .about-tabs > [role="tabpanel"] { min-height: 60vh; } }
+@media (max-width: 639px) { .about-tabs > [role="tablist"] { gap: .5rem; margin-bottom: 2rem; } .about-tabs .ui-tab { flex: 1 1 calc(50% - .5rem); padding-inline: .75rem; text-align: center; } .about-heading { margin-bottom: 2rem; } }

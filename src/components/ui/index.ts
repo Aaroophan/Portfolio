@@ -11,3 +11,5 @@ export { Disclosure } from "./Disclosure";
 export { TabList } from "./TabList";
 export { Timeline, NumberedList } from "./Timeline";
 export { ThemeToggle, ThemePreferences } from "./ThemeToggle";
+
+export { FadingBackground } from "./FadingBackground";

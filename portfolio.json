@@ -239,7 +239,15 @@
       "values": "Core Values",
       "interests": "Interests",
       "trivia": "Trivia"
-    }
+    },
+    "ProfileSkills": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "ASP.NET Core",
+      "Python"
+    ],
+    "DayLabel": "Typical Day"
   },
   "Experience": {
     "Title": "Career Timeline",

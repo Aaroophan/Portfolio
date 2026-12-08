@@ -46,6 +46,7 @@ export const portfolioSchema = z.strictObject({
     FunFacts: z.array(z.strictObject({ id: id.optional(), icon: text, fact: requiredText, color: text })),
     Day: z.array(z.strictObject({ id: id.optional(), time: requiredText, activity: requiredText, color: text })),
     TabLabels: z.strictObject({ about: requiredText, values: requiredText, interests: requiredText, trivia: requiredText }),
+    ProfileSkills: z.array(requiredText).default([]), DayLabel: requiredText.default("Typical Day"),
   }),
   Experience: z.strictObject({ ...legacy, Title: requiredText, Experiences: z.array(z.strictObject({ ...identified, Image: optionalMedia, Title: requiredText, Company: requiredText, JobType: requiredText, Location: requiredText, LocationType: requiredText, Date: requiredText, Description: z.array(text) })) }),
   Education: z.strictObject({ ...legacy, Title: requiredText, Educations: z.array(z.strictObject({ ...identified, Image: optionalMedia, Name: requiredText, Title: requiredText, Date: requiredText, Description: z.array(text) })) }),
@@ -63,6 +64,9 @@ export const portfolioSchema = z.strictObject({
     const seen = new Set<string>(); values.forEach((value, i) => { const key = value.trim(); if (seen.has(key)) issue([...path, i], "Duplicate value"); seen.add(key); });
   };
   unique(input.Projects.Projects.map(p => p.Name), ["Projects", "Projects"]);
+  const skillNames = new Set(input.Skills.Skills.flatMap(lane => lane[2].map(skill => skill[1])));
+  unique(input.About.ProfileSkills, ["About", "ProfileSkills"]);
+  input.About.ProfileSkills.forEach((name, i) => { if (!skillNames.has(name)) issue(["About", "ProfileSkills", i], "Unknown skill name; use an existing Skills.Skills name"); });
   unique(input.Site.FooterLinkOrder, ["Site", "FooterLinkOrder"]);
   const projectNames = new Set(input.Projects.Projects.map(p => p.Name));
   input.Projects.Lanes.forEach((lane, i) => { unique(lane[2], ["Projects", "Lanes", i, 2]); lane[2].forEach((name, j) => { if (!projectNames.has(name)) issue(["Projects", "Lanes", i, 2, j], "Unknown project name"); }); });

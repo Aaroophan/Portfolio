@@ -80,15 +80,19 @@ The owner segment is generated once via `generateStaticParams()` in `[username]/
 | 2 | Private unchanged JSON, 37 original assets, loader interface, route grammar | Expand `content/schema.ts`, `normalize.ts`, `types.ts`, loader and `lib/urls.ts`; add `Site`, presentation policy and consent, prepare scripts, generated manifest outside public (implemented). |
 | 3 | Exact source classes/geometry and tokens; Issue 2 projections/assets | `globals.css`, build-time Google font bindings, UI components, tokens, theme and motion capability primitives (implemented; see `docs/design-system.md`). |
 | 4 | Static route files, original ordering and legacy alias; Issues 2–3 | Replace `FoundationPage` with PortfolioShell and shared home composition, JSON nav/footer labels, canonical metadata and active route handling. |
-| 5 | Hero/About data, section/UI foundation | `sections/Hero`, `About`, fading media and stable hero takeover wrappers. |
+| 5 | Hero/About data, section/UI foundation | `sections/HeroSection`, `AboutSection`, `HeroIdentity`, `AboutProfile`, `InterestMeter`, `ui/FadingBackground`, stable hero takeover wrappers (implemented; see `docs/hero-about.md`). |
 | 6 | Timeline/dialog primitives, normalized experience/education and reference consent | `sections/Experiences`, `Educations`, `References`; no raw reference contact projection. |
 | 7 | Typed projects/lanes and skill tuples, media, UI | `sections/Projects`, `Skills` and client explorers; preserve original spotlight/archive and streams. |
 | 8 | Blog snapshot in JSON, approved contact fields and UI | `sections/Blog`, `Contact`, static links/copy and mailto; no runtime form service. |
 | 9 | Complete semantic DOM sections, motion contract, baseline | `components/motion/`, `scenes/`, animation libraries introduced individually; no route/data regressions. |
 | 10 | Completed content, assets, responsive UI and enhancements | Production budgets, accessibility/security implementation, SEO, static host config and release workflow; no test suite. |
 
-No dependency on later issues is required to understand or use the Issues 1–3 scaffold. No implementation of finished content sections or advanced effects is claimed at this stage.
+The foundation is independently usable. Issue 5 implements the Hero and About base experience; remaining section-specific UIs and advanced effects follow in Issues 6–9.
 
 ## Issue 4 route and presentation boundaries
 
 The owner layout mounts `PortfolioShell` once around its sibling routes. Root mounts the same shell around `PortfolioHome`. Only owner identity, navigation, Info copy and footer projection are passed to the shell. Static server components render each content section using its own normalized model, not a complete client-side portfolio store. `CaseFileHost` accepts only public identities and server-rendered detail slots for the current page. The URL controller observes query state after hydration without `useSearchParams`, dynamic request reads or additional routes. The selected slot mounts within the shared native dialog. The header's reading-line observer and scroll progress share the existing scroll/resize frame scheduler. See `docs/navigation.md` for the route registry, layout and extension contracts.
+
+## Issue 5 section boundaries
+
+HeroSection and AboutSection are server-rendered wrappers over the existing public DTOs. The background controller, greeting, rotating tags, optional profile video, tabs and interest reveal are narrow client islands. Both home and standalone About receive the same model, the public owner slug and profile media from Hero.Images, with no raw JSON import in clients. The shared motion policy gates all ambient media. The empty hero scene slot and normal-flow stage reserve the Issue 9 integration boundary; no additional renderer or data service is introduced.

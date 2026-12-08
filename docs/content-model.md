@@ -92,3 +92,7 @@ The `getSection` generic maps each key to its exact readonly section model. `get
 ## Extending the contract
 
 When adding a real content field, update the strict Zod schema, explicit public types and the normalizer together. Do not use an unconstrained spread of legacy objects. Put author-specific values in the root JSON and rendering policy in code. Run `npm run prepare:portfolio` after edits and rebuild. A normal build does not rewrite the authoring JSON. Generated manifest and binary derivatives may be versioned because they are reproducible by the conversion policy, not authoring authority. See [media attribution](media-attribution.md) and [decisions](decisions.md).
+
+## Issue 5 display fields
+
+`About.ProfileSkills` is an optional array of unique exact skill names from the existing `Skills.Skills` tuples. The five source-selected names are configured in the supplied JSON. Unknown names fail preparation with a dotted path; omission produces no profile chips. `About.DayLabel` defaults to `Typical Day`. Both become readonly `about.profileSkills` and `about.dayLabel` in the public model. `Hero.Backgrounds`, `Hero.Images`, `Hero.Greetings`, `Presentation.HeroHoldMs` and `Presentation.HeroFadeMs` drive the original media and greeting experience; see [Hero/About](hero-about.md).

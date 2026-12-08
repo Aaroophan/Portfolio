@@ -16,7 +16,7 @@ export function SectionPage({ section }: { section: Exclude<SectionKey, "home"> 
   const context: SectionContext = { standalone: true, ownerName: portfolio.hero.name, labels: portfolio.site.labels };
   const content = (() => {
     switch (section) {
-      case "about": return <AboutSection model={getSection("about")} context={context} />;
+      case "about": return <AboutSection model={getSection("about")} context={context} profileName={portfolio.owner.slug} profileMedia={portfolio.hero.images} />;
       case "experience": return <ExperienceSection model={getSection("experience")} context={context} />;
       case "projects": return <ProjectsSection model={getSection("projects")} context={context} />;
       case "skills": return <SkillsSection model={getSection("skills")} context={context} />;

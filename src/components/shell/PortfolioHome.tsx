@@ -14,9 +14,9 @@ import { caseFileEntries } from "./case-file-entries";
 export function PortfolioHome({ portfolio }: { portfolio: Portfolio }) {
   const context: SectionContext = { standalone: false, ownerName: portfolio.hero.name, labels: portfolio.site.labels };
   return <CaseFileHost files={caseFileEntries(portfolio, "home")}>
-    <main id="main-content" tabIndex={-1} className="portfolio-main portfolio-home pt-[var(--header-height)]">
-      <div className="hero-stage" data-motion="hero-stage"><HeroSection model={portfolio.hero} context={context} aboutLabel={portfolio.navigation.find(item => item.key === "about")?.label ?? portfolio.about.title} /></div>
-      <AboutSection model={portfolio.about} context={context} />
+    <main id="main-content" tabIndex={-1} className="portfolio-main portfolio-home">
+      <div className="hero-stage" data-motion="hero-stage"><HeroSection model={portfolio.hero} presentation={portfolio.presentation} caseLabel={portfolio.site.labels.caseFileNumber} aboutLabel={portfolio.navigation.find(item => item.key === "about")?.label ?? portfolio.about.title} /></div>
+      <AboutSection model={portfolio.about} context={context} profileName={portfolio.owner.slug} profileMedia={portfolio.hero.images} />
       <ExperienceSection model={portfolio.experience} context={context} />
       <ProjectsSection model={portfolio.projects} context={context} />
       <SkillsSection model={portfolio.skills} context={context} />

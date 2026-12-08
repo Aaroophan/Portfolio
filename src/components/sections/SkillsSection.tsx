@@ -1,9 +1,11 @@
 import type { Portfolio } from "@/content/types";
-import { TechnicalCard } from "../ui/surfaces";
-import { EmptySection, SectionScaffold, type SectionContext } from "./SectionScaffold";
-export function SkillsSection({ model, context }: { model: Portfolio["skills"]; context: SectionContext }) {
-  const EntryHeading = context.standalone ? "h2" : "h3";
-  return <SectionScaffold section="skills" title={model.title} description={model.description} context={context}>
-    {model.lanes.length ? model.lanes.map(lane => <TechnicalCard key={lane.id}><EntryHeading className="font-oswald text-2xl font-bold">{lane.title}</EntryHeading><p className="my-2 text-muted">{lane.description}</p><ul className="grid gap-2 sm:grid-cols-2">{lane.skills.map(skill => <li key={skill.id}><details><summary className="cursor-pointer font-semibold">{skill.name}</summary><p>{skill.description}</p></details></li>)}</ul></TechnicalCard>) : <EmptySection context={context} />}
-  </SectionScaffold>;
+import { SectionFrame } from "../ui/surfaces";
+import { GridBackground } from "../ui/GridBackground";
+import { DiscoveryHeading } from "./discovery/DiscoverySurfaces";
+import { SkillsExplorer } from "./discovery/SkillsExplorer";
+import type { SectionContext } from "./SectionScaffold";
+export function SkillsSection({ model, context, presentation }: { model: Portfolio["skills"]; context: SectionContext; presentation: Pick<Portfolio["presentation"], "skillsMode"> }) {
+  return <SectionFrame id="Skills" layout="archive" standalone={context.standalone} className="overflow-x-clip font-comic" decoration={<><GridBackground sectionId="Skills" ownerName={context.ownerName} labels={context.labels} /><div aria-hidden="true" className="discovery-glows pointer-events-none absolute inset-0 overflow-hidden" /></>}>
+    <div className="mx-auto max-w-7xl"><DiscoveryHeading title={model.title} description={model.description} guidance={model.guidance} standalone={context.standalone} /><SkillsExplorer lanes={model.lanes} highlights={model.highlights} standalone={context.standalone} defaultView={presentation.skillsMode} emptyMessage={context.labels.archiveEmpty} /></div>
+  </SectionFrame>;
 }

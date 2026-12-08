@@ -13,8 +13,8 @@ export function GridBackground({ sectionId, ownerName, labels, extraLabels = [] 
     if (!ambientEnabled || mode !== "full") return;
     const random = seededRandom(sectionId);
     return registerAmbient(element, 1800, () => {
-      element.style.setProperty("--grid-size", `${10 + Math.floor(random() * 2)}px`);
-      element.style.setProperty("--grid-offset", `${Math.floor(random() * 4)}px`);
+      element.style.setProperty("--grid-size", `${10 + Math.floor(random() * 5)}px`);
+      element.style.setProperty("--grid-offset", `${Math.floor(random() * 40)}px`);
       element.style.setProperty("--scan-y", `${Math.floor(random() * Math.min(180, element.clientHeight))}px`);
     });
   }, [ambientEnabled, mode, sectionId]);

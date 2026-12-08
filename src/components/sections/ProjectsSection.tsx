@@ -1,11 +1,13 @@
 import type { Portfolio } from "@/content/types";
-import { TechnicalCard } from "../ui/surfaces";
-import { SocialLink } from "../ui/Buttons";
-import { CaseFileTrigger } from "../shell/CaseFileHost";
-import { EmptySection, SectionScaffold, type SectionContext } from "./SectionScaffold";
-export function ProjectsSection({ model, context }: { model: Portfolio["projects"]; context: SectionContext }) {
-  const EntryHeading = context.standalone ? "h2" : "h3";
-  return <SectionScaffold section="projects" title={model.title} description={model.description} context={context}>
-    {model.projects.length ? <ul className="grid gap-5 md:grid-cols-2">{model.projects.map(record => <li key={record.id} id={`project-${record.id}`}><TechnicalCard className="h-full space-y-3"><EntryHeading className="font-oswald text-2xl font-bold">{record.name}</EntryHeading><p className="font-mono text-sm text-muted">{record.date}</p><details><summary className="cursor-pointer font-semibold">Project brief</summary><p className="mt-2">{record.description}</p><p className="mt-3 text-sm text-muted">{record.skills.join(", ")}</p></details><div className="flex flex-wrap gap-2"><CaseFileTrigger kind="project" id={record.id} />{record.links.map(link => <SocialLink key={link.id} link={link} />)}</div></TechnicalCard></li>)}</ul> : <EmptySection context={context} />}
-  </SectionScaffold>;
+import { SectionFrame } from "../ui/surfaces";
+import { GridBackground } from "../ui/GridBackground";
+import { DiscoveryHeading, DiscoveryHighlight } from "./discovery/DiscoverySurfaces";
+import { ProjectExplorer } from "./discovery/ProjectExplorer";
+import type { SectionContext } from "./SectionScaffold";
+export function ProjectsSection({ model, context, presentation }: { model: Portfolio["projects"]; context: SectionContext; presentation: Pick<Portfolio["presentation"], "defaultProjectLane" | "projectJourney"> }) {
+  return <SectionFrame id="Projects" layout="archive" standalone={context.standalone} className="overflow-x-clip font-comic" decoration={<><GridBackground sectionId="Projects" ownerName={context.ownerName} labels={context.labels} /><div aria-hidden="true" className="discovery-glows pointer-events-none absolute inset-0 overflow-hidden" /></>}>
+    <DiscoveryHeading title={model.title} description={model.description} guidance={model.guidance} standalone={context.standalone} />
+    {model.projects.length ? <ProjectExplorer projects={model.projects} lanes={model.lanes} defaultLane={presentation.defaultProjectLane} journeyEnabled={presentation.projectJourney} standalone={context.standalone} emptyMessage={context.labels.archiveEmpty} /> : <p className="text-muted">{context.labels.archiveEmpty}</p>}
+    {!!model.highlights.length && <div className="mt-12 grid gap-5 lg:grid-cols-3">{model.highlights.map(highlight => <DiscoveryHighlight key={highlight.id} highlight={highlight} headingLevel={context.standalone ? 2 : 3} />)}</div>}
+  </SectionFrame>;
 }

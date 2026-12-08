@@ -101,3 +101,8 @@ HeroSection and AboutSection are server-rendered wrappers over the existing publ
 ## Issue 6 handoff
 
 Experience and Education now render server-owned professional card and case-file slots through the shared `ProfessionalTimeline` client island. Only the timeline geometry, focus, active node and entry effects are browser state. References use consent-gated normalized fields and the shared native disclosure/copy primitives. No new service, data file or route was introduced. `docs/professional-sections.md` describes the interfaces for later motion work.
+
+
+## Issue 7 handoff
+
+ProjectsSection and SkillsSection are server wrappers over typed, section-specific client explorers. The project explorer owns lane/active ID/disclosure state; the shared CASE_FILE host owns URL/history and modal sibling navigation, with lane order registered by the explorer. No raw JSON or services enter client components. SkillsExplorer owns lane/skill selection and CSS stream state; the measured visual clone is inert and hidden from assistive technology. Both use the existing shared MotionProvider for ambient/overlay coordination. Native project journey and skill orbit selection markers define Issue 9 integration; WebGL remains deferred. See `docs/discovery-sections.md`.

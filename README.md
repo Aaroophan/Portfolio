@@ -1,4 +1,4 @@
-# Static portfolio — Issue 6
+# Static portfolio — Issue 7
 
 Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1–6. The source-faithful shared header, footer, navigation, static routes and section composition are now in place. Hero and About now use the source-specific dossier layouts, fading photography, profile media and About tabs. Experience, Education and References now use the source-inspired professional timelines and consent-aware dossiers. Projects, Skills, Blog and Contact retain the real-data base layouts until Issues 7–8. Cinematic motion and production publishing follow in Issues 9–10. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
 
@@ -92,6 +92,7 @@ docs/                                # implementation and operational documentat
 ## Implementation handoff and limitations
 
 - [Hero and About composition, media lifecycle and motion handoff](docs/hero-about.md)
+- [Project archive, skills ecosystem and Issue 9 discovery handoff](docs/discovery-sections.md)
 - [Professional timelines, case files and reference publication policy](docs/professional-sections.md)
 - [Shell, routes and navigation integration guide](docs/navigation.md)
 - [Design system and component integration guide](docs/design-system.md)
@@ -101,6 +102,6 @@ docs/                                # implementation and operational documentat
 - [Architecture](docs/architecture.md), [decisions and verification](docs/decisions.md)
 - [Original migration map](docs/migration-map.md), [source component inventory](docs/source-component-inventory.md), [motion direction](docs/motion-direction.md)
 
-No dependency or engine changes were introduced in Issue 6. The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; full dependency installation, Next.js build, semantic TypeScript checking and browser verification could not be completed here. Source syntax/local imports, CSS parsing and all 313 media hashes were checked. Previously reported npm vulnerabilities remain a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
+No dependency or engine changes were introduced in Issue 7. The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; full dependency installation, Next.js build, semantic TypeScript checking and browser verification could not be completed here. Source syntax/local imports, CSS parsing and all 313 media hashes were checked. Previously reported npm vulnerabilities remain a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
 
-The professional timelines and reference cards are implemented. The original content, privacy flags, routes and media are unchanged. See [professional-sections.md](docs/professional-sections.md) for the implementation mapping and intentional visual differences. The remaining project/skill archive, blog/contact UI and cinematic features follow in Issues 7–9. This development project is not a public production release.
+The professional timelines, reference cards, project archive and skills ecosystem are implemented. The original content, privacy flags, routes and media are unchanged. See [discovery-sections.md](docs/discovery-sections.md) for Issue 7 implementation details. Blog/contact UI and cinematic features follow in Issues 8–9. This development project is not a public production release.

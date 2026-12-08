@@ -105,3 +105,13 @@ The original right-shifted owner dossier and four-tab About panel are the visual
 ## Issue 6 — professional timeline decisions
 
 Shared alternating timeline, source square connectors, three-item native disclosures and kind-specific case-file content replace the temporary base cards. Preserve the existing static route registry and URL controller. The source job/study badges and pulsing reference dots are omitted; dates and approved contact policy remain unchanged. No JSON, media, engine or dependency changes. The uploaded IDE modernization agent hooks are omitted from the clean project rather than carrying unrelated telemetry scripts into the portfolio. See `docs/professional-sections.md` for source mappings and verification limits.
+
+
+## Issue 7 decisions
+
+- Preserve the original two-column archive/spotlight and skills lane/focus layout; additive filters and journey use existing JSON, not invented content. All archive items remain in SSR markup via native disclosure.
+- Sticky spotlight only when its measured height fits below the header; static on narrow/short viewports.
+- Keep one native shared case-file dialog; project sibling order follows the active lane, direct out-of-lane URLs switch to All, and fixed modal navigation retains focus across record changes.
+- Use a single measured CSS translation loop per skill lane, with an inert visual clone, stationary selection controls, pause policy, and native manual fallback. No new motion library or per-frame state.
+- Orbit is deferred until Issue 9.5; requesting orbit currently falls back visibly to stream. The existing remote icon approval policy and local fallbacks are unchanged.
+- No package, content, media or engine changes. Registry DNS and exact toolchain remain unavailable; no successful full build or browser-level verification is claimed. Unrelated IDE modernization agent hooks/telemetry and transient directories are omitted from the delivery.

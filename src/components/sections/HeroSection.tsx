@@ -35,14 +35,9 @@ export function HeroSection({ model, presentation, caseLabel, aboutLabel }: Hero
         {model.links.length > 0 && <ul aria-label="Social and portfolio links" className="mt-4 flex w-full max-w-5xl flex-wrap justify-center gap-2 px-1 font-bold sm:mt-6 sm:gap-3 lg:mt-10 lg:gap-6" data-motion="hero-socials">
           {model.links.map(link => <li key={link.id} className="min-w-0"><ExternalLink href={link.href} aria-label={link.name} title={link.name} className="hero-social group relative flex flex-col items-center justify-center gap-1 rounded-full border border-foreground/10 bg-primary/10 text-foreground/80 backdrop-blur-sm" data-motion="hero-link">
             <PortfolioIcon name={link.icon} size={21} />
-            <span className="hero-social-label font-mono text-[10px] leading-tight">{link.name}</span>
             <span aria-hidden="true" className="hero-social-node absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-primary opacity-0 transition-opacity group-hover:opacity-100" />
           </ExternalLink></li>)}
         </ul>}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-          <SectionJump fragment={sectionFragment("about")} className="hero-scroll-cue inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs font-semibold text-foreground/80 hover:text-accent">{aboutLabel}<ChevronDown size={16} aria-hidden="true" /></SectionJump>
-          {(model.backgrounds.length > 1 || model.backgrounds.some(media => media.kind === "video") || model.tags.length > 1) && <MotionPauseToggle />}
-        </div>
       </div>
     </div>
   </section>;

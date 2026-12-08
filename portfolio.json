@@ -975,8 +975,166 @@
     "RSS": "https://medium.com/feed/@Aaroophan",
     "URL": "Aaroophan",
     "Title": "Blog",
-    "Articles": [],
-    "EmptyMessage": "The article archive has not been captured yet. Explore my writing on Medium."
+    "Articles": [
+      {
+        "Id": "article-20a27fdf55a0b7232091",
+        "Title": "Why BI Governance Needs an Analytics Culture: Rethinking Business Intelligence #9",
+        "Href": "https://aaroophan.medium.com/why-bi-governance-needs-an-analytics-culture-rethinking-business-intelligence-9-ed714bc87148",
+        "Description": "Why can a technically successful BI solution still fail to improve business decisions? BI succeeds when reliable data, accountable governance, shared expertise and a culture of evidence-based decisions reinforce each other. Technology makes intelligence available, but the organization determines whether that…",
+        "PublishedAt": "2026-11-29T07:06:01Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*ewRtiJMu-jXfvUBKcBB2Ag.png",
+        "ImageAlt": "BI succeeds when reliable data, accountable governance, shared expertise and a culture of evidence-based decisions reinforce each other. Technology makes intelligence available, but the organisation determines whether that intelligence becomes valuable.",
+        "Categories": [
+          "data-visualization",
+          "business-intelligence",
+          "decision-making",
+          "data-analytics",
+          "business-analytics"
+        ]
+      },
+      {
+        "Id": "article-f0455c4355d3aaecb11a",
+        "Title": "Treat Every BI Metric Like Code: Rethinking Business Intelligence #8",
+        "Href": "https://aaroophan.medium.com/treat-every-bi-metric-like-code-rethinking-business-intelligence-8-a9470872e033",
+        "Description": "If an organization purchases a highly rated BI platform, why doesn’t that automatically result in trustworthy business intelligence? A BI platform is only a foundation. Trustworthy BI emerges when platform selection is grounded in business requirements and the resulting solution is developed, tested, deployed and…",
+        "PublishedAt": "2026-11-26T06:26:01Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*MQtbvLapko_NX8_RBF60eQ.png",
+        "ImageAlt": "A BI platform is only a foundation. Trustworthy BI emerges when platform selection is grounded in business requirements and the resulting solution is developed, tested, deployed and maintained with the discipline of good software engineering.",
+        "Categories": [
+          "data-analytics",
+          "business-analytics",
+          "data-visualization",
+          "decision-making",
+          "business-intelligence"
+        ]
+      },
+      {
+        "Id": "article-068d8372e79600cc7e1a",
+        "Title": "From Copilots to Trusted Data Agents: Rethinking Business Intelligence #7",
+        "Href": "https://aaroophan.medium.com/from-copilots-to-trusted-data-agents-rethinking-business-intelligence-7-95e92510f02d",
+        "Description": "If an LLM can write SQL, analyze results and recommend actions, what makes its output trustworthy enough to support real business decisions? Trustworthy agentic BI is not achieved by making language models more autonomous. It requires clear business definitions, reliable data, verifiable queries, restricted…",
+        "PublishedAt": "2026-11-23T07:26:01Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*_2-OQjz_kZB-DH8onsrmGg.png",
+        "ImageAlt": "Trustworthy agentic BI is not achieved by making language models more autonomous. It requires clear business definitions, reliable data, verifiable queries, restricted permissions, honest uncertainty and accountable human decisions.",
+        "Categories": [
+          "business-analytics",
+          "business-intelligence",
+          "ai",
+          "decision-making",
+          "data-analytics"
+        ]
+      },
+      {
+        "Id": "article-8bb51b3f5c38ab0edf6d",
+        "Title": "A Dashboard Can Be Accurate and Still Mislead: Rethinking Business Intelligence #6",
+        "Href": "https://aaroophan.medium.com/a-dashboard-can-be-accurate-and-still-mislead-rethinking-business-intelligence-6-def7eefb93a8",
+        "Description": "Two dashboards display the same dataset and calculate the same totals. Yet they lead two managers toward opposite conclusions. How can both dashboards be mathematically correct? Presentation is not merely the last decorative step in BI. How information is selected, aggregated, visualized, and contextualized can…",
+        "PublishedAt": "2026-11-19T05:36:01Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*aUF4MbfQg2sWiBtLGIMThg.png",
+        "Categories": [
+          "business-analytics",
+          "business-intelligence",
+          "decision-making",
+          "data-visualization",
+          "data-analytics"
+        ]
+      },
+      {
+        "Id": "article-b5a6bb2dc0fd7fd4f9ae",
+        "Title": "Not Every Pattern Deserves a Decision: Rethinking Business Intelligence #5",
+        "Href": "https://aaroophan.medium.com/not-every-pattern-deserves-a-decision-rethinking-business-intelligence-5-1474173cfecd",
+        "Description": "A predictive model reports impressive accuracy. Management trusts it. Later, the company discovers that it consistently missed the customers most likely to leave. What went wrong? Finding a statistical pattern is not equivalent to understanding a business problem. A model becomes valuable only when its assumptions,…",
+        "PublishedAt": "2026-11-16T06:31:01Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*ls4_0y-Voqzvt7AA2Ssmvw.png",
+        "Categories": [
+          "data-visualization",
+          "business-intelligence",
+          "data-analytics",
+          "business-analytics",
+          "decision-making"
+        ]
+      },
+      {
+        "Id": "article-7e826b339a7d1e2a0529",
+        "Title": "The Most Important Signal May Be Outside Your Database: Rethinking Business Intelligence #4",
+        "Href": "https://aaroophan.medium.com/the-most-important-signal-may-be-outside-your-database-rethinking-business-intelligence-4-f9df332b4444",
+        "Description": "A supermarket’s internal sales look healthy, yet its customers are increasingly unhappy and competitors are quietly changing prices. How can an organization recognize a problem that its own databases cannot fully explain? A business cannot understand its environment by examining its internal history alone. Effective…",
+        "PublishedAt": "2026-11-12T06:26:01Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*amU2TZOL8ygHhcDtCl1I2Q.png",
+        "ImageAlt": "A business cannot understand its environment by examining its internal history alone. Effective BI must bring external signals into the decision-making process without confusing unreliable information with evidence.",
+        "Categories": [
+          "data-analytics",
+          "decision-making",
+          "business-intelligence",
+          "data-visualization",
+          "business-analytics"
+        ]
+      },
+      {
+        "Id": "article-5e3044a69aefd795c56e",
+        "Title": "Why Storing Transactions Isn’t the Same as Remembering a Business: Rethinking Business Intelligence…",
+        "Href": "https://aaroophan.medium.com/why-storing-transactions-isnt-the-same-as-remembering-a-business-rethinking-business-intelligence-41c265bcbd08",
+        "Description": "Why Storing Transactions Isn’t the Same as Remembering a Business: Rethinking Business Intelligence #3 A supermarket records every purchase perfectly. Six months later, management wants to understand a long-term customer trend. Why is the transactional database alone not always the right place to answer that…",
+        "PublishedAt": "2026-11-09T07:26:01Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*QgbIyJxgMpTuPCHGfqBiKQ.png",
+        "Categories": [
+          "data-analytics",
+          "decision-making",
+          "data-visualization",
+          "business-intelligence",
+          "business-analytics"
+        ]
+      },
+      {
+        "Id": "article-7c9b312b00b3a5911d7f",
+        "Title": "Algorithm Analysis and Divide & Conquer: Rethinking Algorithms",
+        "Href": "https://aaroophan.medium.com/algorithm-analysis-and-divide-conquer-rethinking-algorithms-f87b9cd4ffd5",
+        "Description": "How can we mathematically predict an algorithm’s efficiency before executing it, and when does dividing a problem make it faster? Explore the foundations of algorithm analysis, asymptotic complexity, and divide-and-conquer design through recursive problem decomposition and the Maximum Subsequence Sum problem. The…",
+        "PublishedAt": "2026-11-06T06:36:01Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*fu8LjheNIcdpSnRwZCBoVQ.png",
+        "ImageAlt": "Explore the foundations of algorithm analysis, asymptotic complexity, and divide-and-conquer design through recursive problem decomposition and the Maximum Subsequence Sum problem.",
+        "Categories": [
+          "algorithms",
+          "mathematics",
+          "software-engineering",
+          "computer-science",
+          "problem-solving"
+        ]
+      },
+      {
+        "Id": "article-9af2b509b8a1299fd355",
+        "Title": "Four Capabilities, One Decision: Rethinking Business Intelligence #2",
+        "Href": "https://aaroophan.medium.com/four-capabilities-one-decision-rethinking-business-intelligence-2-f6d3f9f4b72b",
+        "Description": "Imagine an organization with excellent databases, sophisticated analytics, and powerful dashboards, yet its decision-making process keeps failing. The problem may exist between the components rather than within them. BI is not one tool or one algorithm. It is a collection of interdependent capabilities whose combined…",
+        "PublishedAt": "2026-11-04T06:26:01Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*2RdlUpfjEYH6qqBKVuI6wQ.png",
+        "ImageAlt": "BI is not one tool or one algorithm. It is a collection of interdependent capabilities whose combined effectiveness determines whether data becomes useful intelligence.",
+        "Categories": [
+          "business-intelligence",
+          "business-analytics",
+          "decision-making",
+          "data-visualization",
+          "data-analytics"
+        ]
+      },
+      {
+        "Id": "article-a8028c57745ba8eb1557",
+        "Title": "More Data Doesn’t Mean Better Decisions: Rethinking Business Intelligence",
+        "Href": "https://aaroophan.medium.com/more-data-doesnt-mean-better-decisions-rethinking-business-intelligence-99a739ab6eff",
+        "Description": "A company can collect enormous amounts of information, build beautiful dashboards, and still make terrible decisions. Why? Business Intelligence is not about having more data. It is about reducing the distance between what an organization knows and what it can intelligently do. A supermarket records every sale. Its…",
+        "PublishedAt": "2026-11-01T17:13:46Z",
+        "Image": "https://cdn-images-1.medium.com/max/1024/1*TN0uU_PfPYAVNNZVm3rBTA.png",
+        "Categories": [
+          "decision-making",
+          "data-analytics",
+          "business-analytics",
+          "data-visualization",
+          "business-intelligence"
+        ]
+      }
+    ],
+    "EmptyMessage": "The article archive has not been captured yet. Explore my writing on Medium.",
+    "RefreshedAt": "2026-12-08T13:08:08.040Z"
   },
   "References": {
     "Title": "References",

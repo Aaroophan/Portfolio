@@ -49,7 +49,7 @@ export interface Portfolio {
   readonly projects: { readonly title: string; readonly description: string; readonly guidance: string; readonly highlights: readonly Highlight[]; readonly lanes: readonly ProjectLane[]; readonly projects: readonly Project[]; readonly byId: Readonly<Record<string, Project>> };
   readonly blog: { readonly title: string; readonly rss: string; readonly profileHref?: string; readonly description?: string; readonly guidance?: string; readonly emptyMessage: string; readonly articles: readonly BlogArticle[]; readonly refreshedAt?: string };
   readonly references: { readonly title: string; readonly references: readonly Reference[]; readonly unavailableMessage: string; readonly requestHref: string };
-  readonly contact: { readonly title: string; readonly email: ContactLink; readonly phone: ContactLink; readonly location: string; readonly message: string; readonly mapHref?: string; readonly composeLabel: string };
+  readonly contact: { readonly title: string; readonly email?: ContactLink; readonly phone?: ContactLink; readonly location?: string; readonly message: string; readonly mapHref?: string; readonly composeLabel: string };
   readonly sectionTitles: Readonly<Record<SectionKey, string>>;
 }
 export type SectionModels = { home: Hero; about: About; experience: Portfolio["experience"]; projects: Portfolio["projects"]; skills: Portfolio["skills"]; blog: Portfolio["blog"]; education: Portfolio["education"]; references: Portfolio["references"]; contact: Portfolio["contact"] };

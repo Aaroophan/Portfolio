@@ -23,7 +23,7 @@ export function SectionPage({ section }: { section: Exclude<SectionKey, "home"> 
       case "blog": return <BlogSection model={getSection("blog")} context={context} />;
       case "education": return <EducationSection model={getSection("education")} context={context} />;
       case "references": return <ReferencesSection model={getSection("references")} context={context} />;
-      case "contact": return <ContactSection model={getSection("contact")} context={context} />;
+      case "contact": return <ContactSection model={getSection("contact")} context={context} decorativeScenes={portfolio.presentation.decorativeScenes} />;
     }
   })();
   const main = <main id="main-content" tabIndex={-1} className="portfolio-main">{content}</main>;

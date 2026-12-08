@@ -1,6 +1,6 @@
-# Static portfolio — Issue 7
+# Static portfolio — Issue 8
 
-Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1–6. The source-faithful shared header, footer, navigation, static routes and section composition are now in place. Hero and About now use the source-specific dossier layouts, fading photography, profile media and About tabs. Experience, Education and References now use the source-inspired professional timelines and consent-aware dossiers. Projects, Skills, Blog and Contact retain the real-data base layouts until Issues 7–8. Cinematic motion and production publishing follow in Issues 9–10. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
+Single-owner, JSON-driven portfolio, visually based on the original GildedIn project. This development snapshot implements Issues 1–8. The source-faithful shared header, footer, navigation, static routes and section composition are now in place. Hero and About now use the source-specific dossier layouts, fading photography, profile media and About tabs. Experience, Education and References now use the source-inspired professional timelines and consent-aware dossiers. Projects and Skills use the original discovery surfaces. Blog and Contact now use the completed source-style article archive and static email-composition workflow. Cinematic motion and production publishing follow in Issues 9–10. The final website is exported HTML, CSS, JavaScript and media, without a runtime backend.
 
 ## Setup (Windows / PowerShell)
 
@@ -43,6 +43,18 @@ For a project, add a record to `Projects.Projects`, then use its exact Name in `
 
 Reference contact details are removed from the working source and public projection unless explicitly approved (`PublishContact: true`). The original supplied reference records remain in your original upload outside this repository. The credential-bearing remote education image has been replaced with an explicit missing value/local fallback. No fabricated blog articles or changed career dates. `Site.Origin` records the original proposed canonical origin, with `OriginApproved: false` until you approve it. Existing opportunity prose remains unchanged; no availability indicator is introduced. Do not deploy the unfinished scaffold publicly: robots disallows crawling, metadata is noindex, and the sitemap is empty while `Site.OriginApproved` is false. These are not access controls.
 
+## Blog snapshot refresh (optional)
+
+The supplied article array is empty. Populate it by reviewing the owner's Medium RSS feed or adding approved articles to `portfolio.json`. Install a maintained Python 3 release if you want to use the RSS importer (Windows: `py -3 --version`; Linux/macOS: `python3 --version`). Python is not required for `npm ci`, dev, normal build or deployment.
+
+```powershell
+npm run refresh:blog
+npm run refresh:blog -- --apply
+npm run prepare:portfolio
+```
+
+The first command previews new records only. The second explicitly authorizes a fresh feed merge and atomic source update; previous articles and manual edits to existing records are retained. Thumbnail candidates require the existing approved media-import workflow; they otherwise use a local fallback. Restart dev to load changed content. See [blog and contact guide](docs/blog-contact.md).
+
 ## Static routes
 
 The slug comes from `User.PortfolioURL`. The original case and trailing slash policy are retained; the singular reference route remains a static compatibility alias.
@@ -76,20 +88,22 @@ src/content/metadata.ts              # per-route metadata and favicon projection
 src/content/generated/               # generated media manifest (versioned)
 src/lib/                             # route grammar, URLs, icons, formatting, tokens
 src/components/shell/                # shared shell, route composition and case-file URL controller
-src/components/sections/             # Hero/About and professional sections complete; remaining sections in Issues 7–8
+src/components/sections/             # all nine source-faithful section bodies
 src/components/ui/                   # Issue 3 shared surfaces and controls
 src/components/motion/               # Issue 3 capabilities and scheduler; Issue 9 choreography
 src/components/providers/            # Theme state and preferences
 src/components/scenes/               # Issue 9
-scripts/                             # prepare-portfolio, media encoders, approved importer
+scripts/                             # prepare-portfolio, media encoders, approved importers
 public/media/                        # versioned generated variants
 public/images/                       # original static favicon
 public/icons/                        # local neutral fallbacks
-public/scenes/                       # future approved scene assets
+public/scenes/                       # static contact globe and future approved scene assets
 docs/                                # implementation and operational documentation
 ```
 
 ## Implementation handoff and limitations
+
+- [Blog archive, RSS snapshot and static communication](docs/blog-contact.md)
 
 - [Hero and About composition, media lifecycle and motion handoff](docs/hero-about.md)
 - [Project archive, skills ecosystem and Issue 9 discovery handoff](docs/discovery-sections.md)
@@ -102,6 +116,6 @@ docs/                                # implementation and operational documentat
 - [Architecture](docs/architecture.md), [decisions and verification](docs/decisions.md)
 - [Original migration map](docs/migration-map.md), [source component inventory](docs/source-component-inventory.md), [motion direction](docs/motion-direction.md)
 
-No dependency or engine changes were introduced in Issue 7. The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; full dependency installation, Next.js build, semantic TypeScript checking and browser verification could not be completed here. Source syntax/local imports, CSS parsing and all 313 media hashes were checked. Previously reported npm vulnerabilities remain a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
+No dependency or engine changes were introduced in Issue 8; the optional RSS refresh uses Python 3.10+ (prefer a maintained current release). The Node/npm requirements and lockfile are identical to the uploaded project. Registry DNS is unavailable in the implementation environment; full dependency installation, Next.js build, semantic TypeScript checking and browser verification could not be completed here. Source syntax/local imports, CSS parsing and all 313 media hashes were checked. Previously reported npm vulnerabilities remain a production release concern; do not run a breaking `npm audit fix --force` without reviewing its changes.
 
-The professional timelines, reference cards, project archive and skills ecosystem are implemented. The original content, privacy flags, routes and media are unchanged. See [discovery-sections.md](docs/discovery-sections.md) for Issue 7 implementation details. Blog/contact UI and cinematic features follow in Issues 8–9. This development project is not a public production release.
+All nine base sections are implemented; the original content, privacy flags, routes and prepared media are unchanged. The blog snapshot is empty pending an explicit refresh. The cinematic effects and production optimization follow in Issues 9–10. This development project is not a public production release.

@@ -23,7 +23,7 @@ export function PortfolioHome({ portfolio }: { portfolio: Portfolio }) {
       <BlogSection model={portfolio.blog} context={context} />
       <EducationSection model={portfolio.education} context={context} />
       <ReferencesSection model={portfolio.references} context={context} />
-      <ContactSection model={portfolio.contact} context={context} />
+      <ContactSection model={portfolio.contact} context={context} decorativeScenes={portfolio.presentation.decorativeScenes} />
     </main>
   </CaseFileHost>;
 }

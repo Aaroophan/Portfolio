@@ -5,6 +5,7 @@ import { fallbackAsset } from "./media.ts";
 import { resolveIconName, resolveGradient, resolveSolid } from "../lib/display-tokens.ts";
 import { dateLabel, skillChips, nonblankLines, stableId, caseFileNumber, referenceContact, contactDisplay } from "../lib/format.ts";
 import { normalizeHref } from "../lib/urls.ts";
+import { canonicalArticleUrl } from "../lib/article-url.ts";
 import { SECTION_ROUTES, sectionHref } from "../lib/routes.ts";
 
 function deepFreeze<T>(value: T): T {
@@ -35,7 +36,6 @@ function highlights(records: PortfolioInput["Skills"]["Highlights"], path: strin
   const identity = identityScope();
   return records.map((h, i) => ({ id: identity(h.Id, h.Title, `${path}[${i}]`), title: h.Title, description: h.Description, icon: resolveIconName(h.Icon) }));
 }
-function articleKey(href: string) { const url = new URL(href); url.hash = ""; for (const key of [...url.searchParams.keys()]) if (key.startsWith("utm_")) url.searchParams.delete(key); return url.href; }
 
 export function normalizePortfolio(input: PortfolioInput, resolveMedia: MediaResolver): Portfolio {
   const asset = (source: string | null | undefined, role: MediaRole, alt: string, path: string, posterSource?: string) => resolveMedia({ source: source ?? null, role, alt, path, posterSource });
@@ -70,7 +70,7 @@ export function normalizePortfolio(input: PortfolioInput, resolveMedia: MediaRes
   const seenArticles = new Set<string>();
   const articles: BlogArticle[] = [];
   for (const [i, article] of input.Blogs.Articles.entries()) {
-    const key = articleKey(article.Href);
+    const key = canonicalArticleUrl(article.Href);
     if (seenArticles.has(key)) continue;
     seenArticles.add(key);
     articles.push({ id: idArticle(article.Id, `article-${createHash("sha256").update(key).digest("hex").slice(0, 20)}`, `Blogs.Articles[${i}].Id`), title: article.Title, href: article.Href, description: article.Description, publishedAt: article.PublishedAt, image: asset(article.Image, "card", article.ImageAlt ?? `${article.Title} thumbnail`, `Blogs.Articles[${i}].Image`), categories: article.Categories ?? [] });
@@ -101,7 +101,7 @@ export function normalizePortfolio(input: PortfolioInput, resolveMedia: MediaRes
     projects: { title: input.Projects.Title, description: input.Projects.Description, guidance: input.Projects.Guidance, highlights: highlights(input.Projects.Highlights, "Projects.Highlights"), lanes: projectLanes, projects, byId: projectById },
     blog: { title: input.Blogs.Title, rss: input.Blogs.RSS, profileHref: input.Blogs.ProfileHref ?? heroLinks.find(l => l.id === "medium")?.href, description: input.Blogs.Description, guidance: input.Blogs.Guidance, emptyMessage: input.Blogs.EmptyMessage, articles, refreshedAt: input.Blogs.RefreshedAt },
     references: { title: input.References.Title, references: input.References.References.map((v, i) => ({ id: idReference(v.Id, v.Name, `References.References[${i}].Name`), name: v.Name, education: v.Education?.trim() || undefined, job: v.Job, company: v.Company, publishContact: v.PublishContact, ...(v.PublishContact ? { contact: referenceContact(true, v.Email, v.Phone) } : {}) })), unavailableMessage: s.Labels.ReferenceContactUnavailable, requestHref: sectionHref(owner.slug, "contact") },
-    contact: { title: input.Contact.Title, email: { href: normalizeHref(input.Contact.Contact.Email), display: contactDisplay(input.Contact.Contact.Email) }, phone: { href: normalizeHref(input.Contact.Contact.Phone), display: contactDisplay(input.Contact.Contact.Phone) }, location: input.Contact.Contact.Location, message: input.Contact.Contact.Message, mapHref: input.Contact.Contact.MapHref, composeLabel: input.Contact.ComposeLabel },
+    contact: { title: input.Contact.Title, email: input.Contact.Contact.Email ? { href: normalizeHref(input.Contact.Contact.Email), display: contactDisplay(input.Contact.Contact.Email) } : undefined, phone: input.Contact.Contact.Phone ? { href: normalizeHref(input.Contact.Contact.Phone), display: contactDisplay(input.Contact.Contact.Phone) } : undefined, location: input.Contact.Contact.Location, message: input.Contact.Contact.Message, mapHref: input.Contact.Contact.MapHref, composeLabel: input.Contact.ComposeLabel },
     sectionTitles: { home: h.Name, about: a.Title, experience: input.Experience.Title, education: input.Education.Title, projects: input.Projects.Title, skills: input.Skills.Title, blog: input.Blogs.Title, references: input.References.Title, contact: input.Contact.Title },
   };
   return deepFreeze(portfolio);

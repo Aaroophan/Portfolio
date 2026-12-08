@@ -115,3 +115,11 @@ Shared alternating timeline, source square connectors, three-item native disclos
 - Use a single measured CSS translation loop per skill lane, with an inert visual clone, stationary selection controls, pause policy, and native manual fallback. No new motion library or per-frame state.
 - Orbit is deferred until Issue 9.5; requesting orbit currently falls back visibly to stream. The existing remote icon approval policy and local fallbacks are unchanged.
 - No package, content, media or engine changes. Registry DNS and exact toolchain remain unavailable; no successful full build or browser-level verification is claimed. Unrelated IDE modernization agent hooks/telemetry and transient directories are omitted from the delivery.
+
+## Issue 8 decisions
+
+- Retain the uploaded `portfolio.json` byte-for-byte, including its empty article snapshot, owner prose and approved links. No feed items were fabricated and no article was imported without an explicit author refresh.
+- Use the existing strict Zod article contract; extend optional contact channels and canonical article identity. Keep the current dependency graph and lockfile. The reviewed RSS importer uses maintained Python standard-library XML/HTML parsers to avoid a new npm dependency; Python is required only for the opt-in author command.
+- Preserve source card geometry, Technical Corners, archive behavior and two-column contact layout; use static SVG wireframe as the Issue 9 scene fallback. No availability badge or false delivery status.
+- The form cannot send mail; it opens a bounded, encoded compose URI or offers an explicit copy fallback. The draft is not cleared or persisted. Without hydration fields are disabled and direct communication anchors remain usable.
+- External thumbnail candidates remain local fallbacks until the existing media importer receives explicit permission/license provenance.

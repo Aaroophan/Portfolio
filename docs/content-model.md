@@ -23,7 +23,7 @@
 | `Skills.Skills[]` | `skills.lanes[]` | Each lane `{id,title,description,skills}`; each skill `{id,icon,name,description}`. |
 | `Projects.Projects[]` | `projects.projects[]`, `projects.byId` | `{id,name,image,links,date,description,skills}`. Comma-separated skill string is split and trimmed into chips. |
 | `Projects.Lanes[]` | `projects.lanes[]` | `{id,title,description,projectIds}`. Exact source-name lookup. All remains the full array, including future unclassified projects. |
-| `Blogs` | `blog` | RSS provenance, profile link, title, empty message and optional snapshot; article shape is ready, import and UI in Issue 8. |
+| `Blogs` | `blog` | RSS provenance, profile link, title, empty message and optional snapshot; article shape, archive UI and opt-in importer are implemented. |
 | `References.References[]` | `references.references[]` | `{id,name,education?,job,company,publishContact,contact?}`. No unapproved contact data. Owner Contact route and neutral message are in the section model. |
 | `Contact.Contact` | `contact` | `email` and `phone` each have `href/display`. WhatsApp leading plus is omitted from wa.me destination only, preserving digits. Location is plain text unless MapHref is provided. |
 | `Site` | `site`, `navigation`, `footer` | Brand, author link, profile image fallback, SEO values, labels and fixed section-key navigation. Social links come from Hero, not duplicate strings. |
@@ -61,7 +61,7 @@ This is a format example, not a record added to the real portfolio. Copy the app
 
 ### Blog snapshot (Issue 8)
 
-`Blogs.Articles` is currently empty because the uploaded JSON supplied only an RSS URL. When you have an approved article, add `{Id?, Title, Href, Description, PublishedAt, Image?, ImageAlt?, Categories?}` to `Blogs.Articles`. `PublishedAt` is an ISO date-time with offset, not the human-readable career date format. Normalization deduplicates by canonical URL (ignores fragment and utm tracking parameters), uses explicit Id or a deterministic URL-derived ID and orders newest first. No invented article or automatic refresh is part of Issue 2. Issue 8 will add the reviewed RSS snapshot workflow. `Blogs.ProfileHref` can override the profile link derived from Hero's Medium link.
+`Blogs.Articles` is currently empty because the uploaded JSON supplied only an RSS URL. When you have an approved article, add `{Id?, Title, Href, Description, PublishedAt, Image?, ImageAlt?, Categories?}` to `Blogs.Articles`. `PublishedAt` is an ISO date-time with offset, not the human-readable career date format. Normalization deduplicates by canonical URL (ignores fragment and utm tracking parameters), uses explicit Id or a deterministic URL-derived ID and orders newest first. No invented article or automatic refresh is part of Issue 2. Issue 8 implements the reviewed RSS snapshot workflow (`npm run refresh:blog`, then `npm run refresh:blog -- --apply`). Feed parsing uses Python 3.10+ only for that command; ordinary builds never fetch RSS. Existing articles are preserved. `Blogs.ProfileHref` can override the profile link derived from Hero's Medium link.
 
 ### Contact and privacy
 
@@ -96,3 +96,7 @@ When adding a real content field, update the strict Zod schema, explicit public 
 ## Issue 5 display fields
 
 `About.ProfileSkills` is an optional array of unique exact skill names from the existing `Skills.Skills` tuples. The five source-selected names are configured in the supplied JSON. Unknown names fail preparation with a dotted path; omission produces no profile chips. `About.DayLabel` defaults to `Typical Day`. Both become readonly `about.profileSkills` and `about.dayLabel` in the public model. `Hero.Backgrounds`, `Hero.Images`, `Hero.Greetings`, `Presentation.HeroHoldMs` and `Presentation.HeroFadeMs` drive the original media and greeting experience; see [Hero/About](hero-about.md).
+
+### Issue 8 communication projection
+
+`Contact.Contact.Email`, `Phone` and `Location` may be omitted; invalid nonempty destinations still fail schema validation. The normalized contact projection exposes optional channels; omit the form when the approved email address is absent. `ComposeLabel` configures the button. Contact prose stays unchanged. No visitor fields belong in the JSON, public data, analytics or persistent storage. `Blogs.Articles` records are deduplicated using the shared canonical URL helper (fragment, UTM and RSS source tracking stripped from identity); the snapshot importer appends only new records. See [blog-contact.md](blog-contact.md).

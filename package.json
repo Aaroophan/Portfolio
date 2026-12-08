@@ -17,7 +17,8 @@
     "prepare:portfolio": "node scripts/prepare-portfolio.mjs",
     "prepare:content": "npm run prepare:portfolio",
     "prepare:media": "npm run prepare:portfolio",
-    "import:media": "node scripts/import-media.mjs"
+    "import:media": "node scripts/import-media.mjs",
+    "refresh:blog": "node scripts/refresh-blog.mjs"
   },
   "dependencies": {
     "next": "16.2.4",

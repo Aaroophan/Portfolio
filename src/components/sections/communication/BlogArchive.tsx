@@ -24,8 +24,8 @@ function ArticleCard({ article, standalone }: { article: BlogArticle; standalone
       <div className="relative flex min-w-0 flex-1 flex-col p-6">
         <Heading className="mb-3 min-h-[5.25rem] break-words font-comic text-xl font-bold leading-7 group-hover:text-accent">{article.title}</Heading>
         {article.description && <p className="mb-4 line-clamp-3 flex-1 text-justify text-sm leading-relaxed text-muted">{article.description}</p>}
-        {!!article.categories.length && <ul aria-label="Article categories" className="mb-4 flex flex-wrap gap-1.5">{article.categories.map((category, index) => <li key={`${category}-${index}`} className="rounded border border-primary/20 px-2 py-1 font-mono text-[10px] text-muted">{category}</li>)}</ul>}
-        <div className="mt-auto flex flex-wrap items-center gap-2 font-mono text-[10px]">
+        {!!article.categories.length && <ul aria-label="Article categories" className="mb-4 flex flex-wrap gap-1.5">{article.categories.map((category, index) => <li key={`${category}-${index}`} className="rounded border border-primary/20 px-2 py-1 font-mono text-[0.625rem] text-muted">{category}</li>)}</ul>}
+        <div className="mt-auto flex flex-wrap items-center gap-2 font-mono text-[0.625rem]">
           <span className="text-accent uppercase">ACCESS_Blog</span><span aria-hidden="true" className="h-px min-w-3 flex-1 bg-primary/30" />
           <time className="rounded border border-primary/20 bg-primary/10 px-2 py-1" dateTime={article.publishedAt}>{articleDate.format(new Date(article.publishedAt))}</time><PortfolioIcon name="ArrowUpRight" size={12} className="text-accent" />
         </div>

@@ -36,7 +36,7 @@ export function Header({ slug, ownerName, navigation, info }: HeaderProps) {
     const root = document.documentElement;
     const inner = element.querySelector<HTMLElement>(".header-inner");
     // Measure the invariant inner row, not the animating compact/expanded outer padding.
-    const update = () => { const height = Math.ceil(inner?.getBoundingClientRect().height ?? 44); root.style.setProperty("--header-height", `calc(${height + 25}px + max(1rem, env(safe-area-inset-top)))`); };
+    const update = () => { const height = Math.ceil(inner?.getBoundingClientRect().height ?? element.getBoundingClientRect().height); root.style.setProperty("--header-height", `calc(${height}px + 1.5625rem + max(1rem, env(safe-area-inset-top)))`); };
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : undefined;
     observer?.observe(inner ?? element); update();
     window.addEventListener("resize", update);

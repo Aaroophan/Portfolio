@@ -22,7 +22,7 @@ export function DiscoveryHighlight({ highlight, headingLevel = 3 }: { highlight:
   </article>;
 }
 export function ProjectCounter({ index, total, label }: { index: number; total: number; label?: string }) {
-  return <span className="font-mono text-[11px] tracking-[.12em]">{label && <span>{label} · </span>}{caseCounter(index + 1)} / {caseCounter(total)}</span>;
+  return <span className="font-mono text-[0.6875rem] tracking-[.12em]">{label && <span>{label} · </span>}{caseCounter(index + 1)} / {caseCounter(total)}</span>;
 }
 export function ProjectImage({ project, wide = false, index, total, laneLabel, sizes }: { project: Project; wide?: boolean; index?: number; total?: number; laneLabel?: string; sizes: string }) {
   return <ScrollImageExpansion tilt={!wide} data-motion="project-image" className={`project-media relative isolate overflow-hidden rounded-[1.25rem] border border-primary/16 ${wide ? "aspect-video" : "aspect-[4/3]"}`}>
@@ -34,18 +34,18 @@ export function ProjectImage({ project, wide = false, index, total, laneLabel, s
   </ScrollImageExpansion>;
 }
 export function ProjectStack({ skills, square = false }: { skills: readonly string[]; square?: boolean }) {
-  return skills.length ? <ul aria-label="Technology stack" className="flex flex-wrap gap-2">{skills.map((skill, index) => <li key={`${skill}-${index}`} className={`${square ? "rounded-none border-foreground/10 bg-foreground/5 px-2 py-1" : "rounded-full border-primary/16 bg-background/78 px-3 py-1.5"} border font-mono text-[10px] tracking-wide text-muted`}>{skill}</li>)}</ul> : null;
+  return skills.length ? <ul aria-label="Technology stack" className="flex flex-wrap gap-2">{skills.map((skill, index) => <li key={`${skill}-${index}`} className={`${square ? "rounded-none border-foreground/10 bg-foreground/5 px-2 py-1" : "rounded-full border-primary/16 bg-background/78 px-3 py-1.5"} border font-mono text-[0.625rem] tracking-wide text-muted`}>{skill}</li>)}</ul> : null;
 }
 export function ProjectLinks({ project, compact = false }: { project: Project; compact?: boolean }) {
   if (!project.links.length) return compact ? null : <p className="rounded-[1rem] border border-dashed border-primary/18 p-4 text-sm leading-7 text-muted">No public links were published for this project.</p>;
   return <ul aria-label={`${project.name} links`} className={compact ? "flex flex-wrap gap-2" : "grid gap-3"}>{project.links.map(link => <li key={link.id}>
     <ExternalLink href={link.href} aria-label={`${project.name}: ${link.name}`} className={compact ? "inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/18 px-3 font-mono text-xs text-muted hover:text-accent" : "group flex min-h-11 items-center gap-3 rounded-[1rem] border border-primary/16 bg-background/82 px-4 py-3 no-underline hover:border-primary/40 hover:bg-primary/10"}>
-      <span className={compact ? "text-accent" : "flex size-9 shrink-0 items-center justify-center rounded-full border border-primary/18 bg-background text-accent"}><PortfolioIcon name={link.icon} size={16} /></span><span className="min-w-0 font-mono text-[11px] tracking-widest uppercase">{link.name}</span>{!compact && <PortfolioIcon name="ArrowUpRight" size={15} className="ml-auto shrink-0 text-muted" />}
+      <span className={compact ? "text-accent" : "flex size-9 shrink-0 items-center justify-center rounded-full border border-primary/18 bg-background text-accent"}><PortfolioIcon name={link.icon} size={16} /></span><span className="min-w-0 font-mono text-[0.6875rem] tracking-widest uppercase">{link.name}</span>{!compact && <PortfolioIcon name="ArrowUpRight" size={15} className="ml-auto shrink-0 text-muted" />}
     </ExternalLink>
   </li>)}</ul>;
 }
 export function SkillIcon({ skill, size = 56 }: { skill: Skill; size?: number }) {
-  return <span aria-hidden="true" className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-primary/18 bg-background/78 ${size <= 32 ? "p-1" : "p-2"}`} style={{ width: size, height: size }}>
+  return <span aria-hidden="true" className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-primary/18 bg-background/78 ${size <= 32 ? "p-1" : "p-2"}`} style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}>
     {skill.icon.kind === "fallback" ? <PortfolioIcon name="Code2" size={Math.round(size * .45)} className="text-accent" /> : <ResponsiveMedia media={{ ...skill.icon, alt: "" }} fit="contain" sizes={`${size}px`} fallbackLabel={skill.name} className="rounded-sm bg-[#e7f1ff]" />}
   </span>;
 }

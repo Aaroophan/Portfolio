@@ -65,7 +65,7 @@ export function IconButton({ label, className = "", children, ...props }: Omit<A
 
 export function PortfolioIcon({ name, size = 18, className }: { name?: string; size?: number; className?: string }) {
   const Icon = resolveIcon(name);
-  return <Icon size={size} className={className} aria-hidden="true" focusable="false" />;
+  return <Icon size={`${size / 16}rem`} className={`${className} hover:scale-125`} aria-hidden="true" focusable="false" />;
 }
 
 export interface ExternalLinkProps extends Omit<ComponentPropsWithRef<"a">, "href" | "target" | "rel" | "children"> { href?: string; variant?: ButtonVariant; children: ReactNode; magnetic?: boolean; }

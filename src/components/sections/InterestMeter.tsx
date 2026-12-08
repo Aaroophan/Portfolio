@@ -30,7 +30,7 @@ export function InterestMeter({ name, level, color }: { name: string; level: num
       <span aria-hidden="true" className="font-mono text-sm text-muted">{level}%</span>
     </div>
     <div ref={root} role="meter" aria-label={`${name} interest level`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={level} className="relative h-3 w-full overflow-hidden rounded-full bg-foreground/10">
-      <div ref={bar} className={`h-full origin-left rounded-full bg-gradient-to-r ${color} shadow-[0_0_10px_var(--mono-4)]`} style={{ width: `${level}%` }} />
+      <div ref={bar} className={`h-full origin-left rounded-full bg-gradient-to-r ${color} shadow-[0_0_0.625rem_var(--mono-4)]`} style={{ width: `${level}%` }} />
     </div>
   </div>;
 }

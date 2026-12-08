@@ -37,6 +37,12 @@ Oswald is the heading/name typeface, Geist Mono is the technical label font, Gei
 
 Layer order inside a section: grid 0, scene 1, content 2, local corner decoration 3. Header 50, cursor 60, tooltip 70; a modal uses the native dialog top layer, above ordinary z-index. Place all decorations in separate pointer-events-none layers; retain native cursor and selection.
 
+### Global visual scale (80%)
+
+The root stylesheet (`src/app/globals.css`) defines `--portfolio-scale: 0.8`. The root font size is `calc(100% * var(--portfolio-scale))`, so Tailwind spacing, typography, rem-based container widths, panels and rounded corners follow this single token while honoring the browser's preferred base font size. Set the token to `1` to restore the original nominal density. New fixed design dimensions should use rem rather than hard-coded pixels. `PortfolioIcon` still accepts its existing numeric size API (original 16px baseline); its SVG dimensions resolve to rem. Skill-logo frames use the same convention. The project spotlight and skill detail rails use 23.75rem and 22.5rem respectively (304px and 288px at the default 80% scale).
+
+Viewport-sized sections, full-bleed media, layout breakpoints, measured scroll/pointer positions and raster asset dimensions remain in their original coordinate systems. The header reserve combines the measured inner row with scalable spacing. Sticky panels retain their viewport-bounded inner scrolling. Hairline borders and focus outlines are preserved. Coarse-pointer controls retain larger touch targets, and contact inputs keep at least 16 CSS px for comfortable mobile entry. This is responsive density, not CSS `zoom` or a global transform.
+
 ## Theme and motion state
 
 The root sets `data-theme-default` from `Site.ThemeDefault`; a same-origin blocking script reads only the validated theme choice and sets `data-theme` / `data-theme-mode` before first paint. `:root:not([data-theme])` uses system dark preference without JS, while explicit light/dark always wins. Only root intentional attribute hydration differences are suppressed. The ThemeProvider keeps `system | light | dark` mode plus resolved light/dark. LocalStorage key `portfolio:theme`; system listener attaches only in system mode; storage errors leave working in-memory state. `ThemeToggle` is the Sun/Moon quick toggle, `ThemePreferences` includes system mode. Use `useTheme()` in the future scene renderer to resolve concrete CSS colors, not the CSS string `var(...)` inside Three materials.

@@ -25,7 +25,7 @@ function ProjectCard({ project, active, headingLevel, onSelect, onHover, onOpen 
       <TechnicalCorners padding={2} width={8} height={8} seed={project.id} />
       <div className="relative h-60 overflow-hidden rounded-t-xl"><div className="project-card-image h-full w-full"><ResponsiveMedia media={project.image} sizes="(min-width: 1280px) 450px, (min-width: 768px) 48vw, 96vw" fallbackLabel={project.name} /></div><div aria-hidden="true" className="discovery-scanlines pointer-events-none absolute inset-0" /></div>
       <div className="relative flex min-w-0 flex-1 flex-col p-5 sm:p-6">
-        <div className="mb-3 flex flex-wrap items-start justify-between gap-2"><Heading className="min-w-0 text-xl font-bold group-hover:text-accent">{project.name}</Heading><span className="rounded border border-primary/20 bg-primary/10 px-2 py-1 font-mono text-[10px] sm:text-xs">{project.date}</span></div>
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-2"><Heading className="min-w-0 text-xl font-bold group-hover:text-accent">{project.name}</Heading><span className="rounded border border-primary/20 bg-primary/10 px-2 py-1 font-mono text-[0.625rem] sm:text-xs">{project.date}</span></div>
         <p className="project-card-copy mb-4 whitespace-pre-line text-sm leading-relaxed text-muted">{project.description}</p>
         <div className="mb-5"><ProjectStack skills={project.skills} square /></div>
         <div className="mt-auto space-y-3"><ProjectLinks project={project} compact /><ActionButton as="button" variant="custom" type="button" data-case-file-trigger={`project:${project.id}`} aria-label={`Open case file: ${project.name}`} aria-haspopup="dialog" onClick={onOpen} className="project-enhancement flex min-h-11 w-full items-center gap-2 font-mono text-xs text-accent uppercase"><span aria-hidden="true" className="h-px flex-1 bg-primary/30" />Open<span className="sr-only"> case file</span></ActionButton></div>
@@ -43,7 +43,7 @@ function ProjectSpotlight({ project, index, total, archiveIndex, archiveTotal, l
         {laneLabel && <p className="text-accent"><ProjectCounter index={index} total={total} label={laneLabel} /></p>}
         <p className="whitespace-pre-line text-sm leading-7 text-muted">{project.description}</p><ProjectStack skills={project.skills} /><ProjectLinks project={project} />
       </div>
-      <ActionButton data-project-spotlight-open data-case-file-trigger={`project:${project.id}`} aria-haspopup="dialog" aria-label={`Open case file: ${project.name}`} variant="primary" className="project-enhancement mt-5 rounded-full px-5 py-3 font-mono text-[11px] tracking-widest uppercase">Open</ActionButton>
+      <ActionButton data-project-spotlight-open data-case-file-trigger={`project:${project.id}`} aria-haspopup="dialog" aria-label={`Open case file: ${project.name}`} variant="primary" className="project-enhancement mt-5 rounded-full px-5 py-3 font-mono text-[0.6875rem] tracking-widest uppercase">Open</ActionButton>
     </div>
   </aside>;
 }
@@ -87,12 +87,12 @@ export function ProjectExplorer({ projects, lanes, defaultLane, journeyEnabled, 
   function openProject(id: string) { setState(previous => ({ ...previous, activeId: id })); open(`project:${id}`); }
   function rotate(offset: number) { if (visible.length) select(visible[(activeIndex + offset + visible.length) % visible.length].id); }
   function card(project: Project) { return <ProjectCard key={project.id} project={project} active={active?.id === project.id} headingLevel={headingLevel} onSelect={() => select(project.id)} onHover={() => { if (finePointer && !selected && !overlayOpen) select(project.id); }} onOpen={() => openProject(project.id)} />; }
-  return <div className="project-explorer grid min-w-0 gap-8 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)] xl:items-start" data-enhanced={enhanced} data-project-lane={state.laneId} data-selected-project={active?.id}>
+  return <div className="project-explorer grid min-w-0 gap-8 xl:grid-cols-[minmax(0,23.75rem)_minmax(0,1fr)] xl:items-start" data-enhanced={enhanced} data-project-lane={state.laneId} data-selected-project={active?.id}>
     {active ? <ProjectSpotlight project={active} index={activeIndex} total={visible.length} archiveIndex={projects.findIndex(p => p.id === active.id)} archiveTotal={projects.length} laneLabel={lane?.title} headingLevel={headingLevel} onRotate={rotate} onOpen={() => openProject(active.id)} /> : <aside className="rounded-[1.75rem] border border-primary/16 p-5 text-muted">{emptyMessage}</aside>}
     <div className="min-w-0">
       <div className="project-enhancement mb-5 rounded-xl border border-primary/16 bg-background/55 p-4"><p id={filterId} className="mb-3 font-mono text-xs tracking-widest text-accent uppercase">Project lanes</p><div role="group" aria-labelledby={filterId} className="flex flex-wrap gap-2">
         {[{ id: "all", title: "All" }, ...lanes].map(item => <ActionButton key={item.id} aria-pressed={state.laneId === item.id} onClick={() => chooseLane(item.id)} className="discovery-filter rounded-full font-mono text-xs">{item.title}</ActionButton>)}
-      </div>{lane && <p className="mt-3 text-sm leading-relaxed text-muted">{lane.description}</p>}<p className="mt-3 font-mono text-[11px] text-muted">{visible.length} / {projects.length} projects</p></div>
+      </div>{lane && <p className="mt-3 text-sm leading-relaxed text-muted">{lane.description}</p>}<p className="mt-3 font-mono text-[0.6875rem] text-muted">{visible.length} / {projects.length} projects</p></div>
       {enhanced && journeyEnabled && active && visible.length > 1 && <div className="mb-6"><ProjectJourney projects={visible} selectedId={active.id} onSelect={select} /></div>}
       {visible.length ? <><ul className="grid min-w-0 grid-cols-1 gap-8 md:grid-cols-2">{visible.slice(0, PREVIEW_COUNT).map(card)}</ul>
         {visible.length > PREVIEW_COUNT && <details key={state.laneId} ref={overflow} open={state.expanded} className="project-overflow mt-8" onToggle={event => {

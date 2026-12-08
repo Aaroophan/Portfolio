@@ -20,7 +20,7 @@ export function HeroSection({ model, presentation, caseLabel, aboutLabel }: Hero
       <div className="hero-dossier-column flex min-w-0 flex-col items-center justify-center">
         <FloatPanel tilt className="hero-dossier relative mt-5 w-full min-w-0 rounded-2xl border border-foreground/10 px-4 pb-7 pt-12 shadow-2xl sm:px-6 sm:pb-8 sm:pt-14 md:px-8 lg:px-10" data-motion="hero-dossier">
           <TechnicalCorners padding={2} width={25} height={25} />
-          <span aria-hidden="true" className="hero-case-label absolute right-3 top-3 max-w-[calc(100%-1.5rem)] text-right text-[8px] font-bold tracking-widest text-accent sm:right-6 sm:top-4 sm:text-[10px]"><ScrambleText text={`${caseLabel}: ${model.caseFileNumber}`} /></span>
+          <span aria-hidden="true" className="hero-case-label absolute right-3 top-3 max-w-[calc(100%-1.5rem)] text-right text-[0.5rem] font-bold tracking-widest text-accent sm:right-6 sm:top-4 sm:text-[0.625rem]"><ScrambleText text={`${caseLabel}: ${model.caseFileNumber}`} /></span>
           <div className="flex min-w-0 flex-col items-center gap-5 text-center sm:gap-4">
             <TimelyGreeting title={model.title} greeting={model.greeting} greetings={model.greetings} />
             <div className="relative mt-2 flex w-full min-w-0 flex-col items-center justify-center sm:mt-4">

@@ -167,6 +167,8 @@ section[id], [data-section-anchor] { scroll-margin-top: var(--header-height); }
 .ui-disclosure > summary::-webkit-details-marker { display: none; }
 .ui-disclosure > summary { list-style: none; }
 .ui-disclosure[open] > summary .disclosure-chevron { transform: rotate(180deg); }
+/* Inactive tab content remains in static HTML but must never participate in layout. */
+[role="tabpanel"][hidden] { display: none !important; }
 .ui-tab[aria-selected="true"] { color: var(--text-accent); border-color: var(--mono-4); background: color-mix(in srgb, var(--mono-4) 10%, transparent); }
 [data-motion-mode="reduced"] *, [data-motion-mode="reduced"] *::before, [data-motion-mode="reduced"] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 [data-motion-paused="true"] [data-ambient] { animation-play-state: paused !important; transition-duration: 0ms !important; }

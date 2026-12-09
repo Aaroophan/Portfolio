@@ -122,4 +122,4 @@ Blog and Contact replace the remaining simplified section bodies. `BlogSection` 
 
 ## Deployed portfolio: indexing and Analytics
 
-The owner-approved Vercel production environment selects indexable metadata, while local/preview builds remain noindex. Each section has a server layout wrapping existing section pages; metadata and stable structured data are generated from the validated public JSON. Optional GA4 uses a root consent provider, existing ActionButton controls and a conditional export CSP. See [SEO and Analytics](seo-analytics.md).
+The owner-approved Vercel production environment selects indexable metadata, while local/preview builds remain noindex. Each section has a server layout wrapping existing section pages; metadata and stable structured data are generated from the validated public JSON. Optional GA4 uses a root consent provider, existing ActionButton controls, a compact first-visit prompt and footer settings action, and a conditional export CSP. The Information dialog has no analytics section. See [SEO and Analytics](seo-analytics.md).

@@ -1,5 +1,4 @@
 "use client";
-import { AnalyticsPreferences } from "@/components/providers/GoogleAnalytics";
 import { SplitReveal, Magnetic, ScrambleText } from "../motion/KineticText";
 
 import { usePathname } from "next/navigation";
@@ -76,7 +75,7 @@ export function Header({ slug, ownerName, navigation, info }: HeaderProps) {
     </header>
     <MobileNav id={drawerId} open={open === "menu"} navigation={navigation} active={active} home={home} onClose={closeOverlay} />
     <CaseFileDialog open={open === "info"} title="Information" size="compact" closeLabel="Close information" onClose={closeOverlay}>
-      <ThemePreferences /><MotionPreferences /><AnalyticsPreferences />
+      <ThemePreferences /><MotionPreferences />
     </CaseFileDialog>
   </>;
 }

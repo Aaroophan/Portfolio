@@ -169,3 +169,9 @@ The owner selected Vercel and reported EBADENGINE with Node 24.22.3/npm 11.19.1.
 ## Post-deployment SEO and analytics
 
 The owner confirmed the domain is live and requested indexing and GA4. `Site.OriginApproved` is now true. The Vercel build selects production only in the production environment; preview/local builds remain nonindexable. The explicit audited release command is preserved, but regular Vercel Git builds are not gated on that separate command. SEO identity is JSON-driven and section-specific layouts share a metadata factory. GA4 is optional, consent-gated and restricted to the approved origin; configuration comes from public Vercel environment variables. See [SEO and Analytics](seo-analytics.md).
+
+## SEO follow-up corrections
+
+- Six blank optional identity work URLs/repositories caused content preparation to reject the edited JSON. Missing links are omitted in the supplied JSON and blank strings are normalized to absence by the schema. Nonblank values still require HTTPS without embedded credentials or credential-like query parameters.
+- Restore the original About tab presentation: tab buttons and one selected panel are rendered consistently before and after hydration; all content remains in HTML, but inactive panels do not participate in layout.
+- Remove the analytics block from Information. Preserve the existing explicit visitor consent and production-origin restriction; a small footer settings action reopens the same consent prompt for changing the choice. No measurement ID or environment file is bundled.

@@ -1201,9 +1201,7 @@
           "Repository": "https://github.com/Aaroophan/PixelPainter"
         },
         {
-          "Name": "AFC's LOD Web Application",
-          "URL": "",
-          "Repository": ""
+          "Name": "AFC's LOD Web Application"
         },
         {
           "Name": "Mend-Tale-Game",
@@ -1222,12 +1220,10 @@
         },
         {
           "Name": "MovieList",
-          "URL": "https://3d2y-genin-com.stackstaging.com/",
-          "Repository": ""
+          "URL": "https://3d2y-genin-com.stackstaging.com/"
         },
         {
           "Name": "EveryMove",
-          "URL": "",
           "Repository": "https://github.com/NeroBrutal/EveryMoveApp"
         },
         {
@@ -1237,12 +1233,10 @@
         },
         {
           "Name": "2D Animation Short",
-          "URL": "https://www.youtube.com/watch?v=Q0trwCC5dgE",
-          "Repository": ""
+          "URL": "https://www.youtube.com/watch?v=Q0trwCC5dgE"
         },
         {
           "Name": "TimeTicker",
-          "URL": "",
           "Repository": "https://github.com/Aaroophan/PaperClips"
         }
       ]

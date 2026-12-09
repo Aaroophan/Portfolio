@@ -10,7 +10,7 @@ The source authority is `sections/Hero.tsx`, `sections/About.tsx` and the suppli
 | 5.2 | `ui/FadingBackground.tsx`: two-slot decoded-picture crossfade, poster-first video, timing from Presentation. |
 | 5.3 | `HeroIdentity.tsx`: source greeting-note frame, approved time-period copy, normalized case number, stable identity and heading markers. |
 | 5.4 | `HeroIdentity.tsx` rotating tags and source-style circular social controls. |
-| 5.5 | `AboutSection.tsx`: source panel and shared keyboard-operable TabList; all panels are readable in server HTML. |
+| 5.5 | `AboutSection.tsx`: source panel and shared keyboard-operable TabList; all panels are retained in server HTML; only the selected panel is visible. |
 | 5.6 | `AboutSection.tsx` plain-text biography with semantic bullet lists; `AboutProfile.tsx` portrait-first optional video. |
 | 5.7 | Core Values source grid, icons, gradient tokens and Technical Corners. |
 | 5.8 | Interests source grid, accessible numeric meter and bounded first-reveal animation. |
@@ -31,7 +31,7 @@ Video is prepared offline and starts from its poster. Only full-motion, visible,
 
 ## About composition
 
-`AboutSection` is shared by the home and standalone route. The source panel has centered Oswald title and full-width blue gradient line, handwritten access-key buttons with blue active rail, a max-width 80rem glass frame and the original four tabs. The shared TabList supports ArrowLeft/Right, Home/End, normal button activation, ARIA selection, and stable relationships. Before hydration, all four panels are present in source order with labels; once enhanced, only the selected panel is shown. This intentionally prioritizes no-JS content access. The default selection is About Me and remains local on theme changes. Standalone About has an h1 and no Hero photographic stage.
+`AboutSection` is shared by the home and standalone route. The source panel has centered Oswald title and full-width blue gradient line, handwritten access-key buttons with blue active rail, a max-width 80rem glass frame and the original four tabs. The shared TabList supports ArrowLeft/Right, Home/End, normal button activation, ARIA selection, and stable relationships. From the first server render, the four tab buttons appear with only the selected panel visible. Inactive panels remain in HTML but are hidden from layout and keyboard navigation. This preserves the requested original tab presentation instead of displaying every panel before hydration. Without JavaScript, only the initial panel is visible. The default selection is About Me and remains local on theme changes. Standalone About has an h1 and no Hero photographic stage.
 
 The original 192px circular profile uses `About.About.Image`, the owner route slug, and actual About.Tagline. The five profile chips reference existing named skills (the original UI's selected five). The single profile video is opt-in via a compact button inside the portrait group; the still remains the poster and fallback. Full-motion eligibility, visibility and global pause govern playback. If unavailable, the portrait is restored and a truthful status is shown. The first prepared profile video in `Hero.Images` is used for this enhancement. `Hero.Images` does not become another full-page background. No automatic profile video or WebGL scene mounts.
 

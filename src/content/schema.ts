@@ -9,6 +9,8 @@ const slug = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/, "Expected a sa
   .refine(s => !["images", "media", "icons", "scenes", "share", "_next"].includes(s.toLowerCase()), "Reserved route segment");
 const href = text.refine(safeHref, "Expected an approved HTTPS, mailto or tel destination without credentials");
 const https = text.refine(s => safeHttps(s) && !hasCredentialQuery(s), "Expected HTTPS URL without credentials");
+// An empty optional project link means it was not provided; populated URLs remain strict.
+const optionalIdentityHttps = z.preprocess(value => typeof value === "string" && value.trim() === "" ? undefined : value, https.optional());
 const media = text.refine(isMediaSource, "Expected safe local asset path or HTTPS media URL without credentials");
 const optionalMedia = media.nullish();
 const legacyDate = z.strictObject({ $date: z.iso.datetime({ offset: true }) });
@@ -29,7 +31,7 @@ const site = z.strictObject({
   SEO: sectionSEO.optional(),
   Identity: z.strictObject({
     AlternateName: requiredText.optional(), JobTitles: z.array(requiredText).default([]), Keywords: z.array(requiredText).default([]),
-    Profiles: z.array(https).default([]), AdditionalWorks: z.array(z.strictObject({ Name: requiredText, URL: https.optional(), Repository: https.optional() })).default([]),
+    Profiles: z.array(https).default([]), AdditionalWorks: z.array(z.strictObject({ Name: requiredText, URL: optionalIdentityHttps, Repository: optionalIdentityHttps })).default([]),
   }).optional(), FooterAuthorHref: href, FooterCredit: requiredText, FooterLinkOrder: z.array(id),
   Navigation: z.array(z.strictObject({ Key: sectionKey, Label: requiredText, Icon: text.optional() })),
   Labels: z.strictObject({ CaseFile: requiredText, CaseFileNumber: requiredText, RenderMode: requiredText, SectionId: requiredText, TargetId: requiredText, Info: requiredText, ReferenceContactUnavailable: requiredText, ArchiveEmpty: requiredText }),

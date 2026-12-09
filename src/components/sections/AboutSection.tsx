@@ -103,7 +103,7 @@ export function AboutSection({ model, context, profileName, profileMedia }: { mo
     <GlassPanel className="about-dossier rounded-xl border-foreground/10 p-5 shadow-2xl sm:p-10" data-motion="about-dossier">
       <TechnicalCorners padding={2} width={10} height={10} />
       <SectionHeading title={model.title} level={context.standalone ? 1 : 2} className="about-heading" />
-      <TabList items={tabs} label={model.title} initialId="about" fallbackHeadingLevel={context.standalone ? 2 : 3} className="about-tabs" />
+      <TabList items={tabs} label={model.title} initialId="about" className="about-tabs" />
     </GlassPanel>
   </SectionFrame>;
 }

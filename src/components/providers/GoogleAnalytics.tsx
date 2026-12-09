@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { ActionButton } from "@/components/ui/Buttons";
 import { sectionFromPath, directoryPath } from "@/lib/routes";
@@ -25,7 +25,7 @@ function saveChoice(choice: "granted" | "denied") {
   for (const listener of listeners) listener();
 }
 const noopSubscribe = () => () => {};
-const AnalyticsContext = createContext<{ enabled: boolean; choice: Choice }>({ enabled: false, choice: "unknown" });
+const AnalyticsContext = createContext<{ enabled: boolean; hasChoice: boolean; preferencesVisible: boolean; togglePreferences: () => void }>({ enabled: false, hasChoice: false, preferencesVisible: false, togglePreferences: () => {} });
 type TagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; [key: `ga-disable-${string}`]: boolean | undefined };
 const advertisingDenied = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
 function safeReferrer(origin: string, slug: string) {
@@ -60,7 +60,17 @@ export function GoogleAnalytics({ gaId, origin, slug, children }: { gaId?: strin
   const isCanonicalHost = useSyncExternalStore(noopSubscribe, () => window.location.origin === origin, () => false);
   const enabled = !!gaId && isCanonicalHost;
   const choice = useSyncExternalStore(subscribeChoice, readChoice, (): Choice => "unknown");
+  const [preferencesOpen, setPreferencesOpen] = useState(false);
+  const preferencesVisible = enabled && (choice === "unknown" || preferencesOpen);
   const previous = useRef<string | null>(null);
+  function closePreferences() {
+    setPreferencesOpen(false);
+    if (preferencesOpen) document.getElementById("analytics-settings-trigger")?.focus();
+  }
+  function choose(value: "granted" | "denied") { saveChoice(value); closePreferences(); }
+  useEffect(() => {
+    if (preferencesOpen && preferencesVisible) document.getElementById("analytics-preferences")?.focus();
+  }, [preferencesOpen, preferencesVisible]);
   useEffect(() => {
     if (!enabled || !gaId) return;
     if (choice !== "granted") {
@@ -77,22 +87,20 @@ export function GoogleAnalytics({ gaId, origin, slug, children }: { gaId?: strin
     (window as TagWindow).gtag?.("event", "page_view", { send_to: gaId, page_location: origin + path, page_referrer: referrer, page_title: document.title });
     previous.current = path;
   }, [enabled, gaId, choice, origin, slug, pathname]);
-  return <AnalyticsContext.Provider value={{ enabled, choice }}>
+  return <AnalyticsContext.Provider value={{ enabled, hasChoice: choice !== "unknown", preferencesVisible, togglePreferences: () => setPreferencesOpen(open => !open) }}>
     {children}
-    {enabled && choice === "unknown" && <aside aria-label="Analytics privacy preference" className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-lg rounded-xl border border-accent/30 bg-background p-4 text-foreground shadow-xl sm:inset-x-auto sm:right-4" role="region">
+    {preferencesVisible && <aside id="analytics-preferences" tabIndex={-1} aria-label="Analytics privacy preference" className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-lg rounded-xl border border-accent/30 bg-background p-4 text-foreground shadow-xl sm:inset-x-auto sm:right-4" role="region">
       <p className="font-oswald text-lg font-semibold">Analytics preference</p>
-      <p className="mt-1 text-sm text-muted">Optional Google Analytics helps understand how visitors use this portfolio. No analytics tag is loaded until you allow it. You can change your choice in Information.</p>
-      <div className="mt-3 flex flex-wrap gap-2"><ActionButton variant="outline" onClick={() => saveChoice("denied")}>Decline analytics</ActionButton><ActionButton variant="outline" onClick={() => saveChoice("granted")}>Allow analytics</ActionButton></div>
+      <p className="mt-1 text-sm text-muted">Optional Google Analytics helps understand how visitors use this portfolio. No analytics tag is loaded until you allow it. You can change your choice using Analytics settings in the footer.</p>
+      {choice !== "unknown" && <p className="mt-1 text-xs text-muted" role="status">{choice === "granted" ? "Currently allowed" : "Currently disabled"}.</p>}
+      <div className="mt-3 flex flex-wrap gap-2"><ActionButton variant="outline" aria-pressed={choice === "denied"} onClick={() => choose("denied")}>Decline analytics</ActionButton><ActionButton variant="outline" aria-pressed={choice === "granted"} onClick={() => choose("granted")}>Allow analytics</ActionButton>{choice !== "unknown" && <ActionButton variant="ghost" onClick={closePreferences}>Close</ActionButton>}</div>
     </aside>}
   </AnalyticsContext.Provider>;
 }
 
-export function AnalyticsPreferences() {
-  const { enabled, choice } = useContext(AnalyticsContext);
-  if (!enabled) return null;
-  return <div className="space-y-2 border-t border-accent/20 pt-3">
-    <h3 className="font-oswald text-lg font-semibold">Privacy / Analytics</h3>
-    <p className="text-sm text-muted" role="status">{choice === "granted" ? "Analytics allowed" : "Analytics disabled"}. Google Analytics is optional.</p>
-    <div className="flex flex-wrap gap-2"><ActionButton variant="outline" aria-pressed={choice === "denied"} onClick={() => saveChoice("denied")}>Decline analytics</ActionButton><ActionButton variant="outline" aria-pressed={choice === "granted"} onClick={() => saveChoice("granted")}>Allow analytics</ActionButton></div>
-  </div>;
+/** A small footer action replaces the unwanted Info dialog preferences section. */
+export function AnalyticsSettingsLink() {
+  const { enabled, hasChoice, preferencesVisible, togglePreferences } = useContext(AnalyticsContext);
+  if (!enabled || !hasChoice) return null;
+  return <ActionButton id="analytics-settings-trigger" variant="custom" aria-controls={preferencesVisible ? "analytics-preferences" : undefined} aria-expanded={preferencesVisible} onClick={togglePreferences} className="rounded-sm px-2 py-1 text-xs text-muted underline-offset-4 hover:text-accent hover:underline">Analytics settings</ActionButton>;
 }

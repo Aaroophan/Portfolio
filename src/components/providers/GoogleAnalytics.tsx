@@ -26,20 +26,20 @@ function saveChoice(choice: "granted" | "denied") {
 }
 const noopSubscribe = () => () => {};
 const AnalyticsContext = createContext<{ enabled: boolean; hasChoice: boolean; preferencesVisible: boolean; togglePreferences: () => void }>({ enabled: false, hasChoice: false, preferencesVisible: false, togglePreferences: () => {} });
-type TagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; [key: `ga-disable-${string}`]: boolean | undefined };
+type TagWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 const advertisingDenied = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
 function safeReferrer(origin: string, slug: string) {
   try { const u = new URL(document.referrer); return u.protocol === "https:" || u.protocol === "http:" ? u.origin === origin && sectionFromPath(slug, u.pathname) ? u.origin + directoryPath(u.pathname) : u.origin + "/" : ""; } catch { return ""; }
 }
 function sendConsent(id: string, choice: "granted" | "denied") {
-  const w = window as TagWindow;
-  w[`ga-disable-${id}`] = choice === "denied";
+  const w: TagWindow = window;
+  Reflect.set(w, `ga-disable-${id}`, choice === "denied");
   w.gtag?.("consent", "update", { ...advertisingDenied, analytics_storage: choice });
 }
 function initializeTag(id: string, origin: string, slug: string, pathname: string) {
-  const w = window as TagWindow;
-  if (document.getElementById("portfolio-google-tag")) { if (w[`ga-disable-${id}`]) sendConsent(id, "granted"); return; }
-  w[`ga-disable-${id}`] = false;
+  const w: TagWindow = window;
+  if (document.getElementById("portfolio-google-tag")) { if (Reflect.get(w, `ga-disable-${id}`) === true) sendConsent(id, "granted"); return; }
+  Reflect.set(w, `ga-disable-${id}`, false);
   w.dataLayer ??= [];
   // Use Google's command queue; never interpolate an executable inline script.
   // eslint-disable-next-line prefer-rest-params
@@ -84,7 +84,8 @@ export function GoogleAnalytics({ gaId, origin, slug, children }: { gaId?: strin
     if (previous.current === path) return;
     const referrer = previous.current ? origin + previous.current : safeReferrer(origin, slug);
     initializeTag(gaId, origin, slug, path);
-    (window as TagWindow).gtag?.("event", "page_view", { send_to: gaId, page_location: origin + path, page_referrer: referrer, page_title: document.title });
+    const w: TagWindow = window;
+    w.gtag?.("event", "page_view", { send_to: gaId, page_location: origin + path, page_referrer: referrer, page_title: document.title });
     previous.current = path;
   }, [enabled, gaId, choice, origin, slug, pathname]);
   return <AnalyticsContext.Provider value={{ enabled, hasChoice: choice !== "unknown", preferencesVisible, togglePreferences: () => setPreferencesOpen(open => !open) }}>

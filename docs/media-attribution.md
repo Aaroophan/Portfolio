@@ -59,3 +59,7 @@ Replace all example arguments with an exact current JSON media source, actual ve
 ### Issue 4: favicon derivatives
 
 The owner-supplied ICO is unchanged. `scripts/favicon.mjs` decodes its 256px, 32-bit uncompressed DIB representation (or a PNG-embedded ICO) and Sharp produces 32, 64, 128, 180, 192 and 256px PNG variants in the fingerprinted media directory. They inherit the source icon provenance and appear in the existing generated media manifest. The 180px variant supplies Apple touch metadata, and the 192px variant is available in the web app manifest. A different unsupported ICO encoding is retained without PNG variants and reported; no remote icon lookup or portrait substitution is used.
+
+### December 2026 favicon replacement
+
+`Site.Favicon` now references `/images/Aaroophan-Main-2026.ico`. This icon was generated from the owner-supplied `assets/originals/images/Aaroophan-Main-2026.jpg` (EXIF orientation applied, centered square crop, 16/32/48/64/128/256 px embedded PNGs). The old `Aaroophan-Main.ico` is retained byte-for-byte under `assets/originals/images/` rather than published as an unreferenced public file. The existing preparation pipeline generated the new PNG derivatives and social preview. No schema, dependency, or validation changes are necessary. Use a clean checkout/extraction to avoid retaining obsolete public assets.

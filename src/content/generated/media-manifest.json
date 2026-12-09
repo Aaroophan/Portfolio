@@ -1987,76 +1987,76 @@
       },
       "encoder": "local fallback"
     },
-    "[\"favicon\",\"/images/Aaroophan-Main.ico\"]": {
+    "[\"favicon\",\"/images/Aaroophan-Main-2026.ico\"]": {
       "asset": {
         "kind": "image",
-        "src": "/images/Aaroophan-Main.ico",
+        "src": "/images/Aaroophan-Main-2026.ico",
         "width": 256,
         "height": 256,
         "variants": [
           {
-            "src": "/images/Aaroophan-Main.ico",
+            "src": "/images/Aaroophan-Main-2026.ico",
             "format": "ico",
             "width": 256,
             "height": 256,
-            "bytes": 270398
+            "bytes": 167482
           },
           {
-            "src": "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-32.png",
+            "src": "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-32.png",
             "format": "png",
             "width": 32,
             "height": 32,
-            "bytes": 3221
+            "bytes": 3134
           },
           {
-            "src": "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-64.png",
+            "src": "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-64.png",
             "format": "png",
             "width": 64,
             "height": 64,
-            "bytes": 12357
+            "bytes": 12046
           },
           {
-            "src": "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-128.png",
+            "src": "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-128.png",
             "format": "png",
             "width": 128,
             "height": 128,
-            "bytes": 47209
+            "bytes": 46519
           },
           {
-            "src": "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-180.png",
+            "src": "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-180.png",
             "format": "png",
             "width": 180,
             "height": 180,
-            "bytes": 90581
+            "bytes": 90403
           },
           {
-            "src": "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-192.png",
+            "src": "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-192.png",
             "format": "png",
             "width": 192,
             "height": 192,
-            "bytes": 102758
+            "bytes": 102608
           },
           {
-            "src": "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-256.png",
+            "src": "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-256.png",
             "format": "png",
             "width": 256,
             "height": 256,
-            "bytes": 175812
+            "bytes": 178973
           }
         ]
       },
       "files": {
-        "/images/Aaroophan-Main.ico": "9c48406001d16987f2a77672e2706559d9b9f593caa4cf6e802619efab3ee4f0",
-        "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-32.png": "fd2e4761cbbe233343e21dcf5b944e4ceaed71d8843f4da47aba44af662cbea1",
-        "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-64.png": "8900cf218e1d25fbea24f19ff95447a4663980173caf195d52fc8b9187078054",
-        "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-128.png": "d16bc137c4a4f2d9bcd46805344be5c791bc7206b0402247e51b58becf936609",
-        "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-180.png": "1a15267f144674b78069321d5d84cc3aafebab7a0915dcba23720a3d4324444e",
-        "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-192.png": "8bb836da96d593cde817290b2f509e6cce7a716d0cca7b233d89d0e8e30f9cc6",
-        "/media/63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560/icon-256.png": "df268105fcfb78e46a5e15f0e5999fd3ed862ac5f99c624de98b1d4bc3a7e486"
+        "/images/Aaroophan-Main-2026.ico": "6016ef82ee2ed2ab2876b6fe3e3c3a87758679cd62cbee28841ec110e966c452",
+        "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-32.png": "fc4a6f10786349ecd312db8897429057e44792b343d845b4da07a7e49bcfd557",
+        "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-64.png": "ce9847c9cd042f592d23ed494af0180e694dc2ebfceb5006b33799188550021c",
+        "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-128.png": "ee96c01b348815e7a24f9c03a6b26b23072f11278cff5f992ea92418c62e0c96",
+        "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-180.png": "2011a7c22e4331be26235be275de344e466b74da858b8f02b4610668c86b9502",
+        "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-192.png": "e58ec9be4b0c42d6bcfff377108a1e0f3e737b89a64f9939fea0c6d2c8734cb1",
+        "/media/c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7/icon-256.png": "318f1f7cead017e8e60890e5ad332b7fb6783ec0d9eed9da1bbcf656d590631f"
       },
       "encoder": "original ICO; sharp 0.34.1 PNG derivatives",
-      "fingerprint": "63882bc6725e9b4cecb30449b34cf7e3608b381bda02ba5f22773d66d9294560",
-      "sourceHash": "9c48406001d16987f2a77672e2706559d9b9f593caa4cf6e802619efab3ee4f0"
+      "fingerprint": "c7ccfabbd84fe1d157636894ce55bf83d97db95bdc13bac8a97d8b22f0d64ec7",
+      "sourceHash": "6016ef82ee2ed2ab2876b6fe3e3c3a87758679cd62cbee28841ec110e966c452"
     },
     "[\"background\",\"/images/BG_1-min.JPG\"]": {
       "asset": {

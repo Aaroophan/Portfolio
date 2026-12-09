@@ -26,7 +26,11 @@ const site = z.strictObject({
   Origin: https.refine(s => { if (!safeHttps(s)) return false; const u = new URL(s); return u.pathname === "/" && !u.search && !u.hash && !u.port; }, "Expected an HTTPS origin, not a route or query"),
   OriginApproved: z.boolean().default(false), Brand: requiredText, Language: text.regex(/^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/), ThemeDefault: z.enum(["system", "light", "dark"]),
   ProfileImage: optionalMedia, Favicon: text.refine(isLocalAssetPath, "Favicon must be local"), ShareImage: optionalMedia, Poster: optionalMedia,
-  SEO: sectionSEO.optional(), FooterAuthorHref: href, FooterCredit: requiredText, FooterLinkOrder: z.array(id),
+  SEO: sectionSEO.optional(),
+  Identity: z.strictObject({
+    AlternateName: requiredText.optional(), JobTitles: z.array(requiredText).default([]), Keywords: z.array(requiredText).default([]),
+    Profiles: z.array(https).default([]), AdditionalWorks: z.array(z.strictObject({ Name: requiredText, URL: https.optional(), Repository: https.optional() })).default([]),
+  }).optional(), FooterAuthorHref: href, FooterCredit: requiredText, FooterLinkOrder: z.array(id),
   Navigation: z.array(z.strictObject({ Key: sectionKey, Label: requiredText, Icon: text.optional() })),
   Labels: z.strictObject({ CaseFile: requiredText, CaseFileNumber: requiredText, RenderMode: requiredText, SectionId: requiredText, TargetId: requiredText, Info: requiredText, ReferenceContactUnavailable: requiredText, ArchiveEmpty: requiredText }),
   SectionSEO: z.partialRecord(sectionKey, sectionSEO).default({}),

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 try {
+  if(process.env.VERCEL_ENV && process.env.VERCEL_ENV!=="production")throw new Error("Audited release cannot run in a non-production Vercel environment.");
   await rm(path.join(ROOT,'out'),{recursive:true,force:true});
   await rm(path.join(ROOT,'.release'),{recursive:true,force:true});
   const content=JSON.parse(await readFile(path.join(ROOT,'portfolio.json'),'utf8'));

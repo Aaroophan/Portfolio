@@ -18,7 +18,7 @@ export function SectionPage({ section }: { section: Exclude<SectionKey, "home"> 
     switch (section) {
       case "about": return <AboutSection model={getSection("about")} context={context} profileName={portfolio.owner.slug} profileMedia={portfolio.hero.images} />;
       case "experience": return <ExperienceSection model={getSection("experience")} context={context} />;
-      case "projects": return <ProjectsSection model={getSection("projects")} context={context} presentation={portfolio.presentation} />;
+      case "projects": return <ProjectsSection model={getSection("projects")} context={context} presentation={portfolio.presentation} additionalWorks={portfolio.site.identity.additionalWorks} />;
       case "skills": return <SkillsSection model={getSection("skills")} context={context} presentation={portfolio.presentation} />;
       case "blog": return <BlogSection model={getSection("blog")} context={context} />;
       case "education": return <EducationSection model={getSection("education")} context={context} />;

@@ -119,3 +119,7 @@ Blog and Contact replace the remaining simplified section bodies. `BlogSection` 
 ## Issue 10 publication boundary
 
 `portfolio.json` -> strict schema -> immutable public models -> static route rendering -> `out/` -> finalizer checks routes/media/privacy, adds per-document CSP and host headers -> static host. Derived media and the generated social card are the only content-related build artifacts; the private release report stays outside `out/`. `npm run release` requires approved origin and successful high-severity npm audit. The single runtime content exception remains the user-requested public RSS2JSON Blog refresh, which merges into the rendered snapshot without writing author data. Case-file bodies load lazily on deliberate opening. A shared adaptive graphics budget manages WebGL and Canvas2D; the static document remains the authority. See `docs/production-release.md`.
+
+## Deployed portfolio: indexing and Analytics
+
+The owner-approved Vercel production environment selects indexable metadata, while local/preview builds remain noindex. Each section has a server layout wrapping existing section pages; metadata and stable structured data are generated from the validated public JSON. Optional GA4 uses a root consent provider, existing ActionButton controls and a conditional export CSP. See [SEO and Analytics](seo-analytics.md).

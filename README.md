@@ -1,6 +1,6 @@
 # Static portfolio — Issue 10
 
-Single-owner, JSON-driven portfolio visually based on GildedIn. Issues 1–10 provide the nine original sections, static routes, accessible discovery controls, live Medium Blog, and optional cinematic effects. The final production target is exported HTML, CSS, JavaScript and media without a runtime application server. Issue 10 supplies the build, publication gates, security policy, SEO and release handoff; **the production release remains pending domain approval, dependency remediation and a successful build in the pinned environment**.
+Single-owner, JSON-driven portfolio visually based on GildedIn. Issues 1–10 provide the nine original sections, static routes, accessible discovery controls, live Medium Blog, and optional cinematic effects. The final production target is exported HTML, CSS, JavaScript and media without a runtime application server. Issue 10 supplies the build, publication gates, security policy, SEO and release handoff; **the owner-approved domain is now configured for indexable Vercel production builds; dependency remediation and deployment verification remain required**.
 
 All UI actions and Lucide icons now use the shared `ActionButton` and `PortfolioIcon` contract (see `docs/design-system.md`).
 
@@ -24,7 +24,7 @@ npm run build
 npm run preview
 ```
 
-Stop the dev server before starting preview. `npm run build` prepares content, calls `next build`, then hardens and verifies `out/`. It creates a noindex preview export and a private `.release/build-report.json`. `npm run preview` serves that directory using the local Node static server on loopback, not `next start`. `npm run prepare:content` and `npm run prepare:media` are aliases for the same complete preparation, so one step cannot accidentally leave mismatched content and media. `npm run lint` and `npm run typecheck` remain ordinary development tools; no test framework is added.
+Stop the dev server before starting preview. `npm run build` prepares content, calls `next build`, then hardens and verifies `out/`. Locally it creates a noindex preview export; on Vercel production it creates an indexable export. Both produce a private `.release/build-report.json`. `npm run preview` serves that directory using the local Node static server on loopback, not `next start`. `npm run prepare:content` and `npm run prepare:media` are aliases for the same complete preparation, so one step cannot accidentally leave mismatched content and media. `npm run lint` and `npm run typecheck` remain ordinary development tools; no test framework is added.
 
 ## Media tools
 
@@ -44,7 +44,7 @@ For a project, add a record to `Projects.Projects`, then use its exact Name in `
 
 ### Publication decisions
 
-Reference contact details are removed from the working source and public projection unless explicitly approved (`PublishContact: true`). The original supplied reference records remain in your original upload outside this repository. The credential-bearing remote education image has been replaced with an explicit missing value/local fallback. No fabricated blog articles or changed career dates. `Site.Origin` records the original proposed canonical origin, with `OriginApproved: false` until you approve it. Existing opportunity prose remains unchanged; no availability indicator is introduced. Do not deploy the unfinished scaffold publicly: robots disallows crawling, metadata is noindex, and the sitemap is empty while `Site.OriginApproved` is false. These are not access controls.
+Reference contact details are removed from the working source and public projection unless explicitly approved (`PublishContact: true`). The original supplied reference records remain in your original upload outside this repository. The credential-bearing remote education image has been replaced with an explicit missing value/local fallback. No fabricated blog articles or changed career dates. `Site.Origin` records the original proposed canonical origin, now with `OriginApproved: true` after the owner confirmed the live domain. Existing opportunity prose remains unchanged; no availability indicator is introduced. Do not deploy the unfinished scaffold publicly: robots disallows crawling, metadata is noindex, and the sitemap is empty while `Site.OriginApproved` is false. These are not access controls.
 
 ## Automatic Blog refresh and optional offline snapshot
 
@@ -121,7 +121,7 @@ docs/                                # implementation and operational documentat
 
 ## Deploy on Vercel
 
-The root `vercel.json` selects the static/Other framework preset, runs `npm ci --include=dev` and `npm run build`, and publishes only `out/`. Set the dashboard Node.js Version to **24.x**; leave the project root at the repository root (or the directory containing this project). Do not override the build with plain `next build`: the project build also prepares media and finalizes security policies. Disable Vercel Toolbar / HTML injection for this hash-based CSP. The default build remains a noindex preview, including when deployed on a Vercel production branch. For an indexable site, first satisfy the release requirements below and deliberately change the production build command to `npm run release`. Keep preview deployments on `npm run build`. See [Vercel deployment notes](docs/production-release.md#vercel-git-deployments).
+The root `vercel.json` selects the static/Other framework preset, runs `npm ci --include=dev` and `npm run build`, and publishes only `out/`. Set the dashboard Node.js Version to **24.x**; leave the project root at the repository root (or the directory containing this project). Do not override the build with plain `next build`: the project build also prepares media and finalizes security policies. Disable Vercel Toolbar / HTML injection for this hash-based CSP. The normal build automatically selects production publication when Vercel exposes `VERCEL_ENV=production`; local and preview builds remain noindex. The explicit audited `npm run release` remains available. See [SEO and Analytics setup](docs/seo-analytics.md) for Search Console, GA4 and the deployment/security checks. See [Vercel deployment notes](docs/production-release.md#vercel-git-deployments).
 
 ## Production release
 
@@ -139,3 +139,7 @@ The release command refuses publication if the origin is unapproved, the audit c
 The generated 1200×630 social preview uses existing public identity and prepared media. The live Blog stays enabled by default, with saved articles as fallback; no new articles were fabricated. The optional explicit snapshot refresh requires Python 3.10+; ordinary builds do not require it. See [cinematic layer](docs/cinematic-layer.md) for scene ownership and motion settings, and [production release](docs/production-release.md) for the shared graphics-quality budget.
 
 **Current limitations:** The exact Node/npm requirements are unchanged. The obsolete `http-server` dependency and its exclusive dependency closure were removed, but all retained resolved versions remain unchanged. The previously reported dependency findings have not been fully remediated. Registry and pinned toolchain access were unavailable for the implementation, so full Next.js export, full semantic checking, browser/CSP compatibility and performance measurements are not verified. No deploy or DNS change has been performed. The archive contains the complete source, not a claimed successfully generated `out/`.
+
+## Search visibility and Analytics
+
+The owner has approved `https://aaroophan.dev`. See [SEO and Analytics setup](docs/seo-analytics.md) for the production build policy, canonical URLs, per-section layouts, Google Search Console and optional consent-based GA4 configuration.

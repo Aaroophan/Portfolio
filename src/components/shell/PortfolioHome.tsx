@@ -18,7 +18,7 @@ export function PortfolioHome({ portfolio }: { portfolio: Portfolio }) {
       <div className="hero-stage" data-motion="hero-stage"><HeroSection model={portfolio.hero} presentation={portfolio.presentation} caseLabel={portfolio.site.labels.caseFileNumber} aboutLabel={portfolio.navigation.find(item => item.key === "about")?.label ?? portfolio.about.title} /></div>
       <AboutSection model={portfolio.about} context={context} profileName={portfolio.owner.slug} profileMedia={portfolio.hero.images} />
       <ExperienceSection model={portfolio.experience} context={context} />
-      <ProjectsSection model={portfolio.projects} context={context} presentation={portfolio.presentation} />
+      <ProjectsSection model={portfolio.projects} context={context} presentation={portfolio.presentation} additionalWorks={portfolio.site.identity.additionalWorks} />
       <SkillsSection model={portfolio.skills} context={context} presentation={portfolio.presentation} />
       <BlogSection model={portfolio.blog} context={context} />
       <EducationSection model={portfolio.education} context={context} />

@@ -15,9 +15,9 @@ function exportPath(file){return path.relative(OUT,file).split(path.sep).join('/
 const escapedAttr=value=>value.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 // Next writes plain script tags and escapes literal '<' in serialized RSC strings.
 // Hash exact HTML parser script text (including whitespace), not a re-serialized DOM.
-function secureHtml(html,liveBlog,is404){
+function secureHtml(html,liveBlog,is404,analytics){
   if(/<meta\b[^>]*http-equiv\s*=\s*["']?content-security-policy/i.test(html))throw new Error('Unexpected existing CSP meta in fresh export');
-  if(is404){html=html.replace(/<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/gi,'').replace(/<meta\b[^>]*name\s*=\s*["']robots["'][^>]*>/gi,'').replace(/<meta\b[^>]*property\s*=\s*["']og:url["'][^>]*>/gi,'').replace(/<title>[^<]*<\/title>/i,'<title>Page not found</title>');}
+  if(is404){html=html.replace(/<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/gi,'').replace(/<meta\b[^>]*name\s*=\s*["'](?:robots|googlebot)["'][^>]*>/gi,'').replace(/<meta\b[^>]*property\s*=\s*["']og:url["'][^>]*>/gi,'').replace(/<title>[^<]*<\/title>/i,'<title>Page not found</title>');}
   const hashes=[];
   for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)){
     const [,attrs,body]=match;
@@ -25,7 +25,7 @@ function secureHtml(html,liveBlog,is404){
     if(body)hashes.push(cspHash(body));
   }
   if(!/<head(?:\s[^>]*)?>/i.test(html))throw new Error('Missing HTML head');
-  const csp=`<meta http-equiv="Content-Security-Policy" content="${escapedAttr(documentPolicy(hashes,liveBlog))}">${is404?'<meta name="robots" content="noindex,nofollow">':''}`;
+  const csp=`<meta http-equiv="Content-Security-Policy" content="${escapedAttr(documentPolicy(hashes,liveBlog,analytics))}">${is404?'<meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">':''}`;
   // Keep the charset declaration early (HTML requires it within the first 1024 bytes).
   const headStart=/<head(?:\s[^>]*)?>\s*(?:<meta\s+charset=["'][^"']+["'][^>]*>\s*)?/i;
   return html.replace(headStart,head=>head+csp);
@@ -38,6 +38,16 @@ export async function finalizeExport(){
   const routes=['/',...SECTION_ROUTES.map(route=>sectionHref(slug,route.key)),`/${slug}/Reference/`];
   const required=[...routes.map(route=>route.slice(1)+'index.html'),'404.html','robots.txt','sitemap.xml','manifest.webmanifest',social.src.slice(1)];
   for(const file of required){const info=await lstat(path.join(OUT,file)).catch(()=>null);if(!info?.isFile())throw new Error('Static export missing '+file);}
+  const analytics=indexable&&/<html\b[^>]*data-analytics-enabled="true"/i.test(await readFile(path.join(OUT,'index.html'),'utf8'));
+  const robots=await readFile(path.join(OUT,'robots.txt'),'utf8');
+  const sitemap=await readFile(path.join(OUT,'sitemap.xml'),'utf8');
+  const canonicalUrls=SECTION_ROUTES.map(route=>new URL(sectionHref(slug,route.key),raw.Site.Origin).href);
+  const sitemapUrls=[...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(match=>match[1].trim());
+  if(indexable){
+    if(!/^Allow:\s*\/\s*$/mi.test(robots)||/^Disallow:\s*\/\s*$/mi.test(robots)||!robots.includes(new URL('/sitemap.xml',origin).href))throw new Error('Indexable export has incorrect robots.txt');
+    if(sitemapUrls.length!==canonicalUrls.length||canonicalUrls.some(url=>!sitemapUrls.includes(url)))throw new Error('Indexable sitemap must contain exactly the canonical routes');
+  }else if(!/^Disallow:\s*\/\s*$/mi.test(robots)||sitemapUrls.length)throw new Error('Preview export must retain blocked crawling and empty sitemap');
+  const canonicalByFile=new Map(routes.map(route=>[route.slice(1)+'index.html',new URL(route==='/'?sectionHref(slug,'home'):route===`/${slug}/Reference/`?sectionHref(slug,'references'):route,raw.Site.Origin).href]));
   const files=await walk(OUT);const pages=[];const warnings=[];
   const allowedPublic=new Set(['theme-init.js','icons/media-fallback.svg','icons/logo-fallback.svg','scenes/blueprint-core.svg','scenes/contact-globe.svg',social.src.slice(1)]);
   for(const entry of Object.values(manifest.entries)){
@@ -56,7 +66,16 @@ export async function finalizeExport(){
     if(!rel.endsWith('.html'))continue;
     const original=await readFile(file,'utf8');
     const is404=rel==='404.html'||rel.includes('_not-found');
-    const html=secureHtml(original,raw.Blogs.LiveRefresh!==false,is404);
+    if(canonicalByFile.has(rel)){
+      const robotsMeta=original.match(/<meta\b[^>]*name="robots"[^>]*content="([^"]*)"[^>]*>/i)?.[1];
+      const hasNoindex=/(?:^|[\s,])noindex(?:$|[\s,])/i.test(robotsMeta??'');
+      if(!robotsMeta||hasNoindex===indexable)throw new Error('Unexpected robots metadata in '+rel);
+      if(!/<title>[^<]+<\/title>/i.test(original)||!/<meta\b[^>]*name="description"[^>]*content="[^"]+"/i.test(original))throw new Error('Missing SEO title/description in '+rel);
+      const canonical=original.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]*)"[^>]*>/i)?.[1];
+      if(raw.Site.OriginApproved&&canonical!==canonicalByFile.get(rel))throw new Error('Incorrect canonical URL in '+rel);
+      if(/<html\b[^>]*data-analytics-enabled="true"/i.test(original)!==analytics)throw new Error('Unexpected analytics configuration in '+rel);
+    }
+    const html=secureHtml(original,raw.Blogs.LiveRefresh!==false,is404,analytics);
     await writeFile(file,html);
     const refs=new Set([...original.matchAll(/<script\b[^>]*\bsrc=["'](\/_next\/static\/[^"']+\.js(?:\?[^"']*)?)["']/gi)].map(m=>m[1].split('?')[0]));
     let jsGzip=0;for(const ref of refs){const bytes=await readFile(path.join(OUT,ref.slice(1)));jsGzip+=gzipSync(bytes).length;}
@@ -80,7 +99,7 @@ export async function finalizeExport(){
   const videos=Object.values(manifest.entries).filter(e=>e.asset.kind==='video').map(e=>e.asset.src);
   const videoSizes=await Promise.all([...new Set(videos)].map(async src=>({src,bytes:(await lstat(path.join(OUT,src.slice(1)))).size})));
   for(const video of videoSizes)if(video.bytes>2*1024*1024)warnings.push(`${video.src}: exceeds 2 MiB video budget`);
-  const report={schemaVersion:1,commit:gitCommit(),contentSha256:hash(await readFile(path.join(ROOT,'portfolio.json'))),lockSha256:hash(await readFile(path.join(ROOT,'package-lock.json'))),indexable,origin:origin??null,routes,files:published.length,bytes,firstHeroImages,videoSizes,pages,warnings};
+  const report={schemaVersion:1,commit:gitCommit(),contentSha256:hash(await readFile(path.join(ROOT,'portfolio.json'))),lockSha256:hash(await readFile(path.join(ROOT,'package-lock.json'))),indexable,analytics,origin:origin??null,routes,files:published.length,bytes,firstHeroImages,videoSizes,pages,warnings};
   await mkdir(path.join(ROOT,'.release'),{recursive:true});
   await writeFile(path.join(ROOT,'.release','build-report.json'),JSON.stringify(report,null,2)+'\n');
   console.log(`Static export: ${routes.length} route documents + 404; ${published.length} files; ${(bytes/1048576).toFixed(1)} MiB. Indexing ${indexable?'enabled':'disabled'}.`);

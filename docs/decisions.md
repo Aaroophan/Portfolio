@@ -165,3 +165,7 @@ All native buttons, internal/external anchors, Next route links and details summ
 ## Vercel managed runtime compatibility
 
 The owner selected Vercel and reported EBADENGINE with Node 24.22.3/npm 11.19.1. Root engines in package.json and package-lock.json now accept Node 24.x/npm 11.x, preserving engine-strict=true, the local reference .nvmrc and packageManager, and every dependency resolution. The root vercel.json publishes the finalized static out/ artifact with Vercel-specific headers. The default build stays noindex; the explicit audited release remains unchanged. No account or domain changes were made.
+
+## Post-deployment SEO and analytics
+
+The owner confirmed the domain is live and requested indexing and GA4. `Site.OriginApproved` is now true. The Vercel build selects production only in the production environment; preview/local builds remain nonindexable. The explicit audited release command is preserved, but regular Vercel Git builds are not gated on that separate command. SEO identity is JSON-driven and section-specific layouts share a metadata factory. GA4 is optional, consent-gated and restricted to the approved origin; configuration comes from public Vercel environment variables. See [SEO and Analytics](seo-analytics.md).

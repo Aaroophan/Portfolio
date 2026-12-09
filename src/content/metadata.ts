@@ -17,6 +17,7 @@ export function faviconMetadata(favicon: Media): Metadata["icons"] {
   const apple = variants.find(v => v.format === "png" && v.width === 180 && v.height === 180);
   return {
     icon: variants.length ? variants.filter(v => v.format !== "png" || v.width <= 64).map(v => ({ url: v.src, sizes: `${v.width}x${v.height}`, type: imageMime(v.format) })) : [{ url: favicon.src }],
+    shortcut: [{ url: favicon.src }],
     ...(apple ? { apple: [{ url: apple.src, sizes: "180x180", type: "image/png" }] } : {}),
   };
 }
@@ -42,15 +43,19 @@ export function portfolioMetadata(section: SectionKey): Metadata {
   const description = descriptionFor(portfolio, section);
   const canonical = site.originApproved ? canonicalSectionUrl(site.origin, owner.slug, section) : undefined;
   const image = site.originApproved ? { url: socialCard.src, width: socialCard.width, height: socialCard.height, alt: socialCard.alt } : undefined;
-  const openGraph = { title, description, siteName: site.brand, type: "website" as const, ...(canonical ? { url: canonical } : {}), ...(image ? { images: [image] } : {}) };
+  const indexable = mayIndex(site.originApproved);
+  const openGraph = { title, description, siteName: `${hero.name} | Portfolio`, locale: "en_US", type: "website" as const, ...(canonical ? { url: canonical } : {}), ...(image ? { images: [image] } : {}) };
   return {
     ...(site.originApproved ? { metadataBase: new URL(site.origin) } : {}),
-    title: { absolute: title }, description, applicationName: site.brand,
+    title: { absolute: title }, description, applicationName: `${hero.name} | Portfolio`,
+    keywords: [...site.identity.keywords], creator: hero.name, publisher: hero.name, category: "technology",
+    formatDetection: { email: false, address: false, telephone: false },
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION.trim() } } : {}),
     authors: [{ name: hero.name, ...(canonical ? { url: canonicalSectionUrl(site.origin, owner.slug, "home") } : {}) }],
     ...(canonical ? { alternates: { canonical } } : {}),
     openGraph,
-    twitter: { card: image ? "summary_large_image" : "summary", title, description, ...(image ? { images: [{ url: image.url, alt: image.alt }] } : {}) },
+    twitter: { card: image ? "summary_large_image" : "summary", title, description, creator: `@${site.identity.alternateName}`, ...(image ? { images: [{ url: image.url, alt: image.alt }] } : {}) },
     icons: faviconMetadata(site.favicon), manifest: "/manifest.webmanifest",
-    robots: { index: mayIndex(site.originApproved), follow: mayIndex(site.originApproved) },
+    robots: { index: indexable, follow: indexable, googleBot: indexable ? { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } : { index: false, follow: false } },
   };
 }

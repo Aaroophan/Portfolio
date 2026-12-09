@@ -15,6 +15,7 @@
 # Secrets and local machine configuration
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 *.pfx

@@ -1012,11 +1012,11 @@
   "SchemaVersion": 1,
   "Site": {
     "Origin": "https://aaroophan.dev",
-    "OriginApproved": false,
+    "OriginApproved": true,
     "Brand": "Aaroophan",
     "Language": "en",
     "ThemeDefault": "system",
-    "Favicon": "/images/Aaroophan-Main.ico",
+    "Favicon": "/images/Aaroophan-Main-2026.ico",
     "FooterAuthorHref": "https://aaroophan.dev",
     "FooterCredit": "by",
     "FooterLinkOrder": [
@@ -1084,7 +1084,169 @@
       "ReferenceContactUnavailable": "Contact details available on request",
       "ArchiveEmpty": "No entries have been added yet."
     },
-    "SectionSEO": {}
+    "SectionSEO": {
+      "about": {
+        "Title": "About Aaroophan Varatharajan",
+        "Description": "Get to know Aaroophan Varatharajan, his full-stack engineering background, interests, values, and approach."
+      },
+      "experience": {
+        "Title": "Experience of Aaroophan Varatharajan",
+        "Description": "Explore Aaroophan Varatharajan’s professional experience, software engineering roles, technical contributions, and career milestones."
+      },
+      "projects": {
+        "Title": "Projects of Aaroophan Varatharajan",
+        "Description": "Explore Aaroophan Varatharajan’s projects, tools, applications, repositories, and engineering files."
+      },
+      "skills": {
+        "Title": "Skills of Aaroophan Varatharajan",
+        "Description": "Explore Aaroophan Varatharajan’s engineering ecosystem, from React and Next.js to ASP.NET Core, databases, messaging, and secure integrations."
+      },
+      "blog": {
+        "Title": "Blog stories by Aaroophan Varatharajan",
+        "Description": "Read technical writing by Aaroophan Varatharajan on software architecture, business intelligence, algorithms and full-stack engineering."
+      },
+      "education": {
+        "Title": "Education of Aaroophan Varatharajan",
+        "Description": "Explore Aaroophan Varatharajan’s academic qualifications, MSc studies at the University of Moratuwa and professional membership."
+      },
+      "references": {
+        "Title": "References of Aaroophan Varatharajan",
+        "Description": "View professional references for Aaroophan Varatharajan and find out how to request approved contact information."
+      },
+      "contact": {
+        "Title": "Contact Aaroophan Varatharajan",
+        "Description": "Get in touch with Aaroophan Varatharajan about software engineering, technical collaboration and professional opportunities."
+      }
+    },
+    "SEO": {
+      "Title": "Aaroophan Varatharajan | Portfolio",
+      "Description": "Full Stack Software Engineer | MSc in CS (In Progress) | Metadata-Driven Platforms | Next.js, React, JavaScript/TypeScript • C# (.NET) • Node.js • Python (FastAPI) • T-SQL • PostgreSQL • MongoDB | Agile Team Player | Blog Writer"
+    },
+    "Identity": {
+      "AlternateName": "Aaroophan",
+      "JobTitles": [
+        "Full Stack Software Engineer",
+        "Full Stack Developer",
+        "Software Engineer",
+        "React Developer",
+        "Next.js Developer"
+      ],
+      "Keywords": [
+        "Aaroophan",
+        "Aaroophan Varatharajan",
+        "Varatharajan Aaroophan",
+        "Portfolio",
+        "Software Engineer",
+        "Full Stack Developer",
+        "Software Architecture",
+        "Metadata-Driven Platforms",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "ASP.NET Core",
+        "Sri Lanka",
+        "Resume",
+        "CV"
+      ],
+      "Profiles": [
+        "https://linkedin.com/in/aaroophan",
+        "https://github.com/Aaroophan",
+        "https://aaroophan.medium.com",
+        "https://dev.to/aaroophan",
+        "https://instagram.com/aaroophan",
+        "https://twitter.com/aaroophan",
+        "https://www.youtube.com/@aaroophan",
+        "https://cssl.lk/membership/verify/A928",
+        "https://cssl.lk/portfolio/a01a78b3-8e1e-4d29-9e15-3fe4edabdab7"
+      ],
+      "AdditionalWorks": [
+        {
+          "Name": "HarkDB",
+          "URL": "https://harkdb.onrender.com",
+          "Repository": "https://github.com/Aaroophan/HarkDB"
+        },
+        {
+          "Name": "OneWorkLoc",
+          "URL": "https://OneWorkLoc.vercel.app",
+          "Repository": "https://github.com/Aaroophan/OneWorkLoc"
+        },
+        {
+          "Name": "SkrinePlae",
+          "URL": "https://skrineplae.vercel.app",
+          "Repository": "https://github.com/Aaroophan/SkrinePlae"
+        },
+        {
+          "Name": "anaphora",
+          "URL": "https://aaroophan.dev",
+          "Repository": "https://github.com/Aaroophan/GildedIn"
+        },
+        {
+          "Name": "Tic-Tac-Bot",
+          "URL": "https://aaroophan.github.io/Tic-Tac-Bot/",
+          "Repository": "https://github.com/Aaroophan/Tic-Tac-Bot"
+        },
+        {
+          "Name": "Grid-ify",
+          "URL": "https://aaroophan.github.io/Grid-ify/",
+          "Repository": "https://github.com/Aaroophan/Grid-ify"
+        },
+        {
+          "Name": "SVG-ify",
+          "URL": "https://aaroophan.github.io/SVG-ify/",
+          "Repository": "https://github.com/Aaroophan/SVG-ify"
+        },
+        {
+          "Name": "PixelPainter",
+          "URL": "https://aaroophan.github.io/PixelPainter/",
+          "Repository": "https://github.com/Aaroophan/PixelPainter"
+        },
+        {
+          "Name": "AFC's LOD Web Application",
+          "URL": "",
+          "Repository": ""
+        },
+        {
+          "Name": "Mend-Tale-Game",
+          "URL": "https://mend-tale-game.onrender.com/",
+          "Repository": "https://github.com/Aaroophan/Mend-Tale-Game"
+        },
+        {
+          "Name": "CIS-Domeytoe-Game",
+          "URL": "https://cis-domeytoe-game.onrender.com/",
+          "Repository": "https://github.com/Aaroophan/CIS-Domeytoe-Game"
+        },
+        {
+          "Name": "LocDev",
+          "URL": "https://loc-dev-assessment.onrender.com/",
+          "Repository": "https://github.com/Aaroophan/loc-dev-assessment"
+        },
+        {
+          "Name": "MovieList",
+          "URL": "https://3d2y-genin-com.stackstaging.com/",
+          "Repository": ""
+        },
+        {
+          "Name": "EveryMove",
+          "URL": "",
+          "Repository": "https://github.com/NeroBrutal/EveryMoveApp"
+        },
+        {
+          "Name": "BaratieBakery",
+          "URL": "https://baratiebakery-asv.stackstaging.com/",
+          "Repository": "https://github.com/Aaroophan/BaratieBakery"
+        },
+        {
+          "Name": "2D Animation Short",
+          "URL": "https://www.youtube.com/watch?v=Q0trwCC5dgE",
+          "Repository": ""
+        },
+        {
+          "Name": "TimeTicker",
+          "URL": "",
+          "Repository": "https://github.com/Aaroophan/PaperClips"
+        }
+      ]
+    }
   },
   "Presentation": {
     "MotionDefault": "full",
